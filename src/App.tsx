@@ -675,6 +675,7 @@ export default function App() {
                 <JobsAndPartyView
                   checked={state.checked}
                   platform={platform}
+                  spoilerSafe={spoilerSafe}
                   highlightId={highlightTarget?.id ?? null}
                   highlightNonce={highlightTarget?.nonce ?? 0}
                   onToggleChecked={toggleChecked}

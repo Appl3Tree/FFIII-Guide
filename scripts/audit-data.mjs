@@ -45,8 +45,20 @@ const { BESTIARY, BESTIARY_BY_NO } = bestiaryMod;
 const { BESTIARY_COUNT, BESTIARY_SUMMARY_ROWS } = bestiaryMetaMod;
 const { ITEMS_ENCYCLOPEDIA, ITEM_BY_ID } = itemsMod;
 const { MAGIC_SPELLS, SPELL_BY_ID, TOWN_SHOPS, TOWN_SHOP_BY_ID } = magicMod;
-const { CHEST_LOCATIONS, CHEST_LOCATION_BY_ID, JOB_CLASSES, JOB_BY_ID, PARTY_PRESETS } =
-  chestsJobsMod;
+const {
+  CHEST_LOCATIONS,
+  CHEST_LOCATION_BY_ID,
+  JOB_CLASSES,
+  JOB_BY_ID,
+  PARTY_PRESETS,
+  GEOMANCER_TERRAIN_SPELLS,
+  GEOMANCER_TERRAIN_GROUPS,
+  BARD_SONGS_PR,
+  BARD_SONGS_3D,
+  SUMMON_EFFECT_TABLE,
+  MASTERY_3D_ITEMS,
+  HP_GROWTH_AND_JL_RULES,
+} = chestsJobsMod;
 const { ACHIEVEMENTS, ACHIEVEMENT_BY_ID, EDITION_DELTAS } = achMod;
 const { ALL_PROGRESS_IDS, PROGRESS_LABELS, getPlaystyleIds } = progressMod;
 
@@ -449,13 +461,105 @@ assert.equal(
   'Pre-8F Mirror cumulative hidden items must be exact 61/61',
 );
 
-// 6. 22 PR Jobs (exact 2D/PR crystal distribution) & 6 Party Presets
+// 6. 22 PR Jobs (exact 2D/PR crystal distribution, structured abilities, Lv.99 stats, zero PR/3D conflation) & Mechanics Tables
 assert.equal(JOB_CLASSES.length, 22, `Expected 22 PR jobs, got ${JOB_CLASSES.length}`);
 const crystalCounts = {};
+const REMAKE_3D_ONLY_CMD_RE = /\b(Advance|Retaliate|Souleater|Provoke)\b/;
+const VALID_ABILITY_KINDS = new Set(['command', 'passive', 'magic']);
+const NON_CASTER_PR_JOB_IDS = new Set([
+  'job-onion-knight',
+  'job-warrior',
+  'job-monk',
+  'job-ranger',
+  'job-knight',
+  'job-thief',
+  'job-scholar',
+  'job-geomancer',
+  'job-dragoon',
+  'job-viking',
+  'job-black-belt',
+  'job-dark-knight',
+  'job-bard',
+  'job-ninja',
+]);
+
 for (const job of JOB_CLASSES) {
   assert.equal(JOB_BY_ID[job.id], job, `JOB_BY_ID missing ${job.id}`);
   crystalCounts[job.crystal] = (crystalCounts[job.crystal] ?? 0) + 1;
+
+  // Structured PR abilities
+  assert.ok(
+    Array.isArray(job.prAbilities) && job.prAbilities.length >= 1,
+    `Job ${job.id} must have prAbilities.length >= 1`,
+  );
+  for (const ability of job.prAbilities) {
+    assert.ok(
+      typeof ability.name === 'string' && ability.name.trim().length > 0,
+      `Job ${job.id} has empty ability name`,
+    );
+    assert.ok(
+      VALID_ABILITY_KINDS.has(ability.kind),
+      `Job ${job.id} ability '${ability.name}' has invalid kind '${ability.kind}'`,
+    );
+    assert.ok(
+      typeof ability.detail === 'string' && ability.detail.trim().length > 0,
+      `Job ${job.id} ability '${ability.name}' missing detail`,
+    );
+    assert.ok(
+      !REMAKE_3D_ONLY_CMD_RE.test(ability.name) && !REMAKE_3D_ONLY_CMD_RE.test(ability.detail),
+      `PR/3D conflation in ${job.id}.prAbilities ('${ability.name}'): 3D-only commands belong strictly in remake3dDelta`,
+    );
+  }
+
+  // Zero PR/3D conflation in PR-facing job prose
+  for (const prField of ['role', 'signatureCommands', 'strengths']) {
+    assert.ok(
+      !REMAKE_3D_ONLY_CMD_RE.test(job[prField]),
+      `PR/3D conflation in ${job.id}.${prField}: '${job[prField]}'`,
+    );
+  }
+  assert.ok(
+    typeof job.remake3dDelta === 'string' && job.remake3dDelta.trim().length > 0,
+    `Job ${job.id} missing remake3dDelta`,
+  );
+
+  // Valid Lv.99 stats & MP
+  assert.ok(job.lv99Stats && typeof job.lv99Stats === 'object', `Job ${job.id} missing lv99Stats`);
+  for (const statKey of ['str', 'agi', 'vit', 'int', 'spr']) {
+    const val = job.lv99Stats[statKey];
+    assert.ok(
+      typeof val === 'number' && Number.isInteger(val) && val >= 1 && val <= 99,
+      `Job ${job.id} invalid lv99Stats.${statKey}: ${val}`,
+    );
+  }
+  if (NON_CASTER_PR_JOB_IDS.has(job.id)) {
+    assert.equal(job.lv99Mp, undefined, `Non-caster PR job ${job.id} must not declare lv99Mp`);
+  } else {
+    assert.ok(
+      typeof job.lv99Mp === 'string' && job.lv99Mp.split('/').length === 8,
+      `Caster PR job ${job.id} must declare 8-tier lv99Mp, got '${job.lv99Mp}'`,
+    );
+  }
+
+  // Valid equipment & 3D mastery metadata
+  assert.ok(
+    typeof job.equippableWeapons === 'string' && job.equippableWeapons.trim().length > 0,
+    `Job ${job.id} missing equippableWeapons`,
+  );
+  assert.ok(
+    typeof job.equippableArmor === 'string' && job.equippableArmor.trim().length > 0,
+    `Job ${job.id} missing equippableArmor`,
+  );
+  assert.ok(
+    job.mastery3d &&
+      job.mastery3d.card &&
+      job.mastery3d.item &&
+      job.mastery3d.slot &&
+      job.mastery3d.stats,
+    `Job ${job.id} missing complete mastery3d reward`,
+  );
 }
+
 assert.deepEqual(crystalCounts, {
   Starter: 1,
   'Wind Crystal': 5,
@@ -468,7 +572,105 @@ assert.equal(JOB_BY_ID['job-geomancer'].crystal, 'Water Crystal', 'PR Geomancer 
 assert.equal(JOB_BY_ID['job-black-belt'].crystal, 'Water Crystal', 'PR Black Belt is Water Crystal (not Earth!)');
 assert.ok(JOB_BY_ID['job-sage'].role.includes('Eureka'), 'PR Sage must note Eureka unlock');
 assert.ok(JOB_BY_ID['job-ninja'].role.includes('Eureka'), 'PR Ninja must note Eureka unlock');
+
+// Verify key PR-vs-3D command separations
+assert.ok(JOB_BY_ID['job-warrior'].remake3dDelta.includes('Advance'), 'Warrior remake3dDelta must document Advance');
+assert.ok(JOB_BY_ID['job-monk'].remake3dDelta.includes('Retaliate'), 'Monk remake3dDelta must document Retaliate');
+assert.ok(JOB_BY_ID['job-viking'].remake3dDelta.includes('Provoke'), 'Viking remake3dDelta must document Provoke');
+assert.ok(JOB_BY_ID['job-dark-knight'].remake3dDelta.includes('Souleater'), 'Dark Knight remake3dDelta must document Souleater');
+assert.ok(
+  JOB_BY_ID['job-viking'].prAbilities.some((a) => a.name === 'Draw Attacks') &&
+    JOB_BY_ID['job-viking'].prAbilities.some((a) => a.name === 'Critical Defense'),
+  'PR Viking must include both Draw Attacks and Critical Defense',
+);
+assert.ok(
+  JOB_BY_ID['job-black-belt'].prAbilities.some((a) => a.name === 'Boost') &&
+    JOB_BY_ID['job-black-belt'].prAbilities.some((a) => a.name === 'Kick'),
+  'PR Black Belt must include both Boost and Kick',
+);
+assert.ok(
+  JOB_BY_ID['job-dark-knight'].prAbilities.some((a) => a.name === 'Bladeblitz'),
+  'PR Dark Knight must include Bladeblitz',
+);
+assert.ok(
+  JOB_BY_ID['job-scholar'].prAbilities.some((a) => a.name === 'Study') &&
+    JOB_BY_ID['job-scholar'].prAbilities.some((a) => a.name === 'Alchemy'),
+  'PR Scholar must include Study and Alchemy',
+);
 assert.equal(PARTY_PRESETS.length, 6, `Expected 6 party presets, got ${PARTY_PRESETS.length}`);
+
+// 6b. Deep Job Mechanics Tables (Terrain, Bard Songs, Summons, 3D Mastery, HP/JL Rules)
+assert.equal(
+  GEOMANCER_TERRAIN_SPELLS.length,
+  8,
+  `Expected 8 PR Geomancer Terrain spells, got ${GEOMANCER_TERRAIN_SPELLS.length}`,
+);
+for (const sp of GEOMANCER_TERRAIN_SPELLS) {
+  assert.equal(sp.element, 'Non-elemental', `PR Terrain spell '${sp.name}' must be Non-elemental`);
+  assert.ok(sp.groups.length >= 1, `PR Terrain spell '${sp.name}' must belong to >=1 group`);
+}
+assert.equal(
+  GEOMANCER_TERRAIN_GROUPS.length,
+  5,
+  `Expected 5 PR Geomancer Terrain groups (A-E), got ${GEOMANCER_TERRAIN_GROUPS.length}`,
+);
+assert.deepEqual(
+  GEOMANCER_TERRAIN_GROUPS.map((g) => g.group),
+  ['A', 'B', 'C', 'D', 'E'],
+  'Geomancer Terrain groups must be exact A-E',
+);
+
+assert.equal(BARD_SONGS_PR.length, 4, `Expected 4 PR Bard songs, got ${BARD_SONGS_PR.length}`);
+assert.deepEqual(
+  BARD_SONGS_PR.map((s) => s.name),
+  ['Paeon', 'Minuet', 'Elegy', 'Requiem'],
+  'PR Bard songs must be exact Paeon, Minuet, Elegy, Requiem',
+);
+assert.equal(BARD_SONGS_3D.length, 5, `Expected 5 3D Bard harp songs, got ${BARD_SONGS_3D.length}`);
+assert.deepEqual(
+  BARD_SONGS_3D.map((s) => s.name),
+  ['Minne', 'Minuet', 'Requiem', 'Paeon', 'Elegy'],
+  '3D Bard songs must be exact Minne, Minuet, Requiem, Paeon, Elegy',
+);
+
+assert.equal(
+  SUMMON_EFFECT_TABLE.length,
+  8,
+  `Expected 8 Eidolons in SUMMON_EFFECT_TABLE, got ${SUMMON_EFFECT_TABLE.length}`,
+);
+for (let i = 0; i < SUMMON_EFFECT_TABLE.length; i += 1) {
+  const row = SUMMON_EFFECT_TABLE[i];
+  assert.equal(row.level, i + 1, `Summon table row ${i} expected level ${i + 1}`);
+  assert.ok(SPELL_BY_ID[row.spellId], `Summon table '${row.eidolon}' references unknown spellId '${row.spellId}'`);
+}
+
+assert.equal(
+  MASTERY_3D_ITEMS.length,
+  23,
+  `Expected 23 3D Remake Mastery items (Freelancer + 22 jobs), got ${MASTERY_3D_ITEMS.length}`,
+);
+assert.equal(MASTERY_3D_ITEMS[0].jobName, 'Freelancer', 'First 3D Mastery entry must be Freelancer');
+const masteryJobIds = new Set();
+for (const m of MASTERY_3D_ITEMS) {
+  if (m.jobId) {
+    assert.ok(JOB_BY_ID[m.jobId], `MASTERY_3D_ITEMS '${m.item}' references unknown jobId '${m.jobId}'`);
+    assert.ok(!masteryJobIds.has(m.jobId), `Duplicate jobId '${m.jobId}' in MASTERY_3D_ITEMS`);
+    masteryJobIds.add(m.jobId);
+    assert.equal(
+      JOB_BY_ID[m.jobId].mastery3d.item,
+      m.item,
+      `Mastery item mismatch between JOB_CLASSES and MASTERY_3D_ITEMS for ${m.jobId}`,
+    );
+  }
+}
+assert.equal(masteryJobIds.size, 22, 'All 22 PR core jobs must link 1:1 to MASTERY_3D_ITEMS');
+
+assert.ok(HP_GROWTH_AND_JL_RULES.hpFormula.includes('BaseVIT'), 'HP formula must document BaseVIT');
+assert.equal(HP_GROWTH_AND_JL_RULES.topHpJobs.length, 3, 'Expected 3 top HP-growth jobs');
+for (const topJob of HP_GROWTH_AND_JL_RULES.topHpJobs) {
+  assert.ok(JOB_BY_ID[topJob.jobId], `Unknown topHpJob '${topJob.jobId}'`);
+  assert.equal(JOB_BY_ID[topJob.jobId].lv99Stats.vit, 99, `Top HP job '${topJob.jobId}' must have Lv.99 VIT 99`);
+}
 
 // 7. Achievements (exact 31 PS/Steam, 30 Xbox, 4 missable Golds) & Edition Deltas
 assert.equal(ACHIEVEMENTS.length, 31, `Expected 31 PR achievements, got ${ACHIEVEMENTS.length}`);
@@ -508,5 +710,5 @@ for (const id of ALL_PROGRESS_IDS) {
 }
 
 console.log(
-  `[audit-data] PASS — 225 Bestiary (20 missable, ${totalBestiaryDrops} drop/steal links), 196 Items (84w/64a/36c/12k, 100% bidirectional), 56 Spells, 20 Shops, 46 Locations = 367 chests (19 missable) + 61 hidden (3 missable) across 22 Walkthrough stops, 22 PR Jobs, 31 Achievements (30 Xbox), ${ALL_PROGRESS_IDS.length} Progress IDs (1:1 Hub parity).`,
+  `[audit-data] PASS — 225 Bestiary (20 missable, ${totalBestiaryDrops} drop/steal links), 196 Items (84w/64a/36c/12k, 100% bidirectional), 56 Spells, 20 Shops, 46 Locations = 367 chests (19 missable) + 61 hidden (3 missable) across 22 Walkthrough stops, 22 PR Jobs (+ 8 Terrain, 5 Groups, 4 PR/5 3D Bard Songs, 8 Summons, 23 3D Mastery), 31 Achievements (30 Xbox), ${ALL_PROGRESS_IDS.length} Progress IDs (1:1 Hub parity).`,
 );

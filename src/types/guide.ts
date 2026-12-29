@@ -219,6 +219,19 @@ export interface ChestLocation {
   recovery: RecoveryStatus;
 }
 
+export interface JobAbilityEntry {
+  name: string;
+  kind: 'command' | 'passive' | 'magic';
+  detail: string;
+}
+
+export interface JobMastery3DReward {
+  card: string;
+  item: string;
+  slot: string;
+  stats: string;
+}
+
 export interface JobClassEntry {
   id: string;
   name: string;
@@ -228,6 +241,101 @@ export interface JobClassEntry {
   strengths: string;
   bestUseWindows: string;
   endgameGear: string;
+  prAbilities: readonly JobAbilityEntry[];
+  remake3dDelta: string;
+  lv99Stats: {
+    str: number;
+    agi: number;
+    vit: number;
+    int: number;
+    spr: number;
+  };
+  lv99Mp?: string;
+  equippableWeapons: string;
+  equippableArmor: string;
+  mastery3d?: JobMastery3DReward;
+}
+
+export interface GeomancerTerrainSpell {
+  id: string;
+  name: string;
+  jpName: string;
+  target: 'All Enemies' | '1 Random Enemy';
+  element: string;
+  effect: string;
+  groups: readonly ('A' | 'B' | 'C' | 'D' | 'E')[];
+  hasInstantDeath?: boolean;
+}
+
+export interface GeomancerTerrainGroup {
+  id: string;
+  group: 'A' | 'B' | 'C' | 'D' | 'E';
+  spells: readonly string[];
+  overworld: string;
+  dungeons: string;
+  spoilerDungeons?: string;
+}
+
+export interface BardSongEntry {
+  id: string;
+  edition: 'pixel-remaster' | '3d-remake';
+  name: string;
+  jpName?: string;
+  unlockRequirement: string;
+  target: string;
+  duration: string;
+  effect: string;
+}
+
+export interface SummonEffectComparison {
+  id: string;
+  level: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  eidolon: string;
+  spellName: string;
+  spellId: string;
+  cost: string;
+  evokerWhite: {
+    name: string;
+    effect: string;
+    powerOrHit: string;
+  };
+  evokerBlack: {
+    name: string;
+    effect: string;
+    powerOrHit: string;
+  };
+  highLevel: {
+    name: string;
+    effect: string;
+    powerOrHit: string;
+  };
+}
+
+export interface Mastery3DEntry {
+  id: string;
+  jobId?: string;
+  jobName: string;
+  crystal3d: string;
+  card: string;
+  item: string;
+  slot: string;
+  stats: string;
+  note?: string;
+}
+
+export interface HpGrowthAndJlRules {
+  hpRetentionRule: string;
+  hpFormula: string;
+  topHpJobs: readonly {
+    jobId: string;
+    jobName: string;
+    lv99Vit: number;
+    guidance: string;
+  }[];
+  prJobLevelRule: string;
+  prActionNotes: string;
+  remake3dJobLevelRule: string;
+  remake3dAdjustmentRule: string;
 }
 
 export interface PartyPreset {

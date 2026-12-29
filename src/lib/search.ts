@@ -1,7 +1,18 @@
 import type { SearchResultItem } from '../types/guide';
 import { ACHIEVEMENTS, EDITION_DELTAS } from '../data/achievementsAndEditions';
 import { BESTIARY, BESTIARY_BY_NO } from '../data/bestiary';
-import { CHEST_LOCATIONS, JOB_CLASSES, PARTY_PRESETS } from '../data/chestsAndJobs';
+import {
+  BARD_SONGS_3D,
+  BARD_SONGS_PR,
+  CHEST_LOCATIONS,
+  GEOMANCER_TERRAIN_GROUPS,
+  GEOMANCER_TERRAIN_SPELLS,
+  HP_GROWTH_AND_JL_RULES,
+  JOB_CLASSES,
+  MASTERY_3D_ITEMS,
+  PARTY_PRESETS,
+  SUMMON_EFFECT_TABLE,
+} from '../data/chestsAndJobs';
 import { ITEMS_ENCYCLOPEDIA } from '../data/itemsEncyclopedia';
 import { MAGIC_SPELLS, TOWN_SHOPS } from '../data/magicAndShops';
 import { WALKTHROUGH_STEPS } from '../data/walkthrough';
@@ -269,8 +280,19 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
     });
   }
 
-  // 5. 22 PR Job Classes & 6 Party Presets
+  // 5. 22 PR Job Classes, PR Abilities, 3D-Only Commands, Deep Mechanics Tables & 6 Party Presets
+  const abilityKindLabel = {
+    command: 'PR Command',
+    passive: 'PR Passive',
+    magic: 'PR Magic',
+  } as const;
+
   for (const job of JOB_CLASSES) {
+    const abilityKeywords = job.prAbilities.map((a) => `${a.name} ${a.kind} ${a.detail}`);
+    const masteryKeywords = job.mastery3d
+      ? [job.mastery3d.card, job.mastery3d.item, job.mastery3d.slot, job.mastery3d.stats]
+      : [];
+
     items.push({
       id: `search-job-${job.id}`,
       title: `${job.name} (${job.crystal})`,
@@ -278,16 +300,222 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
       category: '22 Jobs',
       view: 'jobs',
       targetId: job.id,
+      keywords: redactSpoilerTerms(
+        [
+          job.name,
+          job.crystal,
+          job.role,
+          job.signatureCommands,
+          job.strengths,
+          job.bestUseWindows,
+          job.endgameGear,
+          job.equippableWeapons,
+          job.equippableArmor,
+          job.lv99Mp ?? '',
+          job.remake3dDelta,
+          ...abilityKeywords,
+          ...masteryKeywords,
+          'job class crystal ability stats',
+        ]
+          .filter(Boolean)
+          .join(' '),
+        spoilerSafe,
+      ),
+    });
+
+    // Dedicated index entry for each job-specific PR Command / Passive / Magic ability
+    for (let idx = 0; idx < job.prAbilities.length; idx += 1) {
+      const ability = job.prAbilities[idx];
+      if (!ability || ability.name === 'Attack / Items') continue;
+      items.push({
+        id: `search-ability-${job.id}-${idx}`,
+        title: `${ability.name} — ${job.name} (${abilityKindLabel[ability.kind]})`,
+        subtitle: `${job.crystal} · ${ability.detail}`,
+        category: '22 Jobs',
+        view: 'jobs',
+        targetId: job.id,
+        keywords: redactSpoilerTerms(
+          [
+            ability.name,
+            ability.kind,
+            ability.detail,
+            job.name,
+            job.crystal,
+            'job ability command passive pixel remaster',
+          ].join(' '),
+          spoilerSafe,
+        ),
+      });
+    }
+  }
+
+  // Dedicated 3D-Remake-Only Command warnings pointing to their exact job dossier
+  const REMAKE_3D_ONLY_COMMANDS: readonly {
+    id: string;
+    name: string;
+    jobId: string;
+    jobName: string;
+    summary: string;
+  }[] = [
+    {
+      id: 'advance',
+      name: 'Advance',
+      jobId: 'job-warrior',
+      jobName: 'Warrior',
+      summary: '3D Remake exclusive (NOT in Pixel Remaster): deals & takes (1.5 + JL/110)× damage.',
+    },
+    {
+      id: 'retaliate',
+      name: 'Retaliate',
+      jobId: 'job-monk',
+      jobName: 'Monk',
+      summary: '3D Remake exclusive (NOT in Pixel Remaster): acts first, +JL DEF, 2× physical counter.',
+    },
+    {
+      id: 'provoke',
+      name: 'Provoke',
+      jobId: 'job-viking',
+      jobName: 'Viking',
+      summary: '3D Remake exclusive (PR Viking uses Draw Attacks + Critical Defense instead): 1-enemy taunt + -(JL/2)% DEF.',
+    },
+    {
+      id: 'souleater',
+      name: 'Souleater',
+      jobId: 'job-dark-knight',
+      jobName: 'Dark Knight',
+      summary: '3D Remake exclusive (PR Dark Knight uses 0-HP Bladeblitz instead): sacrifices 20% current HP for dark AoE.',
+    },
+  ];
+
+  for (const cmd3d of REMAKE_3D_ONLY_COMMANDS) {
+    items.push({
+      id: `search-3d-cmd-${cmd3d.id}`,
+      title: `${cmd3d.name} — ${cmd3d.jobName} (3D Remake Only)`,
+      subtitle: cmd3d.summary,
+      category: '22 Jobs',
+      view: 'jobs',
+      targetId: cmd3d.jobId,
+      keywords: `${cmd3d.name} ${cmd3d.jobName} ${cmd3d.summary} 3d remake ds psp command delta ability`,
+    });
+  }
+
+  // Geomancer Terrain (8 PR Spells + 5 Groups A–E)
+  for (const spell of GEOMANCER_TERRAIN_SPELLS) {
+    items.push({
+      id: `search-${spell.id}`,
+      title: `${spell.name} — Geomancer Terrain (PR)`,
+      subtitle: `${spell.target} · ${spell.element} · Groups ${spell.groups.join(', ')} · ${spell.effect}`,
+      category: '22 Jobs',
+      view: 'jobs',
+      targetId: spell.id,
+      keywords: redactSpoilerTerms(
+        `${spell.name} ${spell.jpName} ${spell.target} ${spell.element} ${spell.effect} geomancer terrain group ${spell.groups.join(' ')}`,
+        spoilerSafe,
+      ),
+    });
+  }
+
+  for (const grp of GEOMANCER_TERRAIN_GROUPS) {
+    const resolvedDungeons = pickText(grp.dungeons, grp.spoilerDungeons, spoilerSafe);
+    items.push({
+      id: `search-${grp.id}`,
+      title: `Geomancer Terrain Group ${grp.group}`,
+      subtitle: `${grp.spells.join(', ')} · ${grp.overworld}`,
+      category: '22 Jobs',
+      view: 'jobs',
+      targetId: grp.id,
+      keywords: redactSpoilerTerms(
+        `geomancer terrain group ${grp.group} ${grp.spells.join(' ')} ${grp.overworld} ${resolvedDungeons}`,
+        spoilerSafe,
+      ),
+    });
+  }
+
+  // Bard Songs (4 PR Job-Level Songs + 5 3D Harp-Tied Songs)
+  for (const song of [...BARD_SONGS_PR, ...BARD_SONGS_3D]) {
+    const isPr = song.edition === 'pixel-remaster';
+    const editionTag = isPr ? 'PR' : '3D Remake';
+    items.push({
+      id: `search-${song.id}`,
+      title: isPr ? `${song.name} — Bard Song` : `${song.name} — Bard Song (3D Remake Harp)`,
+      subtitle: `${editionTag} · ${song.unlockRequirement} · ${song.target} · ${song.duration}`,
+      category: '22 Jobs',
+      view: 'jobs',
+      targetId: song.id,
+      keywords: redactSpoilerTerms(
+        `${song.name} ${song.jpName ?? ''} bard sing song harp ${editionTag} pixel remaster ${song.unlockRequirement} ${song.target} ${song.duration} ${song.effect}`,
+        spoilerSafe,
+      ),
+    });
+  }
+
+  // Evoker vs. Summoner Comparison (All 8 Eidolons)
+  for (const row of SUMMON_EFFECT_TABLE) {
+    items.push({
+      id: `search-${row.id}`,
+      title: `${row.highLevel.name} / ${row.eidolon} (Evoker vs. Summoner)`,
+      subtitle: `Lv.${row.level} ${row.spellName} · Evoker: ${row.evokerWhite.name} / ${row.evokerBlack.name} · Summoner: ${row.highLevel.name}`,
+      category: '22 Jobs',
+      view: 'jobs',
+      targetId: row.id,
+      keywords: redactSpoilerTerms(
+        [
+          row.eidolon,
+          row.spellName,
+          row.evokerWhite.name,
+          row.evokerWhite.effect,
+          row.evokerWhite.powerOrHit,
+          row.evokerBlack.name,
+          row.evokerBlack.effect,
+          row.evokerBlack.powerOrHit,
+          row.highLevel.name,
+          row.highLevel.effect,
+          row.highLevel.powerOrHit,
+          'evoker summoner sage summon eidolon white black high-level',
+        ].join(' '),
+        spoilerSafe,
+      ),
+    });
+  }
+
+  // HP Growth & Job Level Mechanics Reference
+  items.push({
+    id: 'search-ref-stats-hp-vit',
+    title: 'Lv.99 Job Stat Matrix, 9,999 HP VIT Growth & Job Level Rules',
+    subtitle: 'Viking / Black Belt 99 VIT leveling · PR 5 actions = +1 JL vs. 3D JEXP curve',
+    category: '22 Jobs',
+    view: 'jobs',
+    targetId: 'ref-stats',
+    keywords: [
+      'hp growth vit formula 9999 hp leveling job level jexp 5 actions',
+      HP_GROWTH_AND_JL_RULES.hpRetentionRule,
+      HP_GROWTH_AND_JL_RULES.hpFormula,
+      HP_GROWTH_AND_JL_RULES.prJobLevelRule,
+      HP_GROWTH_AND_JL_RULES.remake3dJobLevelRule,
+    ].join(' '),
+  });
+
+  // 3D Remake Legendary Smith Lv.99 Mastery Items (All 23)
+  for (const mastery of MASTERY_3D_ITEMS) {
+    items.push({
+      id: `search-${mastery.id}`,
+      title: `${mastery.item} — ${mastery.jobName} Mastery (3D Remake)`,
+      subtitle: `3D Remake Exclusive · ${mastery.card} · ${mastery.slot} · ${mastery.stats}`,
+      category: '22 Jobs',
+      view: 'jobs',
+      targetId: mastery.id,
       keywords: [
-        job.name,
-        job.crystal,
-        job.role,
-        job.signatureCommands,
-        job.strengths,
-        job.bestUseWindows,
-        job.endgameGear,
-        'job class crystal',
-      ].join(' '),
+        mastery.item,
+        mastery.card,
+        mastery.jobName,
+        mastery.crystal3d,
+        mastery.slot,
+        mastery.stats,
+        mastery.note ?? '',
+        '3d remake legendary smith mastery item card job level 99',
+      ]
+        .filter(Boolean)
+        .join(' '),
     });
   }
 
@@ -299,14 +527,17 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
       category: '22 Jobs',
       view: 'jobs',
       targetId: preset.id,
-      keywords: [
-        preset.name,
-        preset.window,
-        ...preset.composition,
-        preset.whyItWorks,
-        preset.watchOutFor,
-        'party preset build team composition',
-      ].join(' '),
+      keywords: redactSpoilerTerms(
+        [
+          preset.name,
+          preset.window,
+          ...preset.composition,
+          preset.whyItWorks,
+          preset.watchOutFor,
+          'party preset build team composition',
+        ].join(' '),
+        spoilerSafe,
+      ),
     });
   }
 
