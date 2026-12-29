@@ -1,0 +1,969 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Floating Continent (Light) — Sunlit cloud-alabaster, crisp cerulean & sky-steel */
+  :root {
+    --bg-canvas: #f2f7fb;
+    --bg-window-top: #ffffff;
+    --bg-window-bottom: #e8f2f9;
+    --bg-header-top: #0d4b7a;
+    --bg-header-bottom: #072d4c;
+    --bg-panel: #f9fcff;
+    --bg-panel-muted: #e5f0f8;
+    --bg-hover: #d7e8f6;
+    --bg-input: #ffffff;
+    --border-outer: #0d4b7a;
+    --border-inner: #7ab3d8;
+    --border-subtle: #a9c7de;
+    --ink-primary: #0c1d2e;
+    --ink-secondary: #223c54;
+    --ink-muted: #455f78;
+    --ink-on-cerulean: #eef7ff;
+    --accent-crystal: #0369a1;
+    --accent-amber: #8a5300;
+    --crystal-starter: #334155;
+    --crystal-starter-bg: #e2e8f0;
+    --crystal-wind: #047857;
+    --crystal-wind-bg: #d1fae5;
+    --crystal-fire: #c2410c;
+    --crystal-fire-bg: #ffedd5;
+    --crystal-water: #1d4ed8;
+    --crystal-water-bg: #dbeafe;
+    --crystal-earth: #92400e;
+    --crystal-earth-bg: #fef3c7;
+    --crystal-darkness: #6d28d9;
+    --crystal-darkness-bg: #ede9fe;
+    --focus-ring: #0d4b7a;
+    --window-shadow: 0 10px 26px -10px rgba(7, 41, 71, 0.18);
+  }
+
+  /* Skyward Horizon (Dark, default) — Deep Floating-Continent midnight-teal, Sky-Crystal cerulean & ice cyan */
+  .dark {
+    --bg-canvas: #071420;
+    --bg-window-top: #0d2234;
+    --bg-window-bottom: #081826;
+    --bg-header-top: #0d4b7a;
+    --bg-header-bottom: #072947;
+    --bg-panel: #0c1f30;
+    --bg-panel-muted: #081724;
+    --bg-hover: #14334e;
+    --bg-input: #05101a;
+    --border-outer: #38bdf8;
+    --border-inner: #1d6494;
+    --border-subtle: rgba(186, 230, 253, 0.24);
+    --ink-primary: #eef7ff;
+    --ink-secondary: #cbe2f5;
+    --ink-muted: #93b8d6;
+    --ink-on-cerulean: #eef7ff;
+    --accent-crystal: #7dd3fc;
+    --accent-amber: #fcd34d;
+    --crystal-starter: #cbd5e1;
+    --crystal-starter-bg: rgba(148, 163, 184, 0.22);
+    --crystal-wind: #6ee7b7;
+    --crystal-wind-bg: rgba(16, 185, 129, 0.22);
+    --crystal-fire: #fdba74;
+    --crystal-fire-bg: rgba(234, 88, 12, 0.24);
+    --crystal-water: #bae6fd;
+    --crystal-water-bg: rgba(37, 99, 235, 0.24);
+    --crystal-earth: #fcd34d;
+    --crystal-earth-bg: rgba(217, 119, 6, 0.24);
+    --crystal-darkness: #d8b4fe;
+    --crystal-darkness-bg: rgba(147, 51, 234, 0.25);
+    --focus-ring: #38bdf8;
+    --window-shadow: 0 18px 40px -14px rgba(2, 9, 17, 0.88);
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(13, 75, 122, 0.1), transparent 45%),
+      radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.16), transparent 36%);
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 14% 0%, rgba(13, 75, 122, 0.42), transparent 46%),
+      radial-gradient(circle at 86% 10%, rgba(56, 189, 248, 0.14), transparent 34%),
+      radial-gradient(circle at 50% 100%, rgba(7, 41, 71, 0.46), transparent 54%);
+  }
+
+  body.ff3-scroll-locked {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.015em;
+  }
+
+  code,
+  kbd,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Floating Continent Sky-Crystal Prism Command Window */
+  .ff3-window {
+    background: linear-gradient(180deg, var(--bg-window-top) 0%, var(--bg-window-bottom) 100%);
+    border: 2px solid var(--border-outer);
+    box-shadow:
+      inset 0 0 0 2px var(--border-inner),
+      var(--window-shadow);
+    border-radius: 0.5rem;
+    color: var(--ink-primary);
+  }
+
+  .ff3-window-header {
+    background: linear-gradient(180deg, var(--bg-header-top) 0%, var(--bg-header-bottom) 100%);
+    color: var(--ink-on-cerulean);
+    border-bottom: 2px solid var(--border-inner);
+    border-top-left-radius: 0.35rem;
+    border-top-right-radius: 0.35rem;
+  }
+
+  .ff3-sky-bar {
+    background: linear-gradient(180deg, #0d4b7a 0%, #072947 100%);
+    color: #eef7ff;
+    border-bottom: 2px solid #38bdf8;
+    box-shadow: 0 6px 24px -8px rgba(3, 14, 24, 0.78);
+  }
+
+  .ff3-panel {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+  }
+
+  .ff3-panel-muted {
+    background-color: var(--bg-panel-muted);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+  }
+
+  .ff3-divider {
+    border-color: var(--border-subtle);
+  }
+
+  /* Buttons */
+  .ff3-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-panel);
+    color: var(--ink-primary);
+    transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+    cursor: pointer;
+  }
+
+  .ff3-btn:hover:not(:disabled) {
+    background-color: var(--bg-hover);
+    border-color: var(--border-outer);
+  }
+
+  .ff3-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ff3-btn-primary {
+    background: linear-gradient(180deg, #bae6fd 0%, #38bdf8 100%);
+    border: 1px solid #0369a1;
+    color: #041a2b;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  .ff3-btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 100%);
+    border-color: #075985;
+    color: #02121f;
+  }
+
+  .ff3-btn-cerulean {
+    background: linear-gradient(180deg, #0f5b93 0%, #073357 100%);
+    border: 1px solid #7dd3fc;
+    color: #eef7ff;
+  }
+
+  .ff3-btn-cerulean:hover:not(:disabled) {
+    background: linear-gradient(180deg, #136db0 0%, #09416e 100%);
+    border-color: #bae6fd;
+  }
+
+  .ff3-btn-emerald {
+    background: linear-gradient(180deg, #047857 0%, #065f46 100%);
+    border: 1px solid #6ee7b7;
+    color: #ffffff;
+  }
+
+  .ff3-btn-emerald:hover:not(:disabled) {
+    background: linear-gradient(180deg, #065f46 0%, #064e3b 100%);
+  }
+
+  .ff3-btn-danger {
+    background-color: #991b1b;
+    border: 1px solid #fca5a5;
+    color: #ffffff;
+  }
+
+  .ff3-btn-danger:hover:not(:disabled) {
+    background-color: #b91c1c;
+  }
+
+  /* Top-rail controls on always-cerulean command bar & headers */
+  .ff3-rail-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.7rem;
+    border-radius: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #eef7ff;
+    background-color: rgba(4, 20, 36, 0.58);
+    border: 1px solid rgba(186, 230, 253, 0.48);
+    transition: background-color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ff3-rail-btn:hover:not(:disabled) {
+    background-color: rgba(14, 91, 148, 0.85);
+    border-color: #bae6fd;
+  }
+
+  .ff3-rail-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .ff3-rail-btn-active {
+    background-color: rgba(56, 189, 248, 0.28);
+    border-color: #7dd3fc;
+    color: #fef08a;
+  }
+
+  /* High-contrast inline spoiler reveal button (light alabaster, dark horizon, and always-cerulean headers) */
+  .ff3-spoiler-btn {
+    border: 1px solid rgba(146, 64, 14, 0.62);
+    background-color: #fef3c7;
+    color: #451a03;
+    transition: background-color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+  }
+
+  .ff3-spoiler-btn:hover {
+    background-color: #fde68a;
+    border-color: #78350f;
+  }
+
+  .dark .ff3-spoiler-btn {
+    border-color: rgba(254, 240, 138, 0.68);
+    background-color: rgba(254, 240, 138, 0.16);
+    color: #fef08a;
+  }
+
+  .dark .ff3-spoiler-btn:hover {
+    background-color: rgba(254, 240, 138, 0.28);
+    border-color: #fef9c3;
+  }
+
+  .ff3-window-header .ff3-spoiler-btn {
+    border-color: rgba(254, 240, 138, 0.82);
+    background-color: rgba(4, 22, 38, 0.54);
+    color: #fef08a;
+  }
+
+  .ff3-window-header .ff3-spoiler-btn:hover {
+    background-color: rgba(4, 22, 38, 0.78);
+    border-color: #fef9c3;
+  }
+
+  /* Form controls */
+  .ff3-input {
+    width: 100%;
+    border-radius: 0.4rem;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-input);
+    color: var(--ink-primary);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    transition: border-color 140ms ease;
+  }
+
+  .ff3-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .ff3-input:focus {
+    border-color: var(--border-outer);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.4);
+  }
+
+  .ff3-select {
+    border-radius: 0.4rem;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-input);
+    color: var(--ink-primary);
+    padding: 0.45rem 0.7rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  /* Sidebar command menu items */
+  .ff3-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    border: 1px solid transparent;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    cursor: pointer;
+  }
+
+  .ff3-nav-item:hover {
+    background-color: var(--bg-hover);
+    color: var(--ink-primary);
+    border-color: var(--border-subtle);
+  }
+
+  .ff3-nav-item-active {
+    background: linear-gradient(90deg, rgba(13, 75, 122, 0.16) 0%, rgba(56, 189, 248, 0.18) 100%);
+    border-color: #0d4b7a;
+    color: var(--ink-primary);
+  }
+
+  .dark .ff3-nav-item-active {
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.24) 0%, rgba(13, 75, 122, 0.56) 100%);
+    border-color: #38bdf8;
+    color: #eef7ff;
+  }
+
+  /* Text utilities backed by Sky-Crystal variables */
+  .text-ink {
+    color: var(--ink-primary);
+  }
+
+  .text-ink-secondary {
+    color: var(--ink-secondary);
+  }
+
+  .text-ink-muted {
+    color: var(--ink-muted);
+  }
+
+  .text-crystal {
+    color: var(--accent-crystal);
+  }
+
+  .text-amber-accent {
+    color: var(--accent-amber);
+  }
+
+  /* Native <progress> meters — no inline width attributes */
+  .ff3-progress {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 0.625rem;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-panel-muted);
+  }
+
+  .ff3-progress-sm {
+    height: 0.45rem;
+  }
+
+  .ff3-progress::-webkit-progress-bar {
+    background-color: var(--bg-panel-muted);
+    border-radius: 9999px;
+  }
+
+  .ff3-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+    border-radius: 9999px;
+    transition: width 220ms ease;
+  }
+
+  .ff3-progress::-moz-progress-bar {
+    background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+    border-radius: 9999px;
+  }
+
+  .ff3-progress-crystal::-webkit-progress-value {
+    background: linear-gradient(90deg, #0ea5e9 0%, #bae6fd 100%);
+  }
+
+  .ff3-progress-crystal::-moz-progress-bar {
+    background: linear-gradient(90deg, #0ea5e9 0%, #bae6fd 100%);
+  }
+
+  .ff3-progress-emerald::-webkit-progress-value {
+    background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+  }
+
+  .ff3-progress-emerald::-moz-progress-bar {
+    background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+  }
+
+  .ff3-progress-amber::-webkit-progress-value {
+    background: linear-gradient(90deg, #d97706 0%, #fcd34d 100%);
+  }
+
+  .ff3-progress-amber::-moz-progress-bar {
+    background: linear-gradient(90deg, #d97706 0%, #fcd34d 100%);
+  }
+
+  .ff3-progress-crimson::-webkit-progress-value {
+    background: linear-gradient(90deg, #b91c1c 0%, #f87171 100%);
+  }
+
+  .ff3-progress-crimson::-moz-progress-bar {
+    background: linear-gradient(90deg, #b91c1c 0%, #f87171 100%);
+  }
+
+  .ff3-progress-header {
+    background-color: rgba(4, 20, 36, 0.72);
+    border-color: rgba(186, 230, 253, 0.45);
+  }
+
+  .ff3-progress-header::-webkit-progress-bar {
+    background-color: rgba(4, 20, 36, 0.72);
+  }
+
+  /* Crystal & Category Pills */
+  .ff3-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.16rem 0.55rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    border: 1px solid currentColor;
+  }
+
+  .crystal-starter {
+    color: var(--crystal-starter);
+    background-color: var(--crystal-starter-bg);
+  }
+
+  .crystal-wind {
+    color: var(--crystal-wind);
+    background-color: var(--crystal-wind-bg);
+  }
+
+  .crystal-fire {
+    color: var(--crystal-fire);
+    background-color: var(--crystal-fire-bg);
+  }
+
+  .crystal-water {
+    color: var(--crystal-water);
+    background-color: var(--crystal-water-bg);
+  }
+
+  .crystal-earth {
+    color: var(--crystal-earth);
+    background-color: var(--crystal-earth-bg);
+  }
+
+  .crystal-darkness {
+    color: var(--crystal-darkness);
+    background-color: var(--crystal-darkness-bg);
+  }
+
+  .dark .ff3-window-header .ff3-pill {
+    background-color: rgba(4, 20, 36, 0.78);
+  }
+
+  /* Recovery Status Badges */
+  .recovery-missable {
+    color: #991b1b;
+    background-color: #fee2e2;
+    border-color: #dc2626;
+  }
+
+  .dark .recovery-missable {
+    color: #fca5a5;
+    background-color: rgba(220, 38, 38, 0.24);
+    border-color: rgba(248, 113, 113, 0.65);
+  }
+
+  .recovery-saronia {
+    color: #92400e;
+    background-color: #fef3c7;
+    border-color: #d97706;
+  }
+
+  .dark .recovery-saronia {
+    color: #fcd34d;
+    background-color: rgba(245, 158, 11, 0.22);
+    border-color: rgba(251, 191, 36, 0.6);
+  }
+
+  .recovery-revisitable {
+    color: #047857;
+    background-color: #d1fae5;
+    border-color: #059669;
+  }
+
+  .dark .recovery-revisitable {
+    color: #6ee7b7;
+    background-color: rgba(16, 185, 129, 0.2);
+    border-color: rgba(52, 211, 153, 0.55);
+  }
+
+  .recovery-3d {
+    color: #6d28d9;
+    background-color: #ede9fe;
+    border-color: #7c3aed;
+  }
+
+  .dark .recovery-3d {
+    color: #d8b4fe;
+    background-color: rgba(168, 85, 247, 0.22);
+    border-color: rgba(216, 180, 254, 0.55);
+  }
+
+  /* Gate & Warning Shells */
+  .ff3-gate-pending {
+    border: 2px solid #b45309;
+    background-color: #fffbeb;
+    color: #0c1d2e;
+  }
+
+  .dark .ff3-gate-pending {
+    border-color: #fcd34d;
+    background-color: rgba(120, 53, 15, 0.28);
+    color: #eef7ff;
+  }
+
+  .ff3-gate-ponr {
+    border: 2px solid #b91c1c;
+    background-color: #fef2f2;
+    color: #0c1d2e;
+  }
+
+  .dark .ff3-gate-ponr {
+    border-color: #f87171;
+    background-color: rgba(127, 29, 29, 0.34);
+    color: #eef7ff;
+  }
+
+  .ff3-gate-safe {
+    border: 2px solid #059669;
+    background-color: #ecfdf5;
+    color: #0c1d2e;
+  }
+
+  .dark .ff3-gate-safe {
+    border-color: #34d399;
+    background-color: rgba(6, 78, 59, 0.34);
+    color: #eef7ff;
+  }
+
+  .ff3-ponr-banner {
+    border: 2px solid #b91c1c;
+    background: linear-gradient(90deg, #fee2e2 0%, #fff1f2 100%);
+    color: #450a0a;
+  }
+
+  .dark .ff3-ponr-banner {
+    border-color: #fb7185;
+    background: linear-gradient(90deg, rgba(136, 19, 55, 0.45) 0%, rgba(127, 29, 29, 0.32) 100%);
+    color: #ffe4e6;
+  }
+
+  .ff3-prism-banner {
+    border: 1.5px solid #0369a1;
+    background-color: #e0f2fe;
+    color: #082f49;
+  }
+
+  .dark .ff3-prism-banner {
+    border-color: rgba(56, 189, 248, 0.65);
+    background-color: rgba(13, 75, 122, 0.32);
+    color: #eef7ff;
+  }
+
+  /* Boss quick card accent */
+  .ff3-boss-card {
+    border: 1.5px solid #0d4b7a;
+    background: linear-gradient(180deg, #f4faff 0%, #e4f1fc 100%);
+  }
+
+  .dark .ff3-boss-card {
+    border-color: rgba(56, 189, 248, 0.52);
+    background: linear-gradient(180deg, rgba(13, 75, 122, 0.36) 0%, rgba(7, 24, 38, 0.78) 100%);
+  }
+
+  /* Collapsible <details> styling */
+  .ff3-details {
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+    background-color: var(--bg-panel-muted);
+    overflow: hidden;
+  }
+
+  .ff3-details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.6rem 0.85rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    user-select: none;
+  }
+
+  .ff3-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ff3-details > summary:hover {
+    background-color: var(--bg-hover);
+  }
+
+  .ff3-details[open] > summary {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .ff3-details-chevron {
+    transition: transform 160ms ease;
+  }
+
+  .ff3-details[open] .ff3-details-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Modal backdrop */
+  .ff3-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: rgba(4, 15, 26, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  /* Jump target pulse */
+  @keyframes ff3TargetFlash {
+    0% {
+      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.84);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(56, 189, 248, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+    }
+  }
+
+  .ff3-target-highlight {
+    animation: ff3TargetFlash 1.4s ease-out 2;
+    border-color: #38bdf8;
+  }
+
+  /* Bespoke Floating Continent Sky-Crystal SVG Theme-Adaptive Classes */
+  .svg-bg-plate {
+    fill: #e8f2f9;
+    stroke: #0d4b7a;
+  }
+
+  .dark .svg-bg-plate {
+    fill: #071624;
+    stroke: #38bdf8;
+  }
+
+  .svg-bg-inner {
+    fill: #f9fcff;
+    stroke: #7ab3d8;
+  }
+
+  .dark .svg-bg-inner {
+    fill: #0c1f30;
+    stroke: #1d6494;
+  }
+
+  .svg-title {
+    fill: #0c1d2e;
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 700;
+  }
+
+  .dark .svg-title {
+    fill: #eef7ff;
+  }
+
+  .svg-subtitle {
+    fill: #455f78;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 500;
+  }
+
+  .dark .svg-subtitle {
+    fill: #93b8d6;
+  }
+
+  .svg-label {
+    fill: #0c1d2e;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+  }
+
+  .dark .svg-label {
+    fill: #eef7ff;
+  }
+
+  .svg-mono {
+    fill: #0369a1;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 600;
+  }
+
+  .dark .svg-mono {
+    fill: #7dd3fc;
+  }
+
+  .svg-route-line {
+    stroke: #5b89ab;
+    fill: none;
+  }
+
+  .dark .svg-route-line {
+    stroke: #5ea5d4;
+  }
+
+  .svg-route-branch {
+    stroke: #0369a1;
+    fill: none;
+  }
+
+  .dark .svg-route-branch {
+    stroke: #38bdf8;
+  }
+
+  .svg-accent-stroke {
+    stroke: #7ab3d8;
+  }
+
+  .dark .svg-accent-stroke {
+    stroke: #38bdf8;
+  }
+
+  .svg-node-box {
+    fill: #ffffff;
+    stroke: #0d4b7a;
+    transition: fill 140ms ease, stroke 140ms ease;
+  }
+
+  .dark .svg-node-box {
+    fill: #0f263b;
+    stroke: #38bdf8;
+  }
+
+  .svg-node-ponr {
+    fill: #fff1f2;
+    stroke: #be123c;
+  }
+
+  .dark .svg-node-ponr {
+    fill: #34101e;
+    stroke: #fb7185;
+  }
+
+  .svg-node-btn {
+    cursor: pointer;
+  }
+
+  .svg-node-btn:hover .svg-node-box,
+  .svg-node-btn:focus-visible .svg-node-box {
+    fill: #dff0fc;
+    stroke: #0369a1;
+  }
+
+  .dark .svg-node-btn:hover .svg-node-box,
+  .dark .svg-node-btn:focus-visible .svg-node-box {
+    fill: #173d5e;
+    stroke: #bae6fd;
+  }
+
+  .svg-node-done {
+    fill: #d1fae5;
+    stroke: #047857;
+  }
+
+  .dark .svg-node-done {
+    fill: #0d3e32;
+    stroke: #34d399;
+  }
+
+  .svg-node-active {
+    fill: #fef3c7;
+    stroke: #b45309;
+  }
+
+  .dark .svg-node-active {
+    fill: #3c2a0d;
+    stroke: #fcd34d;
+  }
+
+  .svg-ponr-badge {
+    fill: #be123c;
+  }
+
+  .dark .svg-ponr-badge {
+    fill: #e11d48;
+  }
+
+  .svg-ponr-text {
+    fill: #ffffff;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 700;
+  }
+
+  /* 4 Crystal Hues + Starter + Darkness for SVG orbs & matrix headers */
+  .svg-crystal-starter {
+    fill: #475569;
+  }
+
+  .dark .svg-crystal-starter {
+    fill: #94a3b8;
+  }
+
+  .svg-crystal-wind {
+    fill: #059669;
+  }
+
+  .svg-crystal-fire {
+    fill: #ea580c;
+  }
+
+  .svg-crystal-water {
+    fill: #2563eb;
+  }
+
+  .svg-crystal-earth {
+    fill: #d97706;
+  }
+
+  .svg-crystal-darkness {
+    fill: #7c3aed;
+  }
+
+  .svg-tier-band {
+    fill: #eef6fc;
+    stroke: #a9c7de;
+  }
+
+  .dark .svg-tier-band {
+    fill: #0a1b2b;
+    stroke: rgba(186, 230, 253, 0.22);
+  }
+
+  .svg-job-card {
+    fill: #ffffff;
+    stroke: #0d4b7a;
+    transition: fill 140ms ease, stroke 140ms ease;
+  }
+
+  .dark .svg-job-card {
+    fill: #102940;
+    stroke: #38bdf8;
+  }
+
+  .svg-job-selected {
+    fill: #e0f2fe;
+    stroke: #0369a1;
+  }
+
+  .dark .svg-job-selected {
+    fill: #16466d;
+    stroke: #fef08a;
+  }
+
+  .svg-job-eureka {
+    fill: #f5f3ff;
+    stroke: #7c3aed;
+  }
+
+  .dark .svg-job-eureka {
+    fill: #241942;
+    stroke: #c084fc;
+  }
+
+  .svg-node-btn:hover .svg-job-card,
+  .svg-node-btn:focus-visible .svg-job-card,
+  .svg-node-btn:hover .svg-job-eureka,
+  .svg-node-btn:focus-visible .svg-job-eureka {
+    fill: #dff0fc;
+    stroke: #0369a1;
+  }
+
+  .dark .svg-node-btn:hover .svg-job-card,
+  .dark .svg-node-btn:focus-visible .svg-job-card,
+  .dark .svg-node-btn:hover .svg-job-eureka,
+  .dark .svg-node-btn:focus-visible .svg-job-eureka {
+    fill: #1a466b;
+    stroke: #bae6fd;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ff3-target-highlight {
+    animation: none;
+  }
+}
