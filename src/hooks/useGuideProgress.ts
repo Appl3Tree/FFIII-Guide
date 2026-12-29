@@ -30,8 +30,11 @@ import {
   hasMeaningfulProgress,
   isSameProgress,
   mergeStates,
+  runSessionScopedWrite,
+  shouldPushLocalPreferences,
   statesDiffer,
   type ConditionalWriteResult,
+  type WriteSessionOwner,
 } from '../lib/syncEngine';
 import type {
   GuidePreferences,
@@ -276,6 +279,7 @@ export function useGuideProgress(): {
   const writeInFlightRef = useRef(false);
   const writePendingRef = useRef(false);
   const activeWritePromiseRef = useRef<Promise<void> | null>(null);
+  const activeWriteOwnerRef = useRef<WriteSessionOwner | null>(null);
 
   const clearDebounceTimer = useCallback(() => {
     if (debounceTimerRef.current !== null) {
@@ -294,40 +298,31 @@ export function useGuideProgress(): {
 
   const flushCloudWrite = useCallback(
     async (uid: string, gen: number): Promise<void> => {
-      if (
-        !firebaseEnabled ||
-        !uid ||
-        gen !== authGenRef.current ||
-        activeUidRef.current !== uid ||
-        !cloudReadyRef.current ||
-        conflictRef.current !== null
-      ) {
-        return;
-      }
+      const canContinue = () =>
+        firebaseEnabled &&
+        Boolean(uid) &&
+        gen === authGenRef.current &&
+        activeUidRef.current === uid &&
+        cloudReadyRef.current &&
+        conflictRef.current === null;
 
-      if (writeInFlightRef.current && activeWritePromiseRef.current) {
-        writePendingRef.current = true;
-        return activeWritePromiseRef.current;
-      }
-
-      const run = async (): Promise<void> => {
-        writeInFlightRef.current = true;
-        try {
+      await runSessionScopedWrite(
+        {
+          inFlight: writeInFlightRef,
+          pending: writePendingRef,
+          activePromise: activeWritePromiseRef,
+          activeOwner: activeWriteOwnerRef,
+        },
+        { uid, gen },
+        canContinue,
+        async () => {
           const clients = await loadFirebaseClients();
-          if (
-            !clients ||
-            gen !== authGenRef.current ||
-            activeUidRef.current !== uid
-          ) {
+          if (!clients || !canContinue()) {
             return;
           }
 
           await drainSingleFlightWrites({
-            canContinue: () =>
-              gen === authGenRef.current &&
-              activeUidRef.current === uid &&
-              cloudReadyRef.current &&
-              conflictRef.current === null,
+            canContinue,
             isStale: () =>
               gen !== authGenRef.current || activeUidRef.current !== uid,
             getState: () => stateRef.current,
@@ -365,15 +360,8 @@ export function useGuideProgress(): {
               );
             },
           });
-        } finally {
-          writeInFlightRef.current = false;
-          activeWritePromiseRef.current = null;
-        }
-      };
-
-      const promise = run();
-      activeWritePromiseRef.current = promise;
-      return promise;
+        },
+      );
     },
     [],
   );
@@ -441,6 +429,7 @@ export function useGuideProgress(): {
         unsubscribe = authModule.onAuthStateChanged(auth, (nextUser) => {
           const gen = ++authGenRef.current;
           clearDebounceTimer();
+          writePendingRef.current = false;
           conflictRef.current = null;
           setConflict(null);
           setSyncError(null);
@@ -541,7 +530,12 @@ export function useGuideProgress(): {
               if (isSameProgress(localNow, cloudState)) {
                 if (
                   !statesDiffer(localNow, cloudState) ||
-                  (!hasUidRecord && !wasDirty)
+                  !shouldPushLocalPreferences(
+                    wasDirty,
+                    hasUidRecord,
+                    localNow.updatedAt,
+                    cloudState.updatedAt,
+                  )
                 ) {
                   persistUidRef.current = uid;
                   finishGuestMigration();
