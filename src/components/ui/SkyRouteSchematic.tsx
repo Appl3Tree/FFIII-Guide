@@ -131,10 +131,10 @@ export function SkyRouteSchematic({
   const showMissableSummaryBox = positions.length <= 22;
 
   return (
-    <div className="w-full overflow-x-auto">
+    <div className="w-full max-w-full overflow-x-auto">
       <svg
         viewBox="0 0 980 652"
-        className="h-auto w-full min-w-[700px] select-none"
+        className="block h-auto w-full min-w-[560px] select-none md:min-w-0"
         role="group"
         aria-label="Final Fantasy III route overview showing all 22 walkthrough stops and permanent cutoff markers"
         xmlns="http://www.w3.org/2000/svg"

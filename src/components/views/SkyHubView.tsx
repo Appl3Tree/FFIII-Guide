@@ -234,9 +234,9 @@ export function SkyHubView({
       <section className="ff3-window overflow-hidden">
         <div className="ff3-window-header px-3.5 py-5 sm:px-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-start gap-3.5">
+            <div className="flex min-w-0 grow basis-full items-start gap-3.5 sm:basis-96">
               <SkyCrystalCrest className="h-12 w-12 shrink-0" decorative={false} />
-              <div className="space-y-1">
+              <div className="min-w-0 flex-1 space-y-1">
                 <p className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-200">
                   Floating Continent · Zero-Missable Guide
                 </p>
@@ -369,15 +369,15 @@ export function SkyHubView({
                   key={card.key}
                   type="button"
                   onClick={() => onNavigate(card.view)}
-                  className={`flex flex-col gap-2 rounded-lg p-3.5 text-left transition-colors ${
+                  className={`flex min-w-0 flex-col gap-2 rounded-lg p-3.5 text-left transition-colors ${
                     cleared
                       ? 'ff3-gate-safe'
                       : 'ff3-gate-cutoff hover:border-sky-600 dark:hover:border-sky-300'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-display text-sm font-bold text-ink">{card.title}</span>
-                    <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-ink">
+                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                    <span className="min-w-0 font-display text-sm font-bold text-ink">{card.title}</span>
+                    <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-bold text-ink">
                       {cleared ? (
                         <CheckCircle2
                           className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-300"
@@ -464,7 +464,7 @@ export function SkyHubView({
 
       {/* 6-Card Section Overview */}
       <section
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
         aria-label="Guide sections overview"
       >
         {sectionCards.map((card) => {
@@ -474,11 +474,11 @@ export function SkyHubView({
               key={card.view}
               type="button"
               onClick={() => onNavigate(card.view)}
-              className="ff3-window flex flex-col gap-2.5 p-4 text-left transition-colors hover:border-sky-600 dark:hover:border-sky-300"
+              className="ff3-window flex min-w-0 flex-col gap-2.5 p-4 text-left transition-colors hover:border-sky-600 dark:hover:border-sky-300"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 font-display text-sm font-bold text-ink">
-                  <Icon className="h-4 w-4 text-crystal" aria-hidden="true" />
+              <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
+                <span className="inline-flex min-w-0 items-center gap-2 font-display text-sm font-bold text-ink">
+                  <Icon className="h-4 w-4 shrink-0 text-crystal" aria-hidden="true" />
                   <span>{card.title}</span>
                 </span>
                 <span className="font-mono text-xs font-bold text-crystal">{card.count}</span>

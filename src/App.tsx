@@ -602,7 +602,7 @@ export default function App() {
           <div className="sticky top-20">{renderSidebar('rail-playstyle')}</div>
         </aside>
 
-        <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">
+        <main id="main-content" tabIndex={-1} className="min-w-0 max-w-full flex-1">
           <ViewBoundary viewName={viewTitleMap[activeView]}>
             <Suspense
               fallback={

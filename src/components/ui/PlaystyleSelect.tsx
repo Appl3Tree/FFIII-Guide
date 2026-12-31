@@ -98,15 +98,15 @@ export function PlaystyleSelect({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(mode)}
             onKeyDown={(e) => handleRadioKeyDown(e, idx)}
-            className={`flex flex-col gap-2 rounded-lg border-2 p-3.5 text-left transition-colors ${
+            className={`flex min-w-0 flex-col gap-2 rounded-lg border-2 p-3.5 text-left transition-colors ${
               selected
                 ? 'border-sky-700 bg-sky-500/15 dark:border-sky-300 dark:bg-sky-400/15'
                 : 'ff3-panel hover:border-sky-800 dark:hover:border-sky-300/70'
             }`}
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 font-display text-sm font-bold text-ink">
-                <ModeIcon mode={mode} className="h-4 w-4 text-crystal" />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex min-w-0 items-center gap-2 font-display text-sm font-bold text-ink">
+                <ModeIcon mode={mode} className="h-4 w-4 shrink-0 text-crystal" />
                 <span>{meta.shortLabel}</span>
               </span>
               {selected && (

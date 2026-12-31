@@ -68,10 +68,10 @@ export function CrystalJobWheelSchematic({
   const prismLineId = `${uid}-crystal-line`;
 
   return (
-    <div className="w-full overflow-x-auto">
+    <div className="w-full max-w-full overflow-x-auto">
       <svg
         viewBox="0 0 980 524"
-        className="h-auto w-full min-w-[700px] select-none"
+        className="block h-auto w-full min-w-[560px] select-none md:min-w-0"
         role="group"
         aria-label="Interactive 22-Job Four-Crystal Unlock Matrix in Pixel Remaster unlock order from Starter through Wind, Fire, Water, and Earth plus Eureka"
         xmlns="http://www.w3.org/2000/svg"
