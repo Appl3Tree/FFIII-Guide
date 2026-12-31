@@ -738,7 +738,7 @@ export const JOB_CLASSES: readonly JobClassEntry[] = [
       card: 'White Mage Card',
       item: 'Angel Robe',
       slot: 'Body',
-      stats: '45 DEF, 48 MDEF',
+      stats: '45 DEF, 45 MDEF, MND +20 (3D Remake only; some older guides report 48 MDEF, MND +28)',
     },
   },
   {
@@ -1134,7 +1134,7 @@ export const JOB_CLASSES: readonly JobClassEntry[] = [
       {
         name: 'Sing (4 Job-Level Songs)',
         kind: 'command',
-        detail: 'Always acts FIRST in the turn at 0 MP and does NOT depend on which Harp is equipped in Pixel Remaster! Unlocks permanently by Job Level: Paeon (Job Level 1, 10–19% Max HP party heal), Minuet (Job Level 10, +20–29% ATK and INT for 2 turns), Elegy (Job Level 20, -20–29% physical and magic damage taken for 2 turns), and Requiem (Job Level 30, random status ailment on all enemies). Different songs stack; singing the same song refreshes its timer.',
+        detail: 'Sing goes first, costs no MP, and works with any harp. By Job Level, you get Paeon (1, heals 10–19% of the party’s max HP), Minuet (10, +20–29% Attack and Intellect for 2 turns), Elegy (20, -20–29% physical and magic damage taken for 2 turns), and Requiem (30, tries to inflict a random status on all enemies). Different songs stack; singing the same song refreshes its timer.',
       },
     ],
     remake3dDelta: '3D Remake ties 5 songs to 5 specific Harps (Madhura=Minne, Loki=Minuet, Lamia=Requiem [% Current HP dmg up to 9,999!], Dream=Paeon, Apollo=Elegy), forcing mid-battle Harp swaps to alternate songs.',
@@ -1494,7 +1494,7 @@ export const BARD_SONGS_PR: readonly BardSongEntry[] = [
     target: 'All Allies',
     duration: 'Instant',
     effect:
-      'Restores 10% of each ally’s maximum HP at Job Level 1, rising to 19% by Job Level 99.',
+      'Restores 10% to 19% of each ally’s max HP. One report uses 10% + floor(Job Level / 11)% (19% at Job Level 99); another adds 1 point every 10 Job Levels (19% at 90). The exact levels for each increase are not confirmed in Pixel Remaster.',
   },
   {
     id: 'bard-pr-minuet',
@@ -1527,7 +1527,7 @@ export const BARD_SONGS_PR: readonly BardSongEntry[] = [
     target: 'All Enemies',
     duration: 'Instant',
     effect:
-      'Attempts to inflict a random status ailment on all enemies, including Paralyze, Sleep, or Confuse.',
+      'Tries to inflict a random status on all enemies: Sleep, Confuse, Paralyze, or a fourth status (some guides list Blind, others Poison; not confirmed). Use it to disrupt groups, not when you need a specific status.',
   },
 ] as const;
 
@@ -1824,7 +1824,7 @@ export const MASTERY_3D_ITEMS: readonly Mastery3DEntry[] = [
     card: 'White Mage Card',
     item: 'Angel Robe',
     slot: 'Body',
-    stats: '45 DEF, 48 MDEF',
+    stats: '45 DEF, 45 MDEF, MND +20 (3D Remake only; some older guides report 48 MDEF, MND +28)',
   },
   {
     id: 'mastery3d-black-mage',

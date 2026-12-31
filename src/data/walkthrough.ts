@@ -716,8 +716,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     isOneTimeDungeon: true,
     summary: 'Open both Wrecked Ship chests on your first visit. The ship disappears after you defeat Kraken in the Cave of Tides.',
     directions: [
-      'Before leaving the Floating Continent, give your front-line fighters Flame Mail to halve Ice damage. Bring an Antidote or Hi-Potion for the ship, Gold Needles for Cockatrices, and Thundara for Kraken.',
-      'Fly to the small island in the northeast and land on the water by the Wrecked Ship. On board, walk south and climb down the ladder by the mast. Go right through the hold and down the second ladder. Open both chests for Zeus\'s Wrath and the Blood Sword (55 ATK; it drains HP and works well on a Knight). Check for 2 of 2 chests before you leave. Give Aria an Antidote or Hi-Potion to help her up so she can join you.',
+      'Before leaving the Floating Continent, give your front-line fighters Flame Mail to halve Ice damage. Bring an Antidote for Aria, Gold Needles for Cockatrices, and Thundara for Kraken.',
+      'Fly to the small island in the northeast and land on the water by the Wrecked Ship. On board, walk south and climb down the ladder by the mast. Go right through the hold and down the second ladder. Open both chests for Zeus\'s Wrath and the Blood Sword (55 ATK; it drains HP and works well on a Knight). Give Aria an Antidote to wake her. A Hi-Potion, Eye Drops, or Gnomish Bread also works, but a plain Potion does not.',
       'Fly southeast to the southern shore of the large island and enter the Temple of Water. The two pots on the right restore HP and MP or revive your party once each. Save them until needed. Go north to the 3F altar so Aria can take the Water Crystal Shard.',
       'Enter the Cave of Tides north of the temple. After Aria opens the door, follow B1 across the west bridge and down. On B2, go west and take the north branch, which loops south to B3. On B3, skip the upward stairs and cross the east bridge to the path south to B4. Follow B4 to the crystal room. There are no chests here, but look for #075–#079. Agaliarept (#079) appears in the water on B3 and B4, and Roper (#078) can drop Heavenly Wrath or have it stolen.',
       'Kraken uses Ice magic on most turns. Keep Flame Mail on, let your Knight recover HP with the Blood Sword, and hit its Lightning weakness with Thundara, Zeus\'s Wrath, or Heavenly Wrath used through Alchemy.',
@@ -857,8 +857,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       'Fly southwest to Duster on the island in the middle of the map. Sell the 11 Golden Swords from Goldor Manor for 27,500 Gil if you still have them. Search the grass in the northeast and northwest corners for one Earthen Drums in each spot. You can also buy Bard and Geomancer gear or Rune Bracers, which block Petrify, Mini, and Toad.',
       'Fly to the northern tip of the northwest continent, staying well north of Saronia. Enter Chocobo Wood #7 west of Replito. In Replito, search the pine left of the entrance for a Turtle Shell. Go through the trees in the northwest for another Turtle Shell and an Elixir just below it. Search the southeast grass path just above the Gulgan for Phoenix Down (4 of 4 hidden items).',
       'Go through the trees beside the northeastern house to enter from behind. Examine the rightmost candle and go east through the new passage for the Elixir chest. Buy all five summon scrolls for Summon Master: Escape, Icen, Spark, Heatra, and Hyper. Equip a scroll on an Evoker to call that creature in battle; the effect changes randomly with each cast.',
-      'Land the Enterprise on the enclosed lake east of Falgabard and walk into Chocobo Wood #8 now. Later airships have trouble landing here. While flying east, enter Chocobo Wood #9 north of the Temple of Water, #10 south of Goldor Manor, and #11 southeast of Amur.',
-      'Land on the open sea east and south of Amur. Sail until you encounter #112 Sea Dragon (860 HP, weak to Lightning). Before flying over Saronia, check for Chocobo Wood #8 and all 10 sea enemies: #031–#035 in the inner sea, #071–#074 north of the Tower of Owen, and #112 Sea Dragon.',
+      'Land the Enterprise on the enclosed lake east of Falgabard and walk into Chocobo Wood #8 now. The Invincible cannot land there. While flying east, enter Chocobo Wood #9 north of the Temple of Water, #10 south of Goldor Manor, and #11 southeast of Amur.',
+      'Land on the Surface World sea east and south of Amur and sail until you find #112 Sea Dragon (860 HP, weak to Lightning). This is the safest time to get it: a Canoe encounter in the rivers around Saronia is reported after the crash, but not confirmed on every platform. Before flying over Saronia, check for Chocobo Wood #8 and all 10 sea enemies: #031–#035 in the inner sea, #071–#074 north of the Tower of Owen, and #112 Sea Dragon.',
     ],
     inlineShops: [
       {
@@ -899,7 +899,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         location: 'East of Falgabard',
         category: 'key-item',
         recovery: 'pre-saronia-sea',
-        note: 'Land on the lake with the Enterprise and walk into the woods now. Do not count on landing here later.',
+        note: 'Visit now with the Enterprise. The Invincible cannot land here.',
       },
       {
         id: 'pickup-surface-sea-five',
@@ -907,7 +907,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         location: 'Ocean outside Amur & north of Tower of Owen',
         category: 'missable-bestiary',
         recovery: 'pre-saronia-sea',
-        note: 'Look for #112 Sea Dragon on the open sea before Saronia shoots down the Enterprise.',
+        note: 'Look for #112 Sea Dragon in the open sea outside Amur before Saronia shoots down the Enterprise.',
       },
     ],
     gate: {
@@ -1247,7 +1247,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       'Step outside to face #209 Bahamut. Attack with Aeroga or a Jump using a Wind Spear, and use Curaja to recover from Mega Flare. Reflect does not stop it in Pixel Remaster. Victory gives you Bahamur.',
       'For Summon Master, equip all eight summon spells on one Evoker at the same time: Escape, Icen, Spark, Heatra, Hyper, Catastro, Leviath, and Bahamur. Beating the three bosses also opens up extra copies of their spells at a later shop.',
       'Walk inside each of the 13 Chocobo Woods to count it toward Adventurous Wayfarer (73 map locations). On the Floating Continent, find #1 north of Gulgan Gulch, #2 between Dwarven Hollows and Molten Cave, and #3 east of the Village of the Ancients.',
-      'On the western continent below, find #4 on the peninsula south of Saronia, #5 at the river mouth southwest of Saronia, #6 along Saronia\'s west coast between #5 and #7, and #7 on the north coast west of Replito. You should have visited #8 by the enclosed lake east of Falgabard in Stop 12, before the Enterprise is lost.',
+      'On the western continent below, find #4 on the peninsula south of Saronia, #5 at the river mouth southwest of Saronia, #6 along Saronia\'s west coast between #5 and #7, and #7 on the north coast west of Replito. If you missed #8 east of Falgabard in the Enterprise, the Invincible cannot land there. Try switching back to the Nautilus at the Ancient Ruins to land on the grass beside the clearing (reported; not confirmed on every platform).',
       'On the eastern continent, find #9 north of the Temple of Water, #10 south of Goldor Manor, #11 southeast of Amur, #12 northwest of the four Ancient Statues, and #13 west of the Cave of Shadows.',
     ],
     bossCards: [

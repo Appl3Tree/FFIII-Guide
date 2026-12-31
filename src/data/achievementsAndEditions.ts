@@ -167,7 +167,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: true,
     xboxIncluded: true,
     linkedStepId: 'step-17-optional-summons-and-woods',
-    tip: 'MISSABLE: Manually walk into Living Woods BEFORE Castle Hein (it seals after Hein!), visit Chocobo Wood #8 east of Falgabard with Enterprise BEFORE Saronia, and enter all 13 Chocobo Woods before the 8F Mirror.',
+    tip: 'MISSABLE: Manually walk into Living Woods BEFORE Castle Hein (it seals after Hein!), visit Chocobo Wood #8 east of Falgabard BEFORE Saronia with the Enterprise (the Invincible cannot land there; some guides report a later Nautilus landing), and enter all 13 Chocobo Woods before the 8F Mirror.',
   },
   {
     id: 'ach-job-trainee',
