@@ -64,7 +64,7 @@ export function BossQuickCardPanel({
         <div className="rounded-md bg-sky-950/[0.04] p-2 dark:bg-sky-200/[0.05]">
           <dt className="flex items-center gap-1 font-semibold uppercase tracking-wide text-ink-muted">
             <Shield className="h-3.5 w-3.5 text-sky-700 dark:text-sky-300" aria-hidden="true" />
-            <span>Elem. Resists</span>
+            <span>Elemental Resistances</span>
           </dt>
           <dd className="mt-0.5 font-medium text-ink">{boss.elementalResistances}</dd>
         </div>
@@ -82,13 +82,15 @@ export function BossQuickCardPanel({
         <div className="rounded-md border-l-2 border-rose-700 bg-rose-800/10 px-2.5 py-2 dark:border-rose-400 dark:bg-rose-500/15">
           <p className="flex items-center gap-1.5 font-bold text-rose-950 dark:text-rose-100">
             <Skull className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Kill-Move Watch: {boss.killMoveWarning}</span>
+            <span>Watch for: {boss.killMoveWarning}</span>
           </p>
         </div>
 
-        <p className="leading-relaxed text-ink-secondary">
-          <strong className="text-ink">Recommended Jobs:</strong> {boss.recommendedJobs}
-        </p>
+        {boss.recommendedJobs && (
+          <p className="leading-relaxed text-ink-secondary">
+            <strong className="text-ink">Recommended Jobs:</strong> {boss.recommendedJobs}
+          </p>
+        )}
         <p className="leading-relaxed text-ink-secondary">
           <strong className="text-ink">Tactics:</strong> {boss.tactics}
         </p>

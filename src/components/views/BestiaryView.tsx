@@ -154,7 +154,7 @@ export function BestiaryView({
           {(stats.remainingMissables.length > 0 || stats.remainingRares.length > 0) && (
             <div className="grid gap-3 lg:grid-cols-2">
               {stats.remainingMissables.length > 0 && (
-                <div className="ff3-gate-ponr rounded-md p-3 text-xs">
+                <div className="ff3-gate-cutoff rounded-md p-3 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="flex items-center gap-1.5 font-bold text-ink">
                       <AlertTriangle

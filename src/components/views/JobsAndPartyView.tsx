@@ -74,15 +74,15 @@ const DEEP_REF_TABS: readonly {
   label: string;
   shortCount: string;
 }[] = [
-  { id: 'terrain', label: 'Geomancer Terrain', shortCount: '8 PR + A–E' },
-  { id: 'bard', label: 'Bard Songs', shortCount: '4 PR vs 5 3D' },
-  { id: 'summons', label: 'Evoker vs. Summoner', shortCount: '8 Eidolons' },
-  { id: 'stats', label: 'Lv.99 Stat & HP-VIT', shortCount: '22 Jobs' },
+  { id: 'terrain', label: 'Geomancer Terrain', shortCount: '8 Spells · A–E' },
+  { id: 'bard', label: 'Bard Songs', shortCount: '4 Songs + 3D Notes' },
+  { id: 'summons', label: 'Evoker vs. Summoner', shortCount: '8 Summons' },
+  { id: 'stats', label: 'Lv.99 Stats & HP', shortCount: '22 Jobs' },
   { id: 'mastery3d', label: '3D Lv.99 Mastery', shortCount: '23 Items' },
 ];
 
 const STAT_SORT_KEYS: readonly { key: StatSortKey; label: string }[] = [
-  { key: 'order', label: 'PR Unlock Order' },
+  { key: 'order', label: 'Unlock Order' },
   { key: 'str', label: 'STR' },
   { key: 'agi', label: 'AGI' },
   { key: 'vit', label: 'VIT (HP)' },
@@ -307,10 +307,10 @@ export function JobsAndPartyView({
         <div className="ff3-window-header flex flex-wrap items-center justify-between gap-3 px-3.5 py-4 sm:px-5">
           <div className="space-y-1">
             <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
-              22 Crystal Jobs, Abilities &amp; Party Presets
+              22 Jobs, Abilities &amp; Party Setups
             </h1>
             <p className="text-xs text-sky-100 sm:text-sm">
-              Complete Pixel Remaster abilities, exact formulas, Lv.99 stats &amp; MP pools, 3D Remake deltas, and boss-ready party formations.
+              Complete Pixel Remaster abilities, exact formulas, Lv.99 stats &amp; MP pools, optional 3D Remake differences, and ready-made boss party setups.
             </p>
           </div>
           <div className="rounded bg-black/30 px-3 py-1.5 text-right font-mono text-xs text-sky-200">
@@ -346,9 +346,9 @@ export function JobsAndPartyView({
               aria-hidden="true"
             />
             <p className="leading-relaxed text-ink-secondary">
-              <strong className="text-ink">Pixel Remaster Core Rules:</strong> Zero Capacity Point penalty and zero Job Adjustment Phase. Performing <strong className="text-ink">5 actions</strong> (including Defend/Guard; Row &amp; Flee do not count) raises Job Level by +1 (max +1/battle, cap JL 99). <strong className="text-ink">HP is the only stat retained across job changes</strong> (governed by base job VIT at level-up — level as Viking or Black Belt for 9,999 HP).
+              <strong className="text-ink">Pixel Remaster Job Rules:</strong> Switching jobs is free and has no stat penalty. Taking <strong className="text-ink">5 actions in battle</strong> (Defend and Guard count; Row and Flee do not) raises Job Level by +1 (up to +1 per battle, max Job Level 99). <strong className="text-ink">HP is the only stat you keep when you switch jobs</strong>, and each level-up uses your current job&apos;s base Vitality (VIT)—leveling as a Viking or Black Belt lets you reach 9,999 HP.
               {platform === '3d-remake'
-                ? ' Active 3D Remake mode highlights all 3D command differences, JEXP scaling, and Legendary Smith Lv.99 Mastery items below.'
+                ? ' With 3D Remake Notes active, all 3D command changes, Job EXP scaling, and Legendary Smith Lv.99 Mastery rewards are highlighted below.'
                 : ''}
             </p>
           </div>
@@ -362,12 +362,12 @@ export function JobsAndPartyView({
         </div>
       </section>
 
-      {/* 22 Job Dossiers */}
-      <section className="space-y-3" aria-label="22 Job class dossiers">
+      {/* 22 Job Guides */}
+      <section className="space-y-3" aria-label="22 Job class guides">
         <div className="ff3-window space-y-3 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-base font-bold text-ink">
-              All 22 Pixel Remaster Job Dossiers
+              All 22 Pixel Remaster Job Guides
             </h2>
             <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
               <Search
@@ -428,7 +428,7 @@ export function JobsAndPartyView({
           <div className="ff3-window p-8 text-center">
             <Layers className="mx-auto h-7 w-7 text-ink-muted" aria-hidden="true" />
             <p className="mt-2 font-display text-base font-bold text-ink">
-              No job dossiers match your filter.
+              No jobs match your filter.
             </p>
           </div>
         ) : (
@@ -536,7 +536,7 @@ export function JobsAndPartyView({
                       <strong className="text-ink">Strengths:</strong> {job.strengths}
                     </p>
                     <p className="leading-relaxed text-ink-secondary">
-                      <strong className="text-ink">Best Use Windows:</strong> {job.bestUseWindows}
+                      <strong className="text-ink">When to Use It:</strong> {job.bestUseWindows}
                     </p>
                     <div className="grid gap-1 border-t ff3-divider pt-1.5 sm:grid-cols-2">
                       <p className="text-ink-secondary">
@@ -566,7 +566,7 @@ export function JobsAndPartyView({
                       className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs font-semibold text-ink transition-colors hover:bg-sky-500/10"
                     >
                       <span>
-                        PR Ability Formulas &amp; Mechanics ({job.prAbilities.length})
+                        Ability Formulas &amp; Details ({job.prAbilities.length})
                       </span>
                       <ChevronDown
                         className={`h-4 w-4 shrink-0 text-ink-muted transition-transform ${
@@ -622,7 +622,7 @@ export function JobsAndPartyView({
                     >
                       <span className="flex min-w-0 flex-wrap items-center gap-1.5">
                         <span className="ff3-pill recovery-3d">
-                          {platform === '3d-remake' ? '3D Remake Active' : '3D Remake Delta'}
+                          {platform === '3d-remake' ? '3D Remake Active' : '3D Remake Note'}
                         </span>
                         {job.mastery3d && (
                           <span className="truncate font-normal text-ink-secondary">
@@ -678,10 +678,10 @@ export function JobsAndPartyView({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="space-y-0.5">
               <h2 className="font-display text-lg font-bold text-white">
-                Deep Job Abilities &amp; Mechanics Reference
+                Job Abilities &amp; Stats
               </h2>
               <p className="text-xs text-sky-100">
-                Datamined Pixel Remaster formulas &amp; 3D Remake comparisons — Terrain, Bard Songs, Eidolons, Lv.99 Stat/HP-VIT Matrix &amp; 23 Mastery Items.
+                Exact Pixel Remaster formulas and optional 3D Remake comparisons — Terrain, Bard Songs, Eidolons, Lv.99 Stats &amp; HP Growth, and 23 Mastery Items.
               </p>
             </div>
           </div>
@@ -737,8 +737,8 @@ export function JobsAndPartyView({
                 </p>
                 <p className="leading-relaxed text-ink-secondary">
                   <strong className="text-ink">0 MP cost</strong>,{' '}
-                  <strong className="text-ink">never backfires</strong> (FC backfire removed),{' '}
-                  <strong className="text-ink">all 8 PR spells are Non-Elemental</strong>, and casts ignore Back Row, Mini physical penalties, and enemy MDEF/resistances. All spells in the current area&apos;s group are available from <strong className="text-ink">JL 1</strong>; higher JL, INT &amp; SPR scale damage modestly.
+                  <strong className="text-ink">never backfires</strong> (unlike the original Famicom version), and{' '}
+                  <strong className="text-ink">all 8 Pixel Remaster spells are Non-Elemental</strong>. Terrain ignores Back Row, Mini attack penalties, and enemy Magic Defense or resistances. Every spell in the current area&apos;s group is available starting at <strong className="text-ink">Job Level 1</strong>, and higher Job Level, Intellect (INT), and Spirit (SPR) raise damage modestly.
                 </p>
               </div>
 
@@ -754,7 +754,7 @@ export function JobsAndPartyView({
                         <th className="px-3 py-2">Target</th>
                         <th className="px-3 py-2">Element</th>
                         <th className="px-3 py-2">Effect &amp; Scaling</th>
-                        <th className="px-3 py-2">PR Groups</th>
+                        <th className="px-3 py-2">Groups</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y ff3-divider">
@@ -805,7 +805,7 @@ export function JobsAndPartyView({
 
               <div className="space-y-2">
                 <h3 className="font-display text-sm font-bold text-ink">
-                  PR Terrain Groups A–E &amp; Triggering Locations
+                  Pixel Remaster Terrain Groups A–E &amp; Where Each Triggers
                 </h3>
                 <div className="grid gap-3 md:grid-cols-2">
                   {GEOMANCER_TERRAIN_GROUPS.map((grp) => {
@@ -870,12 +870,10 @@ export function JobsAndPartyView({
                 className="ff3-prism-banner space-y-1 rounded-lg p-3 text-xs scroll-mt-24"
               >
                 <p className="font-bold text-ink">
-                  Pixel Remaster Sing Rules — Priority Action &amp; Job-Level Unlocks (NOT Harp-Locked!)
+                  How Sing Works in Pixel Remaster
                 </p>
                 <p className="leading-relaxed text-ink-secondary">
-                  <strong className="text-ink">Always acts FIRST in the turn</strong> at{' '}
-                  <strong className="text-ink">0 MP</strong>, and{' '}
-                  <strong className="text-ink">does NOT depend on which Harp is equipped</strong> in PR! All 4 songs unlock permanently by Bard Job Level (1/10/20/30). Different songs stack (e.g., alternating Minuet + Elegy); buffs last 2 turns (turn 1 uses Bard&apos;s JL; turn 2 uses each recipient&apos;s JL).
+                  Sing goes first each turn, costs 0 MP, and works no matter which harp you equip. The four songs unlock permanently at Bard Job Levels 1, 10, 20, and 30. Alternate Minuet and Elegy to keep both active. Each boost lasts two turns: the first uses the Bard&apos;s Job Level, and the second uses each ally&apos;s Job Level.
                 </p>
               </div>
 
@@ -888,10 +886,10 @@ export function JobsAndPartyView({
                     <thead>
                       <tr className="ff3-panel-muted border-b ff3-divider font-mono text-[11px] uppercase text-ink-secondary">
                         <th className="px-3 py-2">Song (EN / JP)</th>
-                        <th className="px-3 py-2">PR Unlock</th>
+                        <th className="px-3 py-2">Unlock</th>
                         <th className="px-3 py-2">Target</th>
                         <th className="px-3 py-2">Duration</th>
-                        <th className="px-3 py-2">Exact PR Effect &amp; Formula</th>
+                        <th className="px-3 py-2">Exact Effect &amp; Formula</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y ff3-divider">
@@ -993,12 +991,14 @@ export function JobsAndPartyView({
                 className="ff3-prism-banner space-y-1 rounded-lg p-3 text-xs scroll-mt-24"
               >
                 <p className="font-bold text-ink">
-                  Evoker (50/50 White vs. Black) vs. Summoner &amp; PR Sage (100% High-Level Combination)
+                  Evoker (50/50 White vs. Black) vs. Summoner &amp; Pixel Remaster Sage (100% High-Level)
                 </p>
                 <p className="leading-relaxed text-ink-secondary">
-                  <strong className="text-ink">Evoker</strong> rolls 50% White / 50% Black per cast (Black summons deterministically target the front-most enemy and benefit from elemental Rod boosts).{' '}
-                  <strong className="text-ink">Summoner &amp; PR Sage</strong> ALWAYS fire the High-Level Combined effect.{' '}
-                  <span className="ff3-pill recovery-3d mx-1">3D Note</span> In 3D Remake, Sage is downgraded to Evoker&apos;s 50/50 table! Lv.1–5 sold at Replito &amp; Doga&apos;s Village; Lv.6–8 drop from Odin, Leviathan &amp; Bahamut (boss-gated in PR Eureka shop).
+                  <strong className="text-ink">Evoker</strong> has a 50% chance for the White effect and a 50% chance for the Black effect each time you cast. Black effects that hit one enemy target the front enemy and take on bonuses from elemental rods.{' '}
+                  <strong className="text-ink">Summoner and Sage</strong> always cast the high-level effect in Pixel Remaster. Buy Lv. 1–5 scrolls in Replito or Doga&apos;s Village. Earn Lv. 6–8 scrolls by defeating Odin, Leviathan, and Bahamut; Eureka sells replacements after all three are defeated.
+                </p>
+                <p className="leading-relaxed text-ink-secondary">
+                  <span className="ff3-pill recovery-3d mr-1">3D Remake Note</span> Sage uses the same 50/50 effects as Evoker.
                 </p>
               </div>
 
@@ -1010,7 +1010,7 @@ export function JobsAndPartyView({
                       <th className="px-3 py-2">Scroll &amp; Price</th>
                       <th className="px-3 py-2">Evoker — White (50%)</th>
                       <th className="px-3 py-2">Evoker — Black (50%)</th>
-                      <th className="px-3 py-2">Summoner &amp; PR Sage — High-Level (100%)</th>
+                      <th className="px-3 py-2">Summoner &amp; Pixel Remaster Sage — High-Level (100%)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y ff3-divider">
@@ -1076,11 +1076,11 @@ export function JobsAndPartyView({
                   <div className="flex items-center gap-2">
                     <HeartPulse className="h-4 w-4 text-crystal" aria-hidden="true" />
                     <h3 className="font-display text-sm font-bold text-ink">
-                      HP Growth &amp; 9,999 HP VIT Leveling Guide
+                      HP Growth: How to Reach 9,999 HP
                     </h3>
                   </div>
                   <p className="leading-relaxed text-ink-secondary">
-                    <strong className="text-ink">Retention Rule:</strong>{' '}
+                    <strong className="text-ink">What You Keep:</strong>{' '}
                     {HP_GROWTH_AND_JL_RULES.hpRetentionRule}
                   </p>
                   <p className="rounded bg-sky-950/10 px-2.5 py-1.5 font-mono text-[11px] text-ink dark:bg-sky-300/15">
@@ -1106,7 +1106,7 @@ export function JobsAndPartyView({
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-crystal" aria-hidden="true" />
                     <h3 className="font-display text-sm font-bold text-ink">
-                      Job Level (1–99) Curve: PR vs. 3D Remake
+                      Job Level (1–99) Growth: Pixel Remaster vs. 3D Remake
                     </h3>
                   </div>
                   <p className="leading-relaxed text-ink-secondary">
@@ -1114,7 +1114,7 @@ export function JobsAndPartyView({
                     {HP_GROWTH_AND_JL_RULES.prJobLevelRule}
                   </p>
                   <p className="leading-relaxed text-ink-secondary">
-                    <strong className="text-ink">Valid PR Actions:</strong>{' '}
+                    <strong className="text-ink">Actions That Count:</strong>{' '}
                     {HP_GROWTH_AND_JL_RULES.prActionNotes}
                   </p>
                   <div className="rounded border border-violet-700/40 bg-violet-500/10 p-2.5 dark:border-violet-300/40 dark:bg-violet-500/15">
@@ -1132,12 +1132,12 @@ export function JobsAndPartyView({
 
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-display text-sm font-bold text-ink">
-                  All 22 Pixel Remaster Jobs — Verified Lv.99 Base Stats, MP Pools &amp; Equipment
+                  All 22 Pixel Remaster Jobs — Lv.99 Base Stats, MP Pools &amp; Equipment
                 </h3>
                 <div
                   className="flex flex-wrap items-center gap-1"
                   role="group"
-                  aria-label="Sort Lv.99 job stat matrix"
+                  aria-label="Sort Lv. 99 job stats"
                 >
                   <span className="mr-1 text-xs font-semibold text-ink-muted">Sort:</span>
                   {STAT_SORT_KEYS.map((s) => (
@@ -1167,8 +1167,8 @@ export function JobsAndPartyView({
                       <th className="px-2 py-2 text-center">INT</th>
                       <th className="px-2 py-2 text-center">SPR</th>
                       <th className="px-2.5 py-2">Lv.99 MP (Lv.1–8)</th>
-                      <th className="px-2.5 py-2">PR Weapons</th>
-                      <th className="px-2.5 py-2">PR Armor</th>
+                      <th className="px-2.5 py-2">Weapons</th>
+                      <th className="px-2.5 py-2">Armor</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y ff3-divider">
@@ -1233,7 +1233,7 @@ export function JobsAndPartyView({
                 className="rounded-lg border border-violet-700/50 bg-violet-500/10 p-3 text-xs dark:border-violet-300/55 dark:bg-violet-500/15 scroll-mt-24"
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="ff3-pill recovery-3d">3D Remake Exclusive — Absent in PR</span>
+                  <span className="ff3-pill recovery-3d">3D Remake Only — Not in Pixel Remaster</span>
                   <strong className="text-ink">
                     All 23 Legendary Smith Lv.99 Mastery Items &amp; Mastery Cards
                   </strong>
@@ -1311,11 +1311,11 @@ export function JobsAndPartyView({
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-sky-200" aria-hidden="true" />
             <h2 className="font-display text-base font-bold text-white">
-              Curated Party Presets (Early → Garuda → Endgame)
+              Suggested Parties
             </h2>
           </div>
           <span className="font-mono text-[11px] text-sky-200">
-            {PARTY_PRESETS.length} Battle-Tested Formations
+            {PARTY_PRESETS.length} lineups
           </span>
         </div>
 

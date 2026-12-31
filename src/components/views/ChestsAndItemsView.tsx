@@ -44,30 +44,30 @@ const CATEGORY_META: Record<
   { heading: string; description: string; placeholder: string }
 > = {
   weapon: {
-    heading: 'Pixel Remaster Weapons Catalog (84 Verified PR Weapons)',
+    heading: 'Pixel Remaster Weapons List (84 Weapons)',
     description:
-      'Every PR Knife, Sword, Dark Blade, Staff, Rod, Bow, Arrow, Book, Claw, Hammer/Axe, Spear, Throwing weapon, Bell, and Harp—zero 3D-only gear like Gungnir or Ultima Weapon.',
+      'Every Pixel Remaster Knife, Sword, Dark Blade, Staff, Rod, Bow, Arrow, Book, Claw, Hammer, Axe, Spear, Throwing weapon, Bell, and Harp—excluding 3D Remake-only gear like Gungnir or Ultima Weapon.',
     placeholder:
-      'Search weapons by name, Onion Sword, Excalibur, Masamune, Shuriken, job, or dropper...',
+      'Search weapons by name, Onion Sword, Excalibur, Masamune, Shuriken, job, or enemy...',
   },
   armor: {
-    heading: 'Pixel Remaster Armor & Shields Catalog (64 Verified PR Pieces)',
+    heading: 'Pixel Remaster Armor & Shields List (64 Pieces)',
     description:
-      'All 10 Shields, 16 Helms, 25 Body pieces, and 13 Arm pieces including all 5 Ribbons, Crystal Mail, and Onion Armor—zero 3D-only Fuma Garb.',
+      'All 10 Shields, 16 Helms, 25 Body pieces, and 13 Arm pieces including all 5 Ribbons, Crystal Mail, and Onion Armor—excluding 3D Remake-only Fuma Garb.',
     placeholder:
-      'Search armor by name, Ribbon, Onion Shield, Crystal Mail, Genji, resistance, or dropper...',
+      'Search armor by name, Ribbon, Onion Shield, Crystal Mail, Genji, resistance, or enemy...',
   },
   consumable: {
-    heading: 'Pixel Remaster Usable & Battle Items (36 Verified PR Items)',
+    heading: 'Pixel Remaster Usable & Battle Items (36 Items)',
     description:
       'All 36 field consumables, Magic Keys, Gysahl Greens, and spell-casting battle items including Demon\'s Sigh, Chocobo\'s Wrath, and Shining Curtain.',
     placeholder:
-      'Search items by name, Elixir, Demon\'s Sigh, Chocobo\'s Wrath, effect, or dropper...',
+      'Search items by name, Elixir, Demon\'s Sigh, Chocobo\'s Wrath, effect, or enemy...',
   },
   'key-item': {
-    heading: 'Pixel Remaster Key Items (12 Progression Items)',
+    heading: 'Pixel Remaster Key Items (12 Story Items)',
     description:
-      'Every PR progression key item from the Canoe and Nepto Eye to the Four Fangs, Noah\'s Lute, Eureka Key, and Syrcus Key.',
+      'Every Pixel Remaster story item from the Canoe and Nepto Eye to the Four Fangs, Noah\'s Lute, Eureka Key, and Syrcus Key.',
     placeholder:
       'Search key items by name, Canoe, Fang, Levigrass Shoes, Noah\'s Lute, or Eureka Key...',
   },
@@ -353,10 +353,10 @@ export function ChestsAndItemsView({
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
               <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
-                367 Chests, 61 Hidden Items &amp; Complete PR Encyclopedia
+                367 Chests, 61 Hidden Items &amp; Item Guide
               </h1>
               <p className="text-xs text-sky-100 sm:text-sm">
-                Every Pixel Remaster chest sweep (19 missable) and Item Detector hidden pickup (3 missable) plus all {ITEMS_ENCYCLOPEDIA.length} verified PR Weapons, Armor, Usable Items, and Key Items.
+                Every Pixel Remaster treasure chest (19 missable) and hidden item (3 missable), plus all {ITEMS_ENCYCLOPEDIA.length} Weapons, Armor, Usable Items, and Key Items.
               </p>
             </div>
             <div className="rounded bg-black/30 px-3 py-1.5 text-right font-mono text-xs text-sky-200">
@@ -364,8 +364,8 @@ export function ChestsAndItemsView({
                 {totals.doneChests}/{totals.totalChests} Chests · {totals.doneHidden}/{totals.totalHidden} Hidden
               </div>
               <div>
-                Missables {totals.doneMissableChests}/{totals.totalMissableChests} ch ·{' '}
-                {totals.doneMissableHidden}/{totals.totalMissableHidden} hid · Areas{' '}
+                Missables {totals.doneMissableChests}/{totals.totalMissableChests} chests ·{' '}
+                {totals.doneMissableHidden}/{totals.totalMissableHidden} hidden · Areas{' '}
                 {totals.locationsDone}/{CHEST_LOCATIONS.length}
               </div>
             </div>
@@ -410,7 +410,7 @@ export function ChestsAndItemsView({
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className="ff3-panel space-y-1 p-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-ink-secondary">Total PR Chests</span>
+                    <span className="font-semibold text-ink-secondary">Total Chests</span>
                     <span className="font-mono font-bold text-ink">
                       {totals.doneChests} / {totals.totalChests}
                     </span>
@@ -446,8 +446,8 @@ export function ChestsAndItemsView({
                       <span>Permanent Missables</span>
                     </span>
                     <span className="font-mono font-bold text-ink">
-                      {totals.doneMissableChests}/{totals.totalMissableChests} ch ·{' '}
-                      {totals.doneMissableHidden}/{totals.totalMissableHidden} hid
+                      {totals.doneMissableChests}/{totals.totalMissableChests} chests ·{' '}
+                      {totals.doneMissableHidden}/{totals.totalMissableHidden} hidden
                     </span>
                   </div>
                   <progress
@@ -625,9 +625,11 @@ export function ChestsAndItemsView({
             <div className="grid gap-3 md:grid-cols-2">
               {filteredLocations.map((loc) => {
                 const countParts: string[] = [];
-                if (loc.chestCount > 0) countParts.push(`${loc.chestCount} ch`);
-                if (loc.hiddenItemCount > 0) countParts.push(`${loc.hiddenItemCount} hid`);
-                const monoTag = countParts.join(' · ') || '0 ch';
+                if (loc.chestCount > 0) {
+                  countParts.push(`${loc.chestCount} ${loc.chestCount === 1 ? 'chest' : 'chests'}`);
+                }
+                if (loc.hiddenItemCount > 0) countParts.push(`${loc.hiddenItemCount} hidden`);
+                const monoTag = countParts.join(' · ') || '0 chests';
 
                 return (
                   <article
@@ -650,12 +652,12 @@ export function ChestsAndItemsView({
                           </span>
                           {loc.missableChestCount > 0 && (
                             <span className="ff3-pill recovery-missable">
-                              {loc.missableChestCount} Missable Ch
+                              {loc.missableChestCount} Missable {loc.missableChestCount === 1 ? 'Chest' : 'Chests'}
                             </span>
                           )}
                           {loc.missableHiddenCount > 0 && (
                             <span className="ff3-pill recovery-missable">
-                              {loc.missableHiddenCount} Missable Hid
+                              {loc.missableHiddenCount} Missable Hidden
                             </span>
                           )}
                           <RecoveryBadge status={loc.recovery} compact />

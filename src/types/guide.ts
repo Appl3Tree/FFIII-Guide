@@ -64,7 +64,7 @@ export interface BossQuickCard {
   weaknesses: string;
   elementalResistances: string;
   statusImmunities: string;
-  recommendedJobs: string;
+  recommendedJobs?: string;
   killMoveWarning: string;
   tactics: string;
   recovery: RecoveryStatus;
@@ -237,6 +237,7 @@ export interface JobClassEntry {
   name: string;
   crystal: 'Starter' | 'Wind Crystal' | 'Fire Crystal' | 'Water Crystal' | 'Earth Crystal';
   role: string;
+  walkthroughIntro: string;
   signatureCommands: string;
   strengths: string;
   bestUseWindows: string;

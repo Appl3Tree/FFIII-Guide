@@ -109,10 +109,10 @@ export function AchievementsView({
         <div className="ff3-window-header flex flex-wrap items-center justify-between gap-3 px-3.5 py-4 sm:px-5">
           <div className="space-y-1">
             <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
-              Achievements, Trophies &amp; 3D Remake Edition Deltas
+              Achievements, Trophies &amp; 3D Remake Notes
             </h1>
             <p className="text-xs text-sky-100 sm:text-sm">
-              All 31 Pixel Remaster trophies (30 on Xbox omitting Master of III) plus verified DS / PSP / Steam 3D Remake differences.
+              All 31 Pixel Remaster trophies (30 on Xbox without Master of III) plus optional DS / PSP / Steam 3D Remake differences.
             </p>
           </div>
 

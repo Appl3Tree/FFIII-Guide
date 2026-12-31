@@ -235,6 +235,14 @@ assert.ok(searchGuide('Item Detector', true).some((r) => r.targetId === 'ach-ite
 assert.ok(searchGuide('Adventurous Wayfarer', true).some((r) => r.targetId === 'ach-adventurous-wayfarer'));
 assert.ok(searchGuide('Gungnir', true).some((r) => r.targetId === 'delta-gungnir-ultima-fuma'));
 
+// Search result labels use plain language without breaking existing shorthand queries.
+for (const item of [...safeIndex, ...fullIndex]) {
+  assert.doesNotMatch(`${item.title} ${item.subtitle}`, /\b(?:PR|JL|JEXP)\b/, item.id);
+}
+assert.ok(searchGuide('PR Command', true).some((r) => r.id === 'search-ability-job-ranger-0'));
+assert.ok(searchGuide('JL/110', true).some((r) => r.id === 'search-3d-cmd-advance'));
+assert.ok(searchGuide('JEXP curve', true).some((r) => r.targetId === 'ref-stats'));
+
 console.log(
   `[audit-search] PASS — ${safeIndex.length} indexed items across 6 categories, zero spoiler leaks in spoilerSafe=true, all spoiler & player queries verified.`,
 );

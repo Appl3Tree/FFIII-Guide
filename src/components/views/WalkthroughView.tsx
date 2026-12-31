@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { ACHIEVEMENT_BY_ID } from '../../data/achievementsAndEditions';
 import { BESTIARY_BY_NO } from '../../data/bestiary';
-import { CHEST_LOCATION_BY_ID, JOB_CLASSES } from '../../data/chestsAndJobs';
+import { CHEST_LOCATION_BY_ID, JOB_BY_ID, SUMMON_EFFECT_TABLE } from '../../data/chestsAndJobs';
 import { SPELL_BY_ID } from '../../data/magicAndShops';
 import { PLAYSTYLE_META, evaluateGate, getPlaystyleSummary } from '../../data/progressIds';
 import { WALKTHROUGH_STEPS } from '../../data/walkthrough';
@@ -27,7 +27,6 @@ import { resolveSpoilerText } from '../../lib/spoiler';
 import type {
   ActiveView,
   GuidePlatform,
-  JobClassEntry,
   PlaystyleMode,
   RoutePickupCheck,
   WalkthroughStep,
@@ -81,6 +80,28 @@ const PICKUP_CATEGORY_LABELS: Record<RoutePickupCheck['category'], string> = {
   summon: 'Summon',
 };
 
+const MINI_STOP = 3;
+const TOAD_STOP = 5;
+const jobUnlockStops = new Map<string, number>();
+for (const step of WALKTHROUGH_STEPS) {
+  for (const jobId of step.linkedJobIds ?? []) {
+    jobUnlockStops.set(JOB_BY_ID[jobId].name, step.order);
+  }
+}
+
+function jobIsAvailable(jobName: string, stepOrder: number): boolean {
+  const unlockStop = jobUnlockStops.get(jobName);
+  return unlockStop !== undefined && stepOrder >= unlockStop;
+}
+
+function filterEarnedImmunities(immunities: string, stepOrder: number): string {
+  if (stepOrder >= TOAD_STOP) return immunities;
+  return immunities
+    .split(', ')
+    .filter((item) => item !== 'Toad' && (stepOrder >= MINI_STOP || item !== 'Mini'))
+    .join(', ');
+}
+
 export function WalkthroughView({
   checked,
   playstyle,
@@ -100,7 +121,7 @@ export function WalkthroughView({
 }: WalkthroughViewProps) {
   const [actFilter, setActFilter] = useState<'all' | 1 | 2 | 3 | 4>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'remaining' | 'done'>('all');
-  const [ponrOnly, setPonrOnly] = useState(false);
+  const [cutoffOnly, setCutoffOnly] = useState(false);
   const [pulsedStepId, setPulsedStepId] = useState<string | null>(null);
   const [gateBlockMessage, setGateBlockMessage] = useState<string | null>(null);
   const [gateBlockedStepId, setGateBlockedStepId] = useState<string | null>(null);
@@ -112,14 +133,6 @@ export function WalkthroughView({
     () => [...WALKTHROUGH_STEPS].sort((a, b) => a.order - b.order),
     [],
   );
-
-  const jobById = useMemo(() => {
-    const map: Record<string, JobClassEntry> = Object.create(null) as Record<string, JobClassEntry>;
-    for (const job of JOB_CLASSES) {
-      map[job.id] = job;
-    }
-    return map;
-  }, []);
 
   const nextUncheckedIndex = useMemo(() => {
     const idx = orderedSteps.findIndex((s) => !checked[s.checkId]);
@@ -152,7 +165,7 @@ export function WalkthroughView({
     if (!focusModeRef.current) {
       setActFilter('all');
       setStatusFilter('all');
-      setPonrOnly(false);
+      setCutoffOnly(false);
     }
     const timerId = window.setTimeout(() => {
       document.getElementById(`step-${matched.id}`)?.scrollIntoView({
@@ -186,7 +199,7 @@ export function WalkthroughView({
       setGateBlockMessage(null);
     } else {
       const count = gateEval.remainingIds.length;
-      const nextMessage = `Resolve ${count} remaining gate ${count === 1 ? 'item' : 'items'} before advancing past ${focusedStep.gate.title}.`;
+      const nextMessage = `Check off the ${count} remaining ${count === 1 ? 'item' : 'items'} below before moving on.`;
       if (nextMessage !== gateBlockMessage) {
         setGateBlockMessage(nextMessage);
       }
@@ -224,7 +237,7 @@ export function WalkthroughView({
       if (statusFilter === 'remaining' && done) return false;
       if (statusFilter === 'done' && !done) return false;
       if (
-        ponrOnly &&
+        cutoffOnly &&
         !step.isOneTimeDungeon &&
         !step.gate?.isPermanentPonr &&
         step.missableChestCount === 0 &&
@@ -234,7 +247,7 @@ export function WalkthroughView({
       }
       return true;
     });
-  }, [focusMode, focusedStep, orderedSteps, actFilter, statusFilter, ponrOnly, checked]);
+  }, [focusMode, focusedStep, orderedSteps, actFilter, statusFilter, cutoffOnly, checked]);
 
   function jumpToStep(stepId: string) {
     onChangeFocusedStepId(stepId);
@@ -242,7 +255,7 @@ export function WalkthroughView({
     if (!focusMode) {
       setActFilter('all');
       setStatusFilter('all');
-      setPonrOnly(false);
+      setCutoffOnly(false);
       if (jumpTimerRef.current !== null) {
         window.clearTimeout(jumpTimerRef.current);
       }
@@ -265,7 +278,7 @@ export function WalkthroughView({
       const count = gateEval.remainingIds.length;
       setGateBlockedStepId(step.id);
       setGateBlockMessage(
-        `Resolve ${count} remaining gate ${count === 1 ? 'item' : 'items'} before clearing ${step.gate.title}.`,
+        `Check off the ${count} remaining ${count === 1 ? 'item' : 'items'} below before marking this stop complete.`,
       );
       document.getElementById(`gate-${step.gate.id}`)?.scrollIntoView({
         behavior: 'smooth',
@@ -308,10 +321,10 @@ export function WalkthroughView({
         <div className="ff3-window-header flex flex-wrap items-center justify-between gap-3 px-3.5 py-4 sm:px-5">
           <div className="space-y-1">
             <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
-              Chronological 100% Walkthrough
+              Step-by-Step 100% Walkthrough
             </h1>
             <p className="text-xs text-sky-100 sm:text-sm">
-              22 verified stops · 367 chests (19 missable) · 61 hidden items (3 missable) · live cutoff gates, boss cards, and inline notes.
+              22 stops · 367 chests (19 missable) · 61 hidden items (3 missable) · cutoff checklists, boss guides, and town shop tips.
             </p>
           </div>
 
@@ -339,16 +352,14 @@ export function WalkthroughView({
               className={`ff3-rail-btn ${wakeLock.status === 'active' ? 'ff3-rail-btn-active' : ''}`}
               title={
                 !wakeLock.supported
-                  ? 'Screen Wake Lock is not supported in this browser'
-                  : wakeLock.status === 'error' && wakeLock.error
-                    ? wakeLock.error
-                    : 'Keep your device screen awake while playing'
+                  ? 'This browser cannot keep the screen awake'
+                  : 'Keep your device screen awake while playing'
               }
             >
               <Sun className="h-4 w-4" aria-hidden="true" />
               <span>
                 {!wakeLock.supported
-                  ? 'Awake Unsupported'
+                  ? 'Keep Screen Awake Unavailable'
                   : wakeLock.status === 'active'
                     ? 'Screen Awake: ON'
                     : keepAwake && wakeLock.status === 'error'
@@ -359,14 +370,14 @@ export function WalkthroughView({
           </div>
         </div>
 
-        {/* Progress & Live Next PONR Gate Strip */}
+        {/* Progress & Next Cutoff Strip */}
         <div className="space-y-3 p-4 sm:p-5">
           {keepAwake && wakeLock.status === 'error' && wakeLock.error && (
             <p
               role="status"
               className="rounded-md border border-amber-700/50 bg-amber-500/15 px-3 py-2 text-xs font-medium text-ink dark:border-amber-300/50 dark:text-amber-100"
             >
-              {wakeLock.error}
+              Could not keep the screen awake. Check your browser or battery saver settings.
             </p>
           )}
 
@@ -394,7 +405,7 @@ export function WalkthroughView({
             {nextOpenGate ? (
               <div
                 className={`flex min-w-0 flex-col items-start justify-between gap-2 rounded-md p-3 sm:flex-row sm:items-center ${
-                  nextOpenGate.gate.isPermanentPonr ? 'ff3-gate-ponr' : 'ff3-gate-pending'
+                  nextOpenGate.gate.isPermanentPonr ? 'ff3-gate-cutoff' : 'ff3-gate-pending'
                 }`}
               >
                 <div className="w-full min-w-0 space-y-0.5 sm:flex-1">
@@ -412,8 +423,8 @@ export function WalkthroughView({
                     )}
                     <span className="min-w-0 break-words">
                       {nextOpenGate.gate.isPermanentPonr
-                        ? 'Next One-Time Cutoff Gate'
-                        : 'Next Preparation Gate'}{' '}
+                        ? 'Next Point of No Return'
+                        : 'Before You Go'}{' '}
                       · {nextOpenGate.remaining} Remaining
                     </span>
                   </p>
@@ -427,7 +438,7 @@ export function WalkthroughView({
                   onClick={() => jumpToStep(nextOpenGate.step.id)}
                   className="ff3-btn ff3-btn-primary shrink-0 px-3 py-1.5 text-xs"
                 >
-                  Jump to Gate
+                  View Checklist
                 </button>
               </div>
             ) : (
@@ -437,7 +448,7 @@ export function WalkthroughView({
                   aria-hidden="true"
                 />
                 <span className="min-w-0 font-semibold text-ink">
-                  All Point-of-No-Return &amp; Preparation Gates Cleared
+                  All Cutoff &amp; Preparation Checklists Complete
                 </span>
               </div>
             )}
@@ -543,9 +554,9 @@ export function WalkthroughView({
                 ))}
                 <button
                   type="button"
-                  aria-pressed={ponrOnly}
-                  onClick={() => setPonrOnly((prev) => !prev)}
-                  className={`ff3-btn px-2.5 py-1 text-xs ${ponrOnly ? 'ff3-btn-danger' : ''}`}
+                  aria-pressed={cutoffOnly}
+                  onClick={() => setCutoffOnly((prev) => !prev)}
+                  className={`ff3-btn px-2.5 py-1 text-xs ${cutoffOnly ? 'ff3-btn-danger' : ''}`}
                 >
                   <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Cutoffs / Missables</span>
@@ -582,9 +593,9 @@ export function WalkthroughView({
               .map((id) => SPELL_BY_ID[id])
               .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
-            const linkedJobs = (step.linkedJobIds ?? [])
-              .map((id) => jobById[id])
-              .filter((j): j is NonNullable<typeof j> => Boolean(j));
+            const linkedJobs = step.linkedJobIds?.map((id) => JOB_BY_ID[id]) ?? [];
+            const canSteal = jobIsAvailable('Thief', step.order);
+            const knowsSummonJobs = jobIsAvailable('Summoner', step.order) && jobIsAvailable('Sage', step.order);
 
             const linkedAchievements = (step.linkedAchievementIds ?? [])
               .map((id) => ACHIEVEMENT_BY_ID[id])
@@ -645,8 +656,12 @@ export function WalkthroughView({
                         {(step.missableChestCount > 0 || step.missableHiddenCount > 0) && (
                           <span className="inline-flex items-center rounded-full bg-rose-500/25 px-2 py-0.5 text-[11px] font-semibold text-rose-100">
                             {[
-                              step.missableChestCount > 0 ? `${step.missableChestCount} missable ch` : null,
-                              step.missableHiddenCount > 0 ? `${step.missableHiddenCount} missable hid` : null,
+                              step.missableChestCount > 0
+                                ? `${step.missableChestCount} missable ${step.missableChestCount === 1 ? 'chest' : 'chests'}`
+                                : null,
+                              step.missableHiddenCount > 0
+                                ? `${step.missableHiddenCount} missable hidden`
+                                : null,
                             ]
                               .filter(Boolean)
                               .join(' · ')}
@@ -672,7 +687,7 @@ export function WalkthroughView({
                   {step.isOneTimeDungeon && (
                     <div
                       role="note"
-                      className="ff3-ponr-banner flex items-start gap-2.5 rounded-lg p-3 text-xs"
+                      className="ff3-cutoff-banner flex items-start gap-2.5 rounded-lg p-3 text-xs"
                     >
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <div>
@@ -680,12 +695,7 @@ export function WalkthroughView({
                           ONE-TIME DUNGEON — PERMANENT POINT OF NO RETURN
                         </p>
                         <p className="mt-0.5 leading-relaxed">
-                          This location seals or vanishes permanently once cleared. Confirm all{' '}
-                          <strong>{step.missableChestCount} missable chests</strong>
-                          {step.missableHiddenCount > 0
-                            ? ` and ${step.missableHiddenCount} missable hidden item`
-                            : ''}{' '}
-                          plus every local bestiary entry before triggering the exit or boss.
+                          You cannot come back after completing this area. Finish the checklist below before you move on.
                         </p>
                       </div>
                     </div>
@@ -706,7 +716,7 @@ export function WalkthroughView({
                     </ol>
                   </div>
 
-                  {/* Live Pre-Cutoff / PONR Gate */}
+                  {/* Cutoff Checklist */}
                   {step.gate && (
                     <div id={`gate-${step.gate.id}`} className="scroll-mt-24 space-y-2">
                       {gateBlockMessage &&
@@ -757,11 +767,11 @@ export function WalkthroughView({
                     </div>
                   )}
 
-                  {/* Mid-Combat Boss Quick-Cards */}
+                  {/* Boss Guides */}
                   {step.bossCards && step.bossCards.length > 0 && (
                     <div className="space-y-2.5">
                       <h3 className="font-display text-xs font-bold uppercase tracking-wider text-crystal">
-                        Boss Quick-Cards
+                        Boss Guides
                       </h3>
                       <div className="grid gap-3 lg:grid-cols-2">
                         {step.bossCards.map((boss) => (
@@ -784,7 +794,7 @@ export function WalkthroughView({
                     />
                   )}
 
-                  {/* Zero-Redirect Inline Collapsible Walkthrough Dossiers */}
+                  {/* Inline Collapsible Reference Panels */}
                   <div className="grid gap-2.5 md:grid-cols-2">
                     {linkedChestLocs.length > 0 && (
                       <details className="ff3-details">
@@ -792,11 +802,11 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <Package className="h-4 w-4 text-crystal" aria-hidden="true" />
                             <span>
-                              Chest &amp; Hidden Sweeps (
+                              Chest &amp; Hidden Item Checklists (
                               {linkedChestLocs.filter((c) => Boolean(checked[c.id])).length}/
                               {linkedChestLocs.length} ·{' '}
-                              {linkedChestLocs.reduce((acc, c) => acc + c.chestCount, 0)} ch /{' '}
-                              {linkedChestLocs.reduce((acc, c) => acc + c.hiddenItemCount, 0)} hid)
+                              {linkedChestLocs.reduce((acc, c) => acc + c.chestCount, 0)} chests /{' '}
+                              {linkedChestLocs.reduce((acc, c) => acc + c.hiddenItemCount, 0)} hidden)
                             </span>
                           </span>
                           <ChevronDown
@@ -807,13 +817,13 @@ export function WalkthroughView({
                         <div className="space-y-2 p-3">
                           {linkedChestLocs.map((loc) => {
                             const tagParts: string[] = [];
-                            if (loc.chestCount > 0) tagParts.push(`${loc.chestCount} ch`);
-                            if (loc.hiddenItemCount > 0) tagParts.push(`${loc.hiddenItemCount} hid`);
+                            if (loc.chestCount > 0) tagParts.push(`${loc.chestCount} chests`);
+                            if (loc.hiddenItemCount > 0) tagParts.push(`${loc.hiddenItemCount} hidden`);
                             if (loc.missableChestCount > 0) {
-                              tagParts.push(`${loc.missableChestCount}m ch`);
+                              tagParts.push(`${loc.missableChestCount} missable chests`);
                             }
                             if (loc.missableHiddenCount > 0) {
-                              tagParts.push(`${loc.missableHiddenCount}m hid`);
+                              tagParts.push(`${loc.missableHiddenCount} missable hidden`);
                             }
                             return (
                               <CheckBoxRow
@@ -846,7 +856,7 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <BookOpen className="h-4 w-4 text-crystal" aria-hidden="true" />
                             <span>
-                              Featured Area Bestiary (
+                              Enemies in This Area (
                               {linkedMonsters.filter((m) => Boolean(checked[m.id])).length}/
                               {linkedMonsters.length})
                             </span>
@@ -857,86 +867,90 @@ export function WalkthroughView({
                           />
                         </summary>
                         <div className="space-y-2 p-3">
-                          {linkedMonsters.map((m) => (
-                            <CheckBoxRow
-                              key={m.id}
-                              id={`inline-bestiary-${step.id}-${m.id}`}
-                              checked={Boolean(checked[m.id])}
-                              onToggle={() => onToggleChecked(m.id)}
-                              compact
-                              monoTag={`#${m.no}`}
-                              label={
-                                <SpoilerText
-                                  safeText={m.name}
-                                  spoilerText={m.spoilerName}
-                                  spoilerSafe={spoilerSafe}
-                                />
-                              }
-                              badge={
-                                <span className="inline-flex flex-wrap items-center gap-1.5">
-                                  {m.isMissable && (
-                                    <span className="ff3-pill recovery-missable">Missable</span>
-                                  )}
-                                  {m.isBoss && (
-                                    <span className="ff3-pill crystal-fire">Boss</span>
-                                  )}
-                                  {m.isRare && (
-                                    <span className="ff3-pill recovery-saronia">
-                                      <Flame className="h-3 w-3" aria-hidden="true" />
-                                      <span>Rare{m.rareRate ? ` ${m.rareRate}` : ''}</span>
-                                    </span>
-                                  )}
-                                </span>
-                              }
-                              subtitle={
-                                <span className="mt-1 block space-y-1">
-                                  <span className="flex flex-wrap gap-x-2.5 gap-y-0.5 font-mono text-[11px] font-semibold text-ink">
-                                    <span>HP {m.hp}</span>
-                                    <span>ATK {m.attack}</span>
-                                    <span>DEF {m.defense}</span>
-                                    <span>Gil {m.gil.toLocaleString('en-US')}</span>
-                                    <span>EXP {m.exp.toLocaleString('en-US')}</span>
-                                  </span>
-                                  <span className="block space-y-0.5 text-ink-secondary">
-                                    <span className="block">
-                                      <strong className="text-orange-800 dark:text-orange-300">
-                                        Weaknesses:
-                                      </strong>{' '}
-                                      {m.weaknesses}
-                                    </span>
-                                    <span className="block">
-                                      <strong className="text-sky-800 dark:text-sky-300">
-                                        Elemental Resists:
-                                      </strong>{' '}
-                                      {m.elementalResistances}
-                                    </span>
-                                    <span className="block">
-                                      <strong className="text-purple-800 dark:text-purple-300">
-                                        Status Immunities:
-                                      </strong>{' '}
-                                      {m.statusImmunities}
-                                    </span>
-                                  </span>
-                                  <span className="flex flex-wrap items-center gap-1 text-ink-secondary">
-                                    <strong className="text-ink">Drops / Steals:</strong>
-                                    {m.drops.length > 0 ? (
-                                      m.drops.map((d) => (
-                                        <span
-                                          key={`${step.id}-${m.id}-${d.kind}-${d.item}`}
-                                          className="rounded border border-sky-700/40 bg-sky-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink dark:border-sky-300/40 dark:bg-sky-400/15 dark:text-sky-100"
-                                        >
-                                          {d.kind === 'steal' ? `Steal: ${d.item}` : d.item}
-                                        </span>
-                                      ))
-                                    ) : (
-                                      <span className="text-ink-muted">None</span>
+                          {linkedMonsters.map((m) => {
+                            const immunities = filterEarnedImmunities(m.statusImmunities, step.order);
+                            const drops = canSteal ? m.drops : m.drops.filter((d) => d.kind === 'drop');
+                            return (
+                              <CheckBoxRow
+                                key={m.id}
+                                id={`inline-bestiary-${step.id}-${m.id}`}
+                                checked={Boolean(checked[m.id])}
+                                onToggle={() => onToggleChecked(m.id)}
+                                compact
+                                monoTag={`#${m.no}`}
+                                label={
+                                  <SpoilerText
+                                    safeText={m.name}
+                                    spoilerText={m.spoilerName}
+                                    spoilerSafe={spoilerSafe}
+                                  />
+                                }
+                                badge={
+                                  <span className="inline-flex flex-wrap items-center gap-1.5">
+                                    {m.isMissable && (
+                                      <span className="ff3-pill recovery-missable">Missable</span>
+                                    )}
+                                    {m.isBoss && <span className="ff3-pill crystal-fire">Boss</span>}
+                                    {m.isRare && (
+                                      <span className="ff3-pill recovery-saronia">
+                                        <Flame className="h-3 w-3" aria-hidden="true" />
+                                        <span>Rare{m.rareRate ? ` ${m.rareRate}` : ''}</span>
+                                      </span>
                                     )}
                                   </span>
-                                  <span className="block text-ink-muted">{m.notes}</span>
-                                </span>
-                              }
-                            />
-                          ))}
+                                }
+                                subtitle={
+                                  <span className="mt-1 block space-y-1">
+                                    <span className="flex flex-wrap gap-x-2.5 gap-y-0.5 font-mono text-[11px] font-semibold text-ink">
+                                      <span>HP {m.hp}</span>
+                                      <span>ATK {m.attack}</span>
+                                      <span>DEF {m.defense}</span>
+                                      <span>Gil {m.gil.toLocaleString('en-US')}</span>
+                                      <span>EXP {m.exp.toLocaleString('en-US')}</span>
+                                    </span>
+                                    <span className="block space-y-0.5 text-ink-secondary">
+                                      <span className="block">
+                                        <strong className="text-orange-800 dark:text-orange-300">
+                                          Weaknesses:
+                                        </strong>{' '}
+                                        {m.weaknesses}
+                                      </span>
+                                      <span className="block">
+                                        <strong className="text-sky-800 dark:text-sky-300">
+                                          Elemental Resistances:
+                                        </strong>{' '}
+                                        {m.elementalResistances}
+                                      </span>
+                                      {immunities && (
+                                        <span className="block">
+                                          <strong className="text-purple-800 dark:text-purple-300">
+                                            Status Immunities:
+                                          </strong>{' '}
+                                          {immunities}
+                                        </span>
+                                      )}
+                                    </span>
+                                    <span className="flex flex-wrap items-center gap-1 text-ink-secondary">
+                                      <strong className="text-ink">{canSteal ? 'Drops & Steals:' : 'Drops:'}</strong>
+                                      {drops.length > 0 ? (
+                                        drops.map((d) => (
+                                          <span
+                                            key={`${step.id}-${m.id}-${d.kind}-${d.item}`}
+                                            className="rounded border border-sky-700/40 bg-sky-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink dark:border-sky-300/40 dark:bg-sky-400/15 dark:text-sky-100"
+                                          >
+                                            {d.kind === 'steal' ? `Steal: ${d.item}` : d.item}
+                                          </span>
+                                        ))
+                                      ) : (
+                                        <span className="text-ink-muted">None</span>
+                                      )}
+                                    </span>
+                                    <span className="block text-ink-muted">{m.notes}</span>
+                                  </span>
+                                }
+                              />
+                            );
+                          })}
                         </div>
                       </details>
                     )}
@@ -947,7 +961,7 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <Sparkles className="h-4 w-4 text-crystal" aria-hidden="true" />
                             <span>
-                              Key Magic &amp; Summons Here (
+                              Spells Here (
                               {linkedSpells.filter((s) => Boolean(checked[s.id])).length}/
                               {linkedSpells.length})
                             </span>
@@ -958,30 +972,38 @@ export function WalkthroughView({
                           />
                         </summary>
                         <div className="space-y-2 p-3">
-                          {linkedSpells.map((spell) => (
-                            <CheckBoxRow
-                              key={spell.id}
-                              id={`inline-spell-${step.id}-${spell.id}`}
-                              checked={Boolean(checked[spell.id])}
-                              onToggle={() => onToggleChecked(spell.id)}
-                              compact
-                              monoTag={`Lv.${spell.level} ${spell.school === 'white' ? 'White' : spell.school === 'black' ? 'Black' : 'Summon'}`}
-                              label={spell.name}
-                              badge={
-                                <span className="font-mono text-[11px] font-bold text-amber-accent">
-                                  {spell.cost}
-                                </span>
-                              }
-                              subtitle={
-                                <>
-                                  <span className="block text-ink-secondary">{spell.effect}</span>
-                                  <span className="block">
-                                    {spell.town} · {spell.jobs}
+                          {linkedSpells.map((spell) => {
+                            const casters = spell.jobs.split(', ')
+                              .filter((job) => jobIsAvailable(job, step.order))
+                              .join(', ');
+                            const summon = spell.school === 'summon' && !knowsSummonJobs
+                              ? SUMMON_EFFECT_TABLE.find((row) => row.spellId === spell.id)
+                              : undefined;
+                            return (
+                              <CheckBoxRow
+                                key={spell.id}
+                                id={`inline-spell-${step.id}-${spell.id}`}
+                                checked={Boolean(checked[spell.id])}
+                                onToggle={() => onToggleChecked(spell.id)}
+                                compact
+                                monoTag={`Lv.${spell.level} ${spell.school === 'white' ? 'White' : spell.school === 'black' ? 'Black' : 'Summon'}`}
+                                label={spell.name}
+                                badge={
+                                  <span className="font-mono text-[11px] font-bold text-amber-accent">
+                                    {spell.cost}
                                   </span>
-                                </>
-                              }
-                            />
-                          ))}
+                                }
+                                subtitle={
+                                  <>
+                                    <span className="block text-ink-secondary">
+                                      {summon ? `Summons ${summon.eidolon}.` : spell.effect}
+                                    </span>
+                                    {casters && <span className="block">Usable by: {casters}</span>}
+                                  </>
+                                }
+                              />
+                            );
+                          })}
                         </div>
                       </details>
                     )}
@@ -992,7 +1014,7 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <Layers className="h-4 w-4 text-crystal" aria-hidden="true" />
                             <span>
-                              Jobs Unlocked / Featured Here (
+                              Job Checklist (
                               {linkedJobs.filter((j) => Boolean(checked[j.id])).length}/
                               {linkedJobs.length})
                             </span>
@@ -1010,15 +1032,11 @@ export function WalkthroughView({
                               checked={Boolean(checked[job.id])}
                               onToggle={() => onToggleChecked(job.id)}
                               compact
-                              monoTag={job.crystal}
                               label={job.name}
                               subtitle={
-                                <>
-                                  <span className="block text-ink-secondary">
-                                    <strong>{job.role}:</strong> {job.signatureCommands}
-                                  </span>
-                                  <span className="block">{job.strengths}</span>
-                                </>
+                                <span className="block text-ink-secondary">
+                                  {job.walkthroughIntro}
+                                </span>
                               }
                             />
                           ))}
@@ -1057,12 +1075,7 @@ export function WalkthroughView({
                                   <span className="ff3-pill recovery-missable">Missable</span>
                                 ) : undefined
                               }
-                              subtitle={
-                                <>
-                                  <span className="block text-ink-secondary">{ach.condition}</span>
-                                  <span className="block">{ach.tip}</span>
-                                </>
-                              }
+                              subtitle={<span className="text-ink-secondary">{ach.condition}</span>}
                             />
                           ))}
                         </div>
@@ -1070,18 +1083,14 @@ export function WalkthroughView({
                     )}
                   </div>
 
-                  {/* Edition Note */}
                   {step.editionNote && (
-                    <div
-                      className={`rounded-md border px-3 py-2 text-xs leading-relaxed ${
-                        platform === '3d-remake'
-                          ? 'recovery-3d border-2'
-                          : 'ff3-panel-muted text-ink-secondary'
-                      }`}
-                    >
-                      <strong className="text-ink">Edition Note (PR vs. 3D Remake):</strong>{' '}
-                      {step.editionNote}
-                    </div>
+                    <details className="ff3-details" open={platform === '3d-remake'}>
+                      <summary>
+                        <span>Optional: 3D Remake Differences</span>
+                        <ChevronDown className="ff3-details-chevron h-4 w-4 shrink-0" aria-hidden="true" />
+                      </summary>
+                      <p className="p-3 text-xs leading-relaxed text-ink-secondary">{step.editionNote}</p>
+                    </details>
                   )}
 
                   {/* Focus Mode Bottom Thumb-Friendly Nav */}

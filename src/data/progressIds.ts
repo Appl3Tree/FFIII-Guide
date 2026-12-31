@@ -34,7 +34,7 @@ export const PLAYSTYLE_META: Record<
     label: 'True 100% Completion',
     shortLabel: 'True 100%',
     description:
-      'Everything in Platinum plus all 56 Pixel Remaster Magic Spells (24 White + 24 Black + 8 Summons)—1:1 canonical completion count.',
+      'Everything in Platinum plus all 56 Pixel Remaster Magic Spells (24 White + 24 Black + 8 Summons)—every checklist item in the guide.',
   },
 };
 

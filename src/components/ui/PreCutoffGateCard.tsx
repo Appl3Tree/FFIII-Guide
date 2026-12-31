@@ -24,7 +24,7 @@ export function PreCutoffGateCard({
   const shellClass = safeToAdvance
     ? 'ff3-gate-safe'
     : gate.isPermanentPonr
-      ? 'ff3-gate-ponr'
+      ? 'ff3-gate-cutoff'
       : 'ff3-gate-pending';
 
   return (
@@ -70,7 +70,7 @@ export function PreCutoffGateCard({
               id={`gate-${gate.id}-${checkId}`}
               checked={false}
               onToggle={() => onToggleChecked(checkId)}
-              label={PROGRESS_LABELS[checkId] ?? checkId}
+              label={PROGRESS_LABELS[checkId] ?? 'Checklist item'}
               compact
             />
           ))}
@@ -90,7 +90,7 @@ export function PreCutoffGateCard({
                 id={`gate-done-${gate.id}-${checkId}`}
                 checked={true}
                 onToggle={() => onToggleChecked(checkId)}
-                label={PROGRESS_LABELS[checkId] ?? checkId}
+                label={PROGRESS_LABELS[checkId] ?? 'Checklist item'}
                 compact
               />
             ))}

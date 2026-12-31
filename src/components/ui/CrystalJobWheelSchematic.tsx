@@ -113,7 +113,7 @@ export function CrystalJobWheelSchematic({
           PIXEL REMASTER · 2D CRYSTAL ORDER
         </text>
         <text x="28" y="56" fontSize="11" className="svg-subtitle">
-          Zero Capacity Point penalty &amp; zero Job Adjustment Phase · Select any job to inspect its dossier below
+          Free job switching with no stat penalty · Select any job to jump to its details below
         </text>
         <line
           x1="28"
@@ -254,7 +254,7 @@ export function CrystalJobWheelSchematic({
 
         <rect x="184" y="492" width="14" height="14" rx="3" strokeWidth="1.8" className="svg-job-selected" />
         <text x="204" y="503" fontSize="10.5" className="svg-subtitle">
-          Selected Dossier
+          Selected Job
         </text>
 
         <rect x="330" y="492" width="14" height="14" rx="3" strokeWidth="1.6" className="svg-job-eureka" />

@@ -235,7 +235,7 @@ export function MagicAndShopsView({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <strong className="font-display text-sm text-ink">
                 {platform === '3d-remake'
-                  ? 'PR Magic Tiers & Summons (vs. 3D Remake)'
+                  ? 'Pixel Remaster Magic Tiers & Summons (vs. 3D Remake)'
                   : 'Pixel Remaster Magic Tiers & Summon Rules'}
               </strong>
               <span className="font-mono font-bold text-crystal">
@@ -471,7 +471,7 @@ export function MagicAndShopsView({
                   <p className="px-1 text-xs leading-relaxed text-ink-secondary">{spell.effect}</p>
                   <div className="mt-auto space-y-1 border-t ff3-divider px-1 pt-2 text-xs">
                     <p className="text-ink-muted">
-                      <strong className="text-ink">Acquisition:</strong> {spell.town}
+                      <strong className="text-ink">Where to Get It:</strong> {spell.town}
                     </p>
                     <p className="text-ink-muted">
                       <strong className="text-ink">Casters:</strong> {spell.jobs}

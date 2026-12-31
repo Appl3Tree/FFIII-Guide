@@ -10,7 +10,7 @@ interface SyncConflictModalProps {
 }
 
 function formatStamp(ts: number): string {
-  if (!ts) return 'No timestamp';
+  if (!ts) return 'Save time not available';
   try {
     return new Date(ts).toLocaleString();
   } catch {
@@ -46,7 +46,7 @@ export function SyncConflictModal({ conflict, onResolve }: SyncConflictModalProp
       className="ff3-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Resolve Cloud Sync Conflict"
+      aria-label="Choose Which Progress to Keep"
     >
       <div
         ref={dialogRef}
@@ -55,12 +55,12 @@ export function SyncConflictModal({ conflict, onResolve }: SyncConflictModalProp
       >
         <div className="ff3-window-header flex items-center gap-2 px-4 py-3">
           <ShieldAlert className="h-5 w-5 text-sky-200" aria-hidden="true" />
-          <h2 className="font-display text-base font-bold text-white">Sync Conflict Detected</h2>
+          <h2 className="font-display text-base font-bold text-white">Choose Which Progress to Keep</h2>
         </div>
 
         <div className="space-y-4 overflow-y-auto p-5 text-sm">
           <p className="text-ink-secondary">
-            Your browser and cloud save both have different checklist items marked. Choose how you want to reconcile them.
+            The checklist on this device differs from the one in your cloud account. Keep one copy, or keep every item checked in either copy.
           </p>
 
           <div className="grid gap-3 sm:grid-cols-2">
@@ -77,7 +77,7 @@ export function SyncConflictModal({ conflict, onResolve }: SyncConflictModalProp
                   </p>
                   <ul className="mt-1 max-h-28 list-disc space-y-0.5 overflow-y-auto pl-4 text-xs text-ink-muted">
                     {conflict.onlyLocalIds.slice(0, 12).map((id) => (
-                      <li key={id}>{PROGRESS_LABELS[id] ?? id}</li>
+                      <li key={id}>{PROGRESS_LABELS[id] ?? 'Other checklist item'}</li>
                     ))}
                     {conflict.onlyLocalIds.length > 12 && (
                       <li>+{conflict.onlyLocalIds.length - 12} more</li>
@@ -100,7 +100,7 @@ export function SyncConflictModal({ conflict, onResolve }: SyncConflictModalProp
                   </p>
                   <ul className="mt-1 max-h-28 list-disc space-y-0.5 overflow-y-auto pl-4 text-xs text-ink-muted">
                     {conflict.onlyCloudIds.slice(0, 12).map((id) => (
-                      <li key={id}>{PROGRESS_LABELS[id] ?? id}</li>
+                      <li key={id}>{PROGRESS_LABELS[id] ?? 'Other checklist item'}</li>
                     ))}
                     {conflict.onlyCloudIds.length > 12 && (
                       <li>+{conflict.onlyCloudIds.length - 12} more</li>
@@ -119,7 +119,7 @@ export function SyncConflictModal({ conflict, onResolve }: SyncConflictModalProp
               className="ff3-btn ff3-btn-primary flex-1"
             >
               <GitMerge className="h-4 w-4" aria-hidden="true" />
-              <span>Merge Both</span>
+              <span>Combine Checklists</span>
             </button>
             <button
               type="button"
@@ -128,7 +128,7 @@ export function SyncConflictModal({ conflict, onResolve }: SyncConflictModalProp
               className="ff3-btn flex-1"
             >
               <HardDrive className="h-4 w-4" aria-hidden="true" />
-              <span>Keep Device</span>
+              <span>Keep This Device&apos;s Save</span>
             </button>
             <button
               type="button"
@@ -137,7 +137,7 @@ export function SyncConflictModal({ conflict, onResolve }: SyncConflictModalProp
               className="ff3-btn flex-1"
             >
               <CloudDownload className="h-4 w-4" aria-hidden="true" />
-              <span>Use Cloud</span>
+              <span>Keep Cloud Save</span>
             </button>
           </div>
         </div>

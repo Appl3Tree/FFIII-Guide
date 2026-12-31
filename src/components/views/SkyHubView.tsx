@@ -147,7 +147,7 @@ export function SkyHubView({
       title: 'Missable Chests',
       done: metrics.missableChestsDone,
       total: metrics.missableChestsTotal,
-      detail: 'Castle Hein (11) · Wrecked Ship (2) · Doga\'s Grotto (6) — hard one-visit locks.',
+      detail: 'Castle Hein (11), Wrecked Ship (2), and Doga\'s Grotto (6) — one-visit dungeons that close forever.',
       view: 'chests' as const,
       progressClass: 'ff3-progress-crimson',
     },
@@ -156,7 +156,7 @@ export function SkyHubView({
       title: 'Missable Hidden Items',
       done: metrics.missableHiddenDone,
       total: metrics.missableHiddenTotal,
-      detail: 'Castle Hein Mini scroll (cell soldier) · SW Saronia Dragon Mail & Wind Spear (Alus guest).',
+      detail: 'Castle Hein Mini spell (prison cell soldier) plus SW Saronia Dragon Mail & Wind Spear while Prince Alus is with you.',
       view: 'chests' as const,
       progressClass: 'ff3-progress-amber',
     },
@@ -165,7 +165,7 @@ export function SkyHubView({
       title: 'Missable Bestiary',
       done: metrics.missableBestiaryDone,
       total: metrics.missableBestiaryTotal,
-      detail: 'Floating Continent Sea (5) · Surface Sea (5) · Castle Hein (5) · Doga\'s Grotto (4) · #198 Nepto Dragon (1).',
+      detail: 'Floating Continent Sea (5), Surface Sea (5), Castle Hein (5), Doga\'s Grotto (4), and #198 Nepto Dragon (1).',
       view: 'bestiary' as const,
       progressClass: 'ff3-progress-crimson',
     },
@@ -174,21 +174,21 @@ export function SkyHubView({
   const sectionCards = [
     {
       view: 'walkthrough' as const,
-      title: 'Chronological Walkthrough',
+      title: 'Step-by-Step Walkthrough',
       icon: Compass,
       count: `${metrics.stepsDone} / ${orderedSteps.length} stops`,
       value: metrics.stepsDone,
       max: orderedSteps.length,
-      note: '22 verified stops with live cutoff gates, boss quick-cards, and inline details.',
+      note: 'All 22 story stops with cutoff checklists, boss guides, and town shop tips.',
     },
     {
       view: 'chests' as const,
-      title: '367 Chests, 61 Hidden & Items',
+      title: 'Chests, Hidden & Items',
       icon: Package,
-      count: `${metrics.chestsDone}/${metrics.totalChests} ch · ${metrics.hiddenDone}/${metrics.totalHidden} hid`,
+      count: `${metrics.chestsDone}/${metrics.totalChests} chests · ${metrics.hiddenDone}/${metrics.totalHidden} hidden`,
       value: metrics.chestsDone + metrics.hiddenDone,
       max: metrics.totalChests + metrics.totalHidden,
-      note: 'All 367 chests (19 missable), 61 hidden items (3 missable), and 196 verified PR encyclopedia items.',
+      note: 'All 367 treasure chests (19 missable), 61 hidden items (3 missable), and 196 Pixel Remaster weapons, armor, and items.',
     },
     {
       view: 'magic' as const,
@@ -197,16 +197,16 @@ export function SkyHubView({
       count: `${metrics.spellsDone} / ${MAGIC_SPELLS.length} spells`,
       value: metrics.spellsDone,
       max: MAGIC_SPELLS.length,
-      note: 'All 56 PR spells (24 White, 24 Black, 8 Summons) plus complete Town & Eureka secret shop stock.',
+      note: 'All 56 Pixel Remaster spells (24 White, 24 Black, 8 Summons) plus every town shop and Eureka secret vendor.',
     },
     {
       view: 'jobs' as const,
-      title: '22 Jobs & Party Presets',
+      title: '22 Jobs & Party Setups',
       icon: Layers,
       count: `${metrics.jobsDone} / ${JOB_CLASSES.length} jobs`,
       value: metrics.jobsDone,
       max: JOB_CLASSES.length,
-      note: 'Interactive Four-Crystal 22-Job Unlock Matrix, job details, and curated boss party setups.',
+      note: 'Interactive Four-Crystal 22-Job Unlock Chart, full job guides, and ready-made boss party setups.',
     },
     {
       view: 'bestiary' as const,
@@ -215,22 +215,22 @@ export function SkyHubView({
       count: `${metrics.bestiaryDone} / ${BESTIARY_COUNT} entries`,
       value: metrics.bestiaryDone,
       max: BESTIARY_COUNT,
-      note: 'All 225 PR monsters (#001–#225), 20 missables, and Crystal Tower #185–#187 Dragon Onion drops.',
+      note: 'All 225 Pixel Remaster monsters (#001–#225), 20 missables, and Crystal Tower Dragon Onion drops.',
     },
     {
       view: 'achievements' as const,
-      title: 'Trophies & 3D Deltas',
+      title: 'Achievements & 3D Notes',
       icon: Trophy,
-      count: `${metrics.achievementsDone} / ${ACHIEVEMENTS.length} trophies`,
+      count: `${metrics.achievementsDone} / ${ACHIEVEMENTS.length} achievements`,
       value: metrics.achievementsDone,
       max: ACHIEVEMENTS.length,
-      note: 'All 31 PS4/Steam (30 Xbox) achievements plus Pixel Remaster vs. 3D Remake edition differences.',
+      note: 'All 31 PlayStation/Steam (30 Xbox) achievements plus optional Pixel Remaster vs. 3D Remake notes.',
     },
   ] as const;
 
   return (
     <div className="space-y-6">
-      {/* Hero Sky-Crystal Prism Ledger */}
+      {/* Hero Sky-Crystal Overview */}
       <section className="ff3-window overflow-hidden">
         <div className="ff3-window-header px-3.5 py-5 sm:px-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
@@ -238,13 +238,13 @@ export function SkyHubView({
               <SkyCrystalCrest className="h-12 w-12 shrink-0" decorative={false} />
               <div className="space-y-1">
                 <p className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-200">
-                  Floating Continent · Zero-Missable Ledger
+                  Floating Continent · Zero-Missable Guide
                 </p>
                 <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
                   Final Fantasy III · Sky Crystal 100% Guide
                 </h1>
                 <p className="max-w-2xl text-xs leading-relaxed text-sky-100 sm:text-sm">
-                  Pixel Remaster baseline tracking all 367 treasure chests (19 missable), 61 hidden items (3 missable), 225 bestiary entries (20 missable), 56 spells, 22 jobs in 2D crystal order, and 31 achievements—with DS / PSP / Steam 3D Remake edition notes.
+                  Complete Pixel Remaster guide tracking all 367 treasure chests (19 missable), 61 hidden items (3 missable), 225 bestiary entries (20 missable), 56 spells, 22 jobs in 2D crystal order, and 31 achievements—plus optional DS / PSP / Steam 3D Remake notes.
                 </p>
               </div>
             </div>
@@ -372,7 +372,7 @@ export function SkyHubView({
                   className={`flex flex-col gap-2 rounded-lg p-3.5 text-left transition-colors ${
                     cleared
                       ? 'ff3-gate-safe'
-                      : 'ff3-gate-ponr hover:border-sky-600 dark:hover:border-sky-300'
+                      : 'ff3-gate-cutoff hover:border-sky-600 dark:hover:border-sky-300'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -414,13 +414,13 @@ export function SkyHubView({
             />
             <div className="min-w-0 flex-1 space-y-1">
               <p className="font-bold text-ink">
-                Pixel Remaster Baseline: Zero Job Switch Penalty, 5 Ribbons &amp; Revisitable Lake Dohr
+                Pixel Remaster Basics: Free Job Switching, 5 Ribbons &amp; Revisitable Lake Dohr
               </p>
               <p className="leading-relaxed text-ink-secondary">
-                Switch freely across all <strong className="text-ink">22 jobs</strong> with zero Capacity Point cost and zero Job Adjustment Phase (<strong className="text-ink">5 actions = +1 Job Lv.</strong>, max 1 per battle). Collect all <strong className="text-ink">5 Ribbons</strong> (Eureka B2 + 4 late-game chests) and note that <strong className="text-ink">Lake Dohr</strong> remains revisitable in PR.
+                You can switch freely between all <strong className="text-ink">22 jobs</strong> with no cost and no stat penalty (<strong className="text-ink">5 battle actions = +1 Job Level</strong>, up to 1 level per battle). There are <strong className="text-ink">5 Ribbons</strong> to collect (1 in Eureka plus 4 in the final area), and <strong className="text-ink">Lake Dohr</strong> stays revisitable in Pixel Remaster.
                 {platform === '3d-remake'
-                  ? ' On the DS / PSP / Steam 3D Remake, expect Freelancer start, Job Adjustment Phase penalties, reordered Crystal jobs, Mognet quests, #226 Iron Giant, Thief Lv.71+ Odin Gungnir steals, and Legendary Smith mastery gear.'
-                  : ' Toggle 3D Remake Notes above if playing DS / PSP / Steam 3D.'}
+                  ? ' If you are playing the DS / PSP / Steam 3D Remake instead, expect a Freelancer start, temporary stat penalties after switching jobs, different Crystal job orders, Mognet quests, the #226 Iron Giant superboss, stealing Gungnir from Odin at Thief Job Level 71+, and Legendary Smith Lv.99 mastery gear.'
+                  : ' Switch on 3D Remake Notes above if you are playing the DS, PSP, Mobile, or Steam 3D version.'}
               </p>
             </div>
           </div>
@@ -435,7 +435,7 @@ export function SkyHubView({
               Choose Your Completion Playstyle
             </h2>
             <p className="text-xs text-ink-muted">
-              Scopes live cutoff gates and dashboard progress without hiding permanent missable warnings.
+              Adjusts your checklist goal and progress bar without ever hiding permanent missable warnings.
             </p>
           </div>
         </div>
@@ -448,10 +448,10 @@ export function SkyHubView({
         />
       </section>
 
-      {/* Interactive 22-Stop Sky-Crystal Progression & PONR Schematic */}
+      {/* Interactive 22-Stop Sky-Crystal Route Overview */}
       <section
         className="ff3-window p-4 sm:p-5"
-        aria-label="Progression and Point-of-No-Return schematic"
+        aria-label="Route and Point-of-No-Return overview"
       >
         <SkyRouteSchematic
           steps={orderedSteps}
@@ -462,7 +462,7 @@ export function SkyHubView({
         />
       </section>
 
-      {/* 6-Card Section Ledger */}
+      {/* 6-Card Section Overview */}
       <section
         className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
         aria-label="Guide sections overview"

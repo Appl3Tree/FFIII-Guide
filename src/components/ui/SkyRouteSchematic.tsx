@@ -97,13 +97,13 @@ function shortNodeLabel(step: WalkthroughStep, spoilerSafe: boolean): string {
 
 function nodeFooterLeft(step: WalkthroughStep, spoilerSafe: boolean): string {
   if (step.missableChestCount > 0 && step.missableHiddenCount > 0) {
-    return `${step.missableChestCount}m ch · ${step.missableHiddenCount}m hid`;
+    return `${step.missableChestCount + step.missableHiddenCount} missables`;
   }
   if (step.missableChestCount > 0) {
-    return `${step.missableChestCount} missable ch`;
+    return `${step.missableChestCount} missable chests`;
   }
   if (step.missableHiddenCount > 0) {
-    return `${step.missableHiddenCount} missable hid`;
+    return `${step.missableHiddenCount} missable hidden`;
   }
   return crystalShortLabel(step.crystalTag, spoilerSafe);
 }
@@ -136,7 +136,7 @@ export function SkyRouteSchematic({
         viewBox="0 0 980 652"
         className="h-auto w-full min-w-[700px] select-none"
         role="group"
-        aria-label="Verified Final Fantasy III Progression and Point-of-No-Return Schematic showing all 22 chronological stops and crimson PONR markers"
+        aria-label="Final Fantasy III route overview showing all 22 walkthrough stops and permanent cutoff markers"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -175,10 +175,10 @@ export function SkyRouteSchematic({
 
         {/* Header */}
         <text x="28" y="38" fontSize="14.5" className="svg-title">
-          VERIFIED FF III PROGRESSION &amp; POINT-OF-NO-RETURN SCHEMATIC
+          FINAL FANTASY III ROUTE &amp; POINT-OF-NO-RETURN OVERVIEW
         </text>
         <text x="952" y="38" fontSize="10.5" textAnchor="end" className="svg-mono">
-          SCHEMATIC ROUTE · NOT A GEOGRAPHIC MAP
+          STEP ORDER · NOT A WORLD MAP
         </text>
         <text x="28" y="58" fontSize="11" className="svg-subtitle">
           22 Chronological Stops · 367 Chests (19 Missable) · 61 Hidden Items (3 Missable) · Select any stop to jump
@@ -237,14 +237,14 @@ export function SkyRouteSchematic({
         {positions.map(({ step, x, y }) => {
           const isDone = Boolean(checked[step.checkId]);
           const isActive = activeStepId === step.id;
-          const ponr = Boolean(step.gate?.isPermanentPonr || step.isOneTimeDungeon);
+          const isCutoff = Boolean(step.gate?.isPermanentPonr || step.isOneTimeDungeon);
 
           const boxClass = isActive
             ? 'svg-node-box svg-node-active'
             : isDone
               ? 'svg-node-box svg-node-done'
-              : ponr
-                ? 'svg-node-box svg-node-ponr'
+              : isCutoff
+                ? 'svg-node-box svg-node-cutoff'
                 : 'svg-node-box';
 
           const orderTag = `#${String(step.order).padStart(2, '0')}`;
@@ -257,7 +257,7 @@ export function SkyRouteSchematic({
               key={step.id}
               role="button"
               tabIndex={0}
-              aria-label={`Jump to step ${step.order}: ${displayTitle}${ponr ? ' (Point of No Return)' : ''} (${step.cumulativeChests} of 367 chests)`}
+              aria-label={`Jump to step ${step.order}: ${displayTitle}${isCutoff ? ' (Point of No Return)' : ''} (${step.cumulativeChests} of 367 chests)`}
               className="svg-node-btn"
               onClick={() => onSelectStep(step.id)}
               onKeyDown={(e) => {
@@ -268,7 +268,7 @@ export function SkyRouteSchematic({
               }}
             >
               <title>
-                {`Step ${step.order}: ${displayTitle} (${step.location}) — ${step.cumulativeChests}/367 chests, ${step.cumulativeHiddenItems}/61 hidden${ponr ? ' · Point of No Return' : ''}`}
+                {`Step ${step.order}: ${displayTitle} (${step.location}) — ${step.cumulativeChests}/367 chests, ${step.cumulativeHiddenItems}/61 hidden${isCutoff ? ' · Point of No Return' : ''}`}
               </title>
 
               <rect
@@ -277,7 +277,7 @@ export function SkyRouteSchematic({
                 width={NODE_W}
                 height={NODE_H}
                 rx="7"
-                strokeWidth={isActive ? '2.4' : ponr ? '1.9' : '1.4'}
+                strokeWidth={isActive ? '2.4' : isCutoff ? '1.9' : '1.4'}
                 className={boxClass}
               />
 
@@ -287,7 +287,7 @@ export function SkyRouteSchematic({
                 {orderTag}
               </text>
 
-              {ponr && (
+              {isCutoff && (
                 <g aria-hidden="true">
                   <rect
                     x={x + NODE_W - 52}
@@ -295,14 +295,14 @@ export function SkyRouteSchematic({
                     width="44"
                     height="15"
                     rx="4"
-                    className="svg-ponr-badge"
+                    className="svg-cutoff-badge"
                   />
                   <text
                     x={x + NODE_W - 30}
                     y={y + 17.5}
                     fontSize="8.5"
                     textAnchor="middle"
-                    className="svg-ponr-text"
+                    className="svg-cutoff-text"
                   >
                     CUTOFF
                   </text>
@@ -366,8 +366,8 @@ export function SkyRouteSchematic({
           opacity="0.55"
         />
 
-        <rect x="28" y="608" width="44" height="16" rx="4" className="svg-ponr-badge" />
-        <text x="50" y="619" fontSize="8.5" textAnchor="middle" className="svg-ponr-text">
+        <rect x="28" y="608" width="44" height="16" rx="4" className="svg-cutoff-badge" />
+        <text x="50" y="619" fontSize="8.5" textAnchor="middle" className="svg-cutoff-text">
           CUTOFF
         </text>
         <text x="78" y="620" fontSize="10.5" className="svg-subtitle">

@@ -227,7 +227,7 @@ export default function App() {
       : 'All 22 Walkthrough Stops Cleared';
     const nextCutoff = nextGate
       ? `${nextGate.title} (${nextGate.remaining} remaining)`
-      : 'All Cutoff Gates Cleared';
+      : 'All cutoff checklists complete';
     publishTelemetry(currentLabel, nextCutoff);
   }, [currentStep, nextGate, publishTelemetry]);
 
@@ -254,7 +254,7 @@ export default function App() {
       { id: 'bestiary', label: 'Bestiary', badge: `${bestiaryDone}/${BESTIARY_COUNT}` },
       {
         id: 'achievements',
-        label: 'Trophies & 3D',
+        label: 'Achievements',
         badge: `${trophiesDone}/${ACHIEVEMENTS.length}`,
       },
     ];
@@ -298,12 +298,12 @@ export default function App() {
   }
 
   const syncBadgeLabel = useMemo(() => {
-    if (!firebaseEnabled) return 'Local';
-    if (syncStatus === 'conflict') return 'Conflict';
+    if (!firebaseEnabled) return 'Saved on This Device';
+    if (syncStatus === 'conflict') return 'Choose a Save';
     if (syncStatus === 'syncing') return 'Syncing';
     if (syncStatus === 'synced' && user) return 'Synced';
-    if (syncStatus === 'error') return 'Error';
-    return 'Sync';
+    if (syncStatus === 'error') return 'Sync Failed';
+    return 'Cloud Account';
   }, [firebaseEnabled, syncStatus, user]);
 
   const renderSidebar = (playstyleIdPrefix: string) => (
@@ -335,7 +335,7 @@ export default function App() {
       {/* Main Sky-Crystal Command Menu */}
       <nav aria-label="Guide sections" className="ff3-window p-2.5">
         <p className="px-2 pb-2 font-display text-[11px] font-bold uppercase tracking-widest text-crystal">
-          Sky Crystal Ledger
+          Guide Sections
         </p>
         <ul className="space-y-1">
           {navItems.map((item) => {
@@ -374,7 +374,7 @@ export default function App() {
       {nextGate ? (
         <div
           className={`space-y-2 rounded-lg p-3 text-xs ${
-            nextGate.isPermanentPonr ? 'ff3-gate-ponr' : 'ff3-gate-pending'
+            nextGate.isPermanentPonr ? 'ff3-gate-cutoff' : 'ff3-gate-pending'
           }`}
         >
           <p className="flex items-center gap-1.5 font-bold text-ink">
@@ -389,7 +389,7 @@ export default function App() {
                 aria-hidden="true"
               />
             )}
-            <span>{nextGate.isPermanentPonr ? 'Next One-Time Cutoff' : 'Next Cutoff Gate'}</span>
+            <span>{nextGate.isPermanentPonr ? 'Next Cutoff' : 'Before You Go'}</span>
           </p>
           <p className="text-ink-secondary">
             Step #{String(nextGate.stepOrder).padStart(2, '0')}: {nextGate.title}
@@ -408,7 +408,7 @@ export default function App() {
             className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300"
             aria-hidden="true"
           />
-          <span className="font-semibold text-ink">All Cutoff Gates Cleared</span>
+          <span className="font-semibold text-ink">All cutoff checklists complete</span>
         </div>
       )}
     </div>
@@ -417,11 +417,11 @@ export default function App() {
   const viewTitleMap: Record<ActiveView, string> = {
     skyhub: 'Sky Crystal Hub',
     walkthrough: 'Walkthrough',
-    chests: '367 Chests, 61 Hidden & Items Encyclopedia',
-    magic: 'Magic Spells & Town Shops',
-    jobs: '22 Crystal Jobs & Party Presets',
-    bestiary: 'Bestiary Tracker',
-    achievements: 'Achievements & 3D Deltas',
+    chests: 'Chests & Items',
+    magic: 'Magic & Shops',
+    jobs: 'Jobs & Party Setup',
+    bestiary: 'Bestiary',
+    achievements: 'Achievements',
   };
 
   return (
@@ -456,7 +456,7 @@ export default function App() {
               href={ALL_GUIDES_URL}
               rel="noopener noreferrer"
               className="ff3-rail-btn text-xs"
-              title="Return to FF-Guides Portal Hub"
+              title="Browse all guides"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>All Guides</span>
@@ -501,8 +501,8 @@ export default function App() {
               className={`ff3-rail-btn ${spoilerSafe ? 'ff3-rail-btn-active' : ''}`}
               title={
                 spoilerSafe
-                  ? 'Spoiler-Safe Mode is ON (click to reveal late-game names globally)'
-                  : 'Spoiler-Safe Mode is OFF (click to redact late-game plot names)'
+                  ? 'Show story spoilers'
+                  : 'Hide story spoilers'
               }
             >
               {spoilerSafe ? (
@@ -519,12 +519,8 @@ export default function App() {
               type="button"
               onClick={() => updatePreferences({ theme: theme === 'dark' ? 'light' : 'dark' })}
               className="ff3-rail-btn"
-              aria-label={`Switch to ${theme === 'dark' ? 'Floating Continent light' : 'Skyward Horizon dark'} theme`}
-              title={
-                theme === 'dark'
-                  ? 'Switch to Floating Continent (Light)'
-                  : 'Switch to Skyward Horizon (Dark)'
-              }
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
             >
               {theme === 'dark' ? (
                 <Sun className="h-3.5 w-3.5 text-yellow-200" aria-hidden="true" />
@@ -538,7 +534,7 @@ export default function App() {
               type="button"
               onClick={() => setBackupModalOpen(true)}
               className="ff3-rail-btn"
-              title="Backup, restore, and run notes"
+              title="Back up progress or edit your notes"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden md:inline">Backup</span>
@@ -552,7 +548,7 @@ export default function App() {
                   ? 'ff3-rail-btn-active'
                   : ''
               }`}
-              title="Cloud progress sync"
+              title="Cloud account and saved progress"
             >
               {firebaseEnabled ? (
                 <Cloud className="h-3.5 w-3.5 text-sky-200" aria-hidden="true" />
@@ -584,7 +580,7 @@ export default function App() {
           >
             <div className="mb-3 flex items-center justify-between">
               <span className="font-display text-sm font-bold text-ink">
-                Sky Crystal Command Menu
+                Guide Menu
               </span>
               <button
                 type="button"
@@ -611,7 +607,7 @@ export default function App() {
             <Suspense
               fallback={
                 <div className="ff3-window p-6 text-center font-mono text-xs text-ink-muted">
-                  Loading Sky Crystal ledger section…
+                  Loading this section…
                 </div>
               }
             >

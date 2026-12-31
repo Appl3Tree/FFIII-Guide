@@ -19,6 +19,7 @@ import { WALKTHROUGH_STEPS } from '../data/walkthrough';
 
 interface IndexedSearchEntry {
   item: SearchResultItem;
+  sortTitle: string;
   titleLower: string;
   subtitleLower: string;
   haystack: string;
@@ -586,6 +587,14 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
   return items;
 }
 
+const DISPLAY_TERMS = {
+  PR: 'Pixel Remaster',
+  JL: 'Job Level',
+  JEXP: 'Job EXP',
+} as const;
+
+const DISPLAY_TERM_PATTERN = /\b(?:PR|JL|JEXP)\b/g;
+
 function getCachedIndex(spoilerSafe: boolean): readonly IndexedSearchEntry[] {
   const key = spoilerSafe ? 'safe' : 'full';
   const existing = cachedIndices[key];
@@ -594,8 +603,18 @@ function getCachedIndex(spoilerSafe: boolean): readonly IndexedSearchEntry[] {
   const built: IndexedSearchEntry[] = createSearchItems(spoilerSafe).map((item) => {
     const titleLower = item.title.toLowerCase();
     const subtitleLower = item.subtitle.toLowerCase();
+    // Keep the original text for matching, scoring, and tie-breaking. Expand labels only for display.
+    const title = item.title.replace(
+      DISPLAY_TERM_PATTERN,
+      (term) => DISPLAY_TERMS[term as keyof typeof DISPLAY_TERMS],
+    );
+    const subtitle = item.subtitle.replace(
+      DISPLAY_TERM_PATTERN,
+      (term) => DISPLAY_TERMS[term as keyof typeof DISPLAY_TERMS],
+    );
     return {
-      item,
+      item: title === item.title && subtitle === item.subtitle ? item : { ...item, title, subtitle },
+      sortTitle: item.title,
       titleLower,
       subtitleLower,
       haystack: `${titleLower} ${subtitleLower} ${item.keywords.toLowerCase()}`,
@@ -640,7 +659,7 @@ export function searchGuide(
 
   const tokens = normalized.split(/\s+/).filter(Boolean);
   const index = getCachedIndex(spoilerSafe);
-  const scored: { item: SearchResultItem; score: number }[] = [];
+  const scored: { entry: IndexedSearchEntry; score: number }[] = [];
 
   for (const entry of index) {
     let matchedAll = true;
@@ -664,9 +683,9 @@ export function searchGuide(
       else score += 4;
     }
 
-    scored.push({ item: entry.item, score });
+    scored.push({ entry, score });
   }
 
-  scored.sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title));
-  return scored.slice(0, cap).map((entry) => entry.item);
+  scored.sort((a, b) => b.score - a.score || a.entry.sortTitle.localeCompare(b.entry.sortTitle));
+  return scored.slice(0, cap).map(({ entry }) => entry.item);
 }
