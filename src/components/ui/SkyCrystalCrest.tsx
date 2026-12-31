@@ -35,7 +35,7 @@ export function SkyCrystalCrest({
         </radialGradient>
         <linearGradient id={rimGradId} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#e0f2fe" />
-          <stop offset="48%" stopColor="#38bdf8" />
+          <stop offset="48%" stopColor="var(--accent-muted)" />
           <stop offset="100%" stopColor="#0284c7" />
         </linearGradient>
         <linearGradient id={prismLightId} x1="0" y1="0" x2="1" y2="1">
@@ -44,13 +44,13 @@ export function SkyCrystalCrest({
           <stop offset="100%" stopColor="#0284c7" />
         </linearGradient>
         <linearGradient id={prismDeepId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#38bdf8" />
+          <stop offset="0%" stopColor="var(--accent-muted)" />
           <stop offset="55%" stopColor="#0d4b7a" />
           <stop offset="100%" stopColor="#072947" />
         </linearGradient>
         <radialGradient id={auraGlowId} cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.52" />
-          <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
+          <stop offset="100%" stopColor="#bae6fd" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -108,7 +108,7 @@ export function SkyCrystalCrest({
       {/* Right upper facet */}
       <polygon
         points="32,13 43,31 32,27"
-        fill="#38bdf8"
+        fill="var(--accent-muted)"
         stroke="#e0f2fe"
         strokeWidth="0.8"
       />

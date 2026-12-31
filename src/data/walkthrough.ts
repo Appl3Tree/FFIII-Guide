@@ -22,11 +22,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Defeat Land Turtle to awaken the Wind Crystal and unlock your first five specialist jobs, then re-enter Altar Cave for the back-half chests and sweep Ur\'s 8 chests and 6 hidden items.',
     directions: [
-      'Open the early Altar Cave chests (Leather Shield, Antarctic Wind, Potions) as Onion Knights before challenging Land Turtle.',
-      'After the Wind Crystal unlocks Warrior, Monk, White Mage, Black Mage, and Red Mage, immediately re-enter Altar Cave to loot the back-half chests including the hidden-passage 2,000 Gil (14/14 chests).',
-      'Adopt a balanced Wind quartet: Warrior / Monk / White Mage / Black Mage (or Red Mage). Swap freely—Pixel Remaster has zero Capacity cost and no Job Adjustment penalty.',
-      'In Ur, search the inn pots, grass patches, Topapa\'s house, the well, and the candle-operated secret storage room for all 8 chests and 6 hidden items.',
-      'Buy Poisona (100 Gil) and basic weapons/armor in Ur before heading south toward Kazus.',
+      'Altar Cave 1st Pass (B3 → B2, 7 chests): After the forced Goblin fight on B3, walk north for Leather Shield and Potion, then inspect the suspicious north boulder to slide open the right wall. Grab the second Leather Shield beside the stairs and climb to B2.',
+      'On B2, go west from the stairs for Antarctic Wind, then far east for Potion. Take the narrow north hall to a fork Potion, detour right to the free healing/revival spring + Antarctic Wind directly above it, then take the left fork door to #196 Land Turtle and the Wind Crystal (use the north teleporter to exit).',
+      'Altar Cave Re-Entry (B1 → B2, 7 chests → 14/14): Swap into a balanced Wind party (Warrior / Monk / White Mage / Black Mage or Red Mage — zero Capacity cost or Job Adjustment penalty in PR) and immediately re-enter Altar Cave. On B1 go south then push east through the dead-end right wall for two 1,000 Gil chests (2,000 Gil total).',
+      'Backtrack south down the B1 stairs to the B2 chamber surrounding the pit you fell into (do NOT drop back down!) and open all 5 chests: top Sleep, bottom-right Longsword, bottom Bronze Bracers, bottom-left Nunchaku, and far-left Longsword. Walk back out to the overworld and head south to Ur.',
+      'Village of Ur (8 chests, 6 hidden): Speak to Elder Topapa in the SW blue-roof house (free HP/MP & revive shrines flank his room), and give a Potion to the purple-robed mage near town entrance for early Echo Herbs. Inside the Inn/Pub, inspect the third pot in the 1F side room left of reception (Potion, 1/6) and the second pot upstairs beside the empty beds (Potion, 2/6).',
+      'Exit the Inn, cut east through the SE trees by the flowerbed to the old woman and climb down the Well for 3 Potion chests (3/8). Follow the eastern treeline north to the flowerbed grass (Potion, 3/6), then loop around the pond to the NW isolated house: check the south tree-path grass outside (Potion, 4/6), inspect both pots inside (Antidote x2, 6/6), and examine the rightmost candle in the top-right corner to open secret stairs to the 2F warehouse (5 chests: Longsword, Leather Armor x2, Cure, Dagger — teach Cure immediately!).',
+      'Buy Poisona (100 Gil) and fill empty armor slots (skip Longsword/Dagger/Leather Armor — already looted!). Log #005–#007 (Killer Bee, Werewolf, Berserker) in the woods east of Castle Sasune before marching south to Kazus.',
     ],
     inlineShops: [
       {
@@ -77,6 +79,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote: 'PR starts with four customizable Onion Knights and built-in map counters. 3D Remake Only (absent in PR): named Freelancers (Luneth, Arc, Refia, Ingus), touchscreen zoom sparkles for hidden items, Job Adjustment penalties after job swaps, and Mognet postal Moogles.',
     checkId: 'step-01-altar-cave-ur',
   },
   {
@@ -97,11 +100,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Claim Cid\'s airship outside Kazus, clear Castle Sasune\'s twin towers for Wightslayer, defeat Djinn in Sealed Cave for the Canoe, loot Mythril Mine, and smash the western boulder.',
     directions: [
-      'In Kazus, speak to Cid in the inn and search the tree-path clearings, inn, and house pots for all 5 hidden items (0 chests). Claim Cid\'s airship in the western desert.',
-      'In Castle Sasune, sweep both Eastern and Western Towers plus the keep (13 chests). Defeat the West Tower 4F Griffon chest to win the holy Wightslayer.',
-      'Enter Sealed Cave (5 chests). Fight on B3 until the 20% undead Revenant (#016) is logged in your Bestiary before challenging Djinn.',
-      'After Djinn falls, return to Castle Sasune to receive the Canoe, then detour into Kazus\'s Mythril Mine B2 for both Mythril Sword chests (2 chests).',
-      'Speak to Cid in Kazus to fit the Mythril Prow, then fly west and smash the boulder blocking Canaan (Crushing Force).',
+      'Kazus 1st Visit (0 chests, 5 hidden): Stop short of the first blue house and cut west into the narrow hidden tree path → inspect the tree by the small lake (Staff, 1/5), then continue north to the cliff clearing for Mythril Helm (2/5) and Zeus\'s Wrath (3/5). Inside the Inn, talk to ghostly Cid left of the desk flowers and walk behind the counter to the shelf (Potion, 4/5); enter the Blacksmith house directly north of the Inn and check the top-right pot (Potion, 5/5). Walk into the western desert to board Cid\'s airship.',
+      'Castle Sasune — Twin Towers (8 chests): Fly NW to Castle Sasune. Enter the Western Tower first (encounters #008–#010, all undead): loot 3F Holy Arrow and Hi-Potion (2/13), then save/heal before opening the 4F monster-in-box chest (#037 Griffon, 150 HP — use physicals & Cure, save Antarctic Winds for Djinn!) to win the holy Wightslayer (3/13; equip on Red Mage!). Cross to the encounter-free Eastern Tower for 3F Eye Drops & Antidote (5/13) and 4F Sara\'s room chests (Phoenix Down, Bow, Wooden Arrow; 8/13) plus a FREE full-recovery bed.',
+      'Castle Sasune — Main Keep Secret Passages (5 chests → 13/13): Enter the Main Castle, climb to 2F, walk west past the first hall, and walk straight through the hidden wall behind the left banner. Follow the passage up to 3F for Leather Shield & Blizzard beside the fireplace (10/13 — teach Blizzard to Black Mage immediately!), then press north through the second hidden wall between two statues for Tonfa (11/13). Backtrack to 2F north and descend to 1F for two 1,000 Gil chests (13/13) before speaking to King Sasune in the throne room.',
+      'Sealed Cave (5 chests, #011–#016): Fly north across the lake. B1: first fork south (Potion, 1/5), backtrack east and duck into the north alcove (Cure, 2/5), continue to B2. B2: loot SE chest (500 Gil, 3/5), then inspect the pile of bones/skull in the upper-right corner to open the east hidden passage where Princess Sara joins! Descend to B3: take the fork south to a dead end (Antarctic Wind, 4/5), backtrack north grabbing Eye Drops (5/5), and farm B3 until rare 20% #016 Revenant registers before fighting #197 Djinn (auto-warps to Sasune; King awards Canoe).',
+      'Mythril Mine (2 chests) & Boulder Smash: Canoe north across Sasune Lake to reclaim your airship and return to Kazus (curse lifted — shops open & Cid joins!). Enter Mythril Mine north of Kazus, inspect the wall button/switch at the north end to reveal the secret passage, and loot both Mythril Sword chests at the B2 dead end (2/2). Speak to blacksmith Takka in Kazus\'s northern house to fit the Mythril Prow, buy Fire/Blizzard & Mythril armor if needed, then fly west into the boulder (Crushing Force).',
     ],
     inlineShops: [
       {
@@ -150,6 +153,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote: 'PR preserves the classic 2D Castle Sasune secret banner walls, free East Tower 4F bed, and Sealed Cave B2 pile-of-bones switch. 3D Remake Only (absent in PR): Princess Sara assists in battle, touchscreen zoom highlights hidden items, and Sara/Takka initiate Mognet chains.',
     checkId: 'step-02-kazus-sasune-sealed-cave',
   },
   {
@@ -170,11 +174,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Unlock Cid\'s basement treasury in Canaan, flee the scripted Bahamut encounter on Dragon\'s Peak to receive Mini from Desch, register Healing Copse, and traverse Tozus while shrunk.',
     directions: [
-      'In Canaan, wade down the hidden eastern waterway to find the Elixir, give it to Cid\'s ailing wife, and open the secret switch in Cid\'s house for all 12 chests plus 3 town hidden items.',
-      'Buy Cure (if still needed) and Thunder in Canaan before climbing Dragon\'s Peak.',
-      'Collect all 3 chests on Dragon\'s Peak. When Bahamut engages you at the summit, FLEE immediately—the opening encounter is scripted as unwinnable.',
-      'Receive Mini from Desch, step into the nearby Healing Copse on the map (required for Adventurous Wayfarer), then cast Mini on the whole party to enter Tozus.',
-      'In Tozus, swap physical fighters into Black/Red Mages while Mini\'d (physical attacks deal 1 damage while shrunk), cure Dr. Shelco with an Antidote, collect all 4 village hidden items, buy Aero, and sweep Tozus Tunnel\'s 2 chests.',
+      'Crash Site to Canaan: Register #021 Basilisk, #022 Bugbear, and #023 Mandrake on foot before entering Canaan (Cid departs).',
+      'Canaan Hidden Items & Eastern Waterway (3 hidden): Enter the building left of the entrance (beside the Inn) — walk through the hidden gap left of the bookshelf for Gold Needle (1/3) and inspect the pot beside the fireplace for Mallet (2/3). Head NE above the Magic Shop, descend the stairs into the eastern waterway, and wade down the waterfall (1 HP/step) to the SE grass bank for Elixir (3/3 — DO NOT consume it or Cid\'s 12 hangar chests stay locked!).',
+      'Cid\'s Wife & Hangar Treasury (12 chests): Enter Cid\'s house in the NW corner, use the Elixir on his bedridden wife, then speak to Cid so he steps aside. Inspect the candle/torch switch behind him to open his old airship hangar: loot all 8 main-floor chests (Potion, Great Bow, Gnomish Bread x2, Iron Arrow, Blind, Gold Needle, Phoenix Down), then go down the left stairs and press through the bottom wall into the hidden water-side chamber for 4 more chests (Potion, Hi-Potion, Gold Needle, Phoenix Down).',
+      'Canaan Shopping: Buy Thunder (700 Gil), a second Cure if needed, Echo Herbs, and 3–4 Gold Needles — skip Great Bow, Iron Arrow, and Blind since you just looted them free in Cid\'s hangar!',
+      'Dragon\'s Peak (3 chests, #017–#020): Log all four flying enemies (all Wind-weak). Take the first fork south steps for Gold Needle (1/3), the second fork north for Aero (2/3 — teach White Mage immediately!), and the main path chest for a second Gold Needle (3/3). At the summit nest, inspect the rustling top-left grass to meet Desch, then FLEE the scripted Bahamut encounter on Turn 1 to receive Mini.',
+      'Healing Copse & Tozus (2 chests, 4 hidden): Step into the donut-shaped Healing Copse just south (free full heal + required Adventurous Wayfarer tick!), then cast Mini on the full party and step into the southern tree ring to enter Tozus. Swap physical fighters into back-row mages (Mini cuts physical ATK/DEF to 1!). Enter the NW second house from the top (Dr. Shelco\'s house) and search both bookshelves for all 4 hidden items: Cura, Fire Staff (item-casts free Fire in battle!), Vest, and Mythril Bracers.',
+      'Give the bedridden villager an Antidote to slide open the wall behind him, open the 2 chests on the passage stairs (Mythril Bracers, Mythril Rod), buy an extra Aero (700 Gil) if desired, and traverse the linear 2-floor Tozus Tunnel (logging exclusive #024 Leprechaun & #025 Demonface with magic/Fire Staff). Dispel Mini once back on the overworld.',
     ],
     inlineShops: [
       {
@@ -216,6 +222,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote: 'PR lets you swap all four characters to mages for Tozus Tunnel with zero penalty. 3D Remake Only (absent in PR): Cid\'s basement later hosts a Mognet Aeon/Orichalcum sidequest, and Job Adjustment penalizes quick mage swaps.',
     checkId: 'step-03-canaan-dragons-peak-tozus',
   },
   {
@@ -236,11 +243,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'CRITICAL ONE-SHOT BESTIARY WINDOW: Board the Enterprise BEFORE clearing Nepto Temple to engage and flee #198 Nepto Dragon, register all 5 Floating Continent sea monsters, then defeat Giant Rat to earn the Enterprise & Fang of Water.',
     directions: [
-      'Sweep all 6 chests hidden along the Vikings\' Cove dock passages and buy a backup Mini scroll if needed.',
-      'BEFORE entering Nepto Temple: board the Enterprise outside Vikings\' Cove, sail into the sea to trigger #198 Nepto Dragon, and FLEE immediately to lock in its Bestiary entry!',
-      'While still on the Floating Continent inner sea (and the Sealed Cave canoe lake), log all 5 Floating Continent sea enemies: #031 Killer Fish, #032 Hermit, #033 Sea Elemental, #034 Tangie, and #035 Sahagin.',
-      'Shrink the entire party with Mini (switch to 3–4 mages!) and enter Nepto Temple through the dragon statue\'s mouth.',
-      'Loot all 3 chests on B2 (Serpent Sword, Shell Armor, Shell Helm), blast #199 Giant Rat with magic, and return the Nepto Eye to receive the Fang of Water and full command of the Enterprise.',
+      'Vikings\' Cove Secret Wall Route (6 chests, 0 hidden): On 1F, walk north and slip east through the hidden wall beside the upper-middle room/candles to grab 300 Gil (1/6). Stop inside the 1F brown door for Inn/Magic/Items (stock 3–4 Maiden\'s Kiss for Toad dungeons and backup Mini if desired).',
+      'Climb the 1F stairs to 2F: first cut left through the hidden wall behind the cannonballs, go south, and descend the stairs to a lower vault with two 300 Gil chests (3/6) plus a FREE healing/revival spring. Return to 2F, cut right between the opposite cannonballs into a second hidden passage for Fira, Blizzara, and Thundara (6/6 — split these three Lv.3 spells across separate mages so everyone has charges for Giant Rat!). Speak to the Viking chief and exit NE to the docks.',
+      'CRITICAL ONE-SHOT BESTIARY WINDOW (BEFORE NEPTO TEMPLE): Save on the overworld, board the docked Enterprise, sail north into the bay to trigger #198 Nepto Dragon, and pick FLEE on Turn 1 with everyone — the Bestiary entry registers on contact and vanishes permanently once Nepto\'s Eye is returned!',
+      'Nepto Temple B1–B3 (3 chests, #026–#030): Switch to 3–4 back-row mages, cast Mini on the full party, and inspect the dragon statue\'s empty eye socket to drop into B1. Conserve MP with Fire Staff item-casts while logging #026–#030 (#027 Poison Bat spawns on B2). On B2, take the LEFT hole first for Shell Helm & Shell Armor (2/3), climb back up, take the RIGHT hole for Serpent Sword (3/3; ATK 25 Lightning), then drop through the next right hole to B3 and defeat #199 Giant Rat.',
+      'Exit Nepto Temple, dispel Mini, verify #198 Nepto Dragon is in your Bestiary, then place the Nepto Eye in the statue socket for the Fang of Water and full control of the Enterprise. Immediately sail the inner sea (and canoe Sasune Lake if needed) to log all 5 missable Floating Continent sea foes (#031 Killer Fish, #032 Hermit, #033 Sea Elemental, #034 Tangie [kill first — Sleep Gaze!], #035 Sahagin).',
     ],
     inlineShops: [
       {
@@ -263,7 +270,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         elementalResistances: 'None',
         statusImmunities: 'All major status ailments',
         recommendedJobs: 'Any (FLEE immediately!)',
-        killMoveWarning: 'Tidal Wave instantly wipes an Act I party.',
+        killMoveWarning: '62-ATK double physical swings instantly wipe an Act I party (unwinnable encounter).',
         tactics: 'Do NOT try to fight—enter the battle by sailing out BEFORE Nepto Temple, confirm encounter start, and Flee to register #198 safely.',
         recovery: 'permanent-missable',
       },
@@ -326,6 +333,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         'bestiary-035',
       ],
     },
+    editionNote: 'PR #198 Nepto Dragon (60,000 HP) must be encountered & fled before placing the Nepto Eye because post-temple auto-registration is unreliable; PR Vikings\' Cove holds 300 Gil chests (vs. 3,000 Gil in 3D Remake) and Giant Rat has 1,050 HP (vs. 900 HP in 3D).',
     checkId: 'step-04-vikings-cove-nepto-temple',
   },
   {
@@ -346,10 +354,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'CRITICAL WAYFARER STEP: Manually walk into Living Woods now (before Castle Hein seals it!), buy Lv.3 magic in Village of the Ancients, and claim Toad & 3 chests in Gulgan Gulch.',
     directions: [
-      'Sail to the isolated western peninsula and MANUALLY step inside Living Woods right now. Do NOT wait for the scripted post-Hein scene—the forced visit does not reliably register for Adventurous Wayfarer and seals the forest for 1,000 years!',
-      'Skip entering Tokkul for now (entering Tokkul early triggers the Castle Hein ambush—save Tokkul\'s chests/hidden items for Step 9 after Hein).',
-      'Visit Village of the Ancients: grab the 1 hidden Serpent Sword in the eastern clearing, buy Cura, Teleport, Fira, Blizzara, and Thundara, and step into Chocobo Wood #3 just east of town.',
-      'Step into Chocobo Wood #1 north of Gulgan Gulch, then descend Gulgan Gulch B1 for 3 chests (Fire Rod, Ice Rod, Mage Robe) and speak to the Elder for the Toad spell (1 hidden item).',
+      'Living Woods Manual Visit (PERMANENT WAYFARER CUTOFF): Sail west-northwest from Nepto Temple to the isolated western peninsula and MANUALLY walk into Living Woods right now (then save on the overworld!). Do NOT wait for the post-Hein cutscene—forced entry does not reliably register for Adventurous Wayfarer and permanently seals the forest for 1,000 years! (The map\'s 0/1 item is a story key item received after Hein.)',
+      'Skip Tokkul For Now: Do not enter Tokkul yet—walking in after Fire Crystal triggers the Castle Hein capture (wait until Step 9 post-Hein to sweep Tokkul cleanly alongside Castle Argus).',
+      'Village of the Ancients (0 chests, 1 hidden) & Chocobo Wood #3: Visit Chocobo Wood #3 just east of Village of the Ancients on the SW rim (step inside!). Inside Village of the Ancients, walk past the Inn to the far eastern tree clearing for the hidden Serpent Sword (1/1), and buy Cura, Teleport, Fira, Blizzara, Thundara (plus Flame Mail/Gold Needles if needed).',
+      'NW Overworld (#040–#043), Chocobo Wood #1 & Gulgan Gulch (3 chests, 1 hidden): Sail as far north as possible, dock beside Tower of Owen, and walk west/SW logging #040 Knocker, #041 Flyer (Sleep Stare!), #042 Lizardman, and #043 Gorgon. At the mountain fork, step left into Chocobo Wood #1 first, then take the southwest fork into Gulgan Gulch.',
+      'Inside Gulgan Gulch, walk past the circle of seers down to B1, speak to the Elder on the altar for the Toad spell (1/1 hidden item), then slip SOUTH through the hidden passage directly behind the altar for 3 chests: Fire Rod, Ice Rod, and Mage Robe. Equip your casters, stock Gold Needles & Maiden\'s Kiss, and loop east back to Tower of Owen.',
     ],
     inlineShops: [
       {
@@ -395,6 +404,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote: 'PR tracks Living Woods and all 13 Chocobo Woods toward the Adventurous Wayfarer trophy (73 map locations) with a built-in field map command. 3D Remake Only (absent in PR): no Wayfarer trophy; Chocobo Woods serve only riding/Fat Chocobo storage and Mognet triggers.',
     checkId: 'step-05-tokkul-living-woods-ancients-gulgan',
   },
   {
@@ -415,9 +425,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Cast Toad to dive through the 1F flooded gateway, sweep all 9 chests (Tyrfing, Salamand Sword, Flame Mail), and defeat Medusa at the summit to open the outer Floating Continent sea.',
     directions: [
-      'Sail north to Tower of Owen, cast Toad on all four party members to swim through the 1F entrance channel, then immediately cast Toad again to revert to human form.',
-      'Sweep all 9 chests on the climb—do not miss Tyrfing (4F), Flame Mail (9F), and Salamand Sword (9F).',
-      'Carry Gold Needles for petrification before engaging #200 Medusa on 10F. Defeating her clears the whirlpool and opens outer-sea travel (A Watchman\'s Duty).',
+      '1F Flooded Entry & Rare #053 Fury: Before casting Toad, loop the waterlogged 1F entrance hall until 1F-exclusive #053 Fury (25%) registers! Then move to the center barrier, cast Toad on the full party to swim through, and IMMEDIATELY cast Toad again (or use Maiden\'s Kiss) to revert to human form before climbing to 2F.',
+      '2F–4F (2 chests): On 2F, cross the bridge and open the right chest for Maiden\'s Kiss (1/9), then climb through chest-free 3F. On 4F, take the south/east detour loop for Tyrfing (2/9, ATK 28 Red Mage/Ninja sword), then take the west stairs to 5F. (Watch for Petit Mages casting Silence/Blizzara and heavy-hitting Aughiskys.)',
+      '5F Hidden Gear Switch & 6F (1 chest): On 5F, Desch points out a concealed wall switch/gear along the upper-center wall (opposite the right dip) — inspect it to open the upper passage! Loop all the way west past the stairs for Maiden\'s Kiss (3/9), then climb through empty 6F to 7F.',
+      '7F–8F (3 chests): 7F splits immediately — take the RIGHT fork first for Bomb Fragment and Echo Herbs (5/9), then backtrack to the left/straight path to 8F. On 8F, detour into the upper-right corner for Echo Herbs (6/9), then head the opposite way up to 9F.',
+      '9F–10F (3 chests → 9/9) & Medusa: Collect all three visible chests on 9F — Salamand Sword (Fire ATK 30, item-casts Fire), Flame Mail (21 DEF, halves Ice), and Zeus\'s Wrath (9/9). Heal to full, keep Gold Needles ready for Medusa\'s 30% Petrify Stare, and defeat #200 Medusa on 10F to dispel the outer-sea whirlpool (Desch stays behind to stabilize the tower; A Watchman\'s Duty).',
     ],
     bossCards: [
       {
@@ -446,6 +458,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote: 'PR Tower of Owen remains revisitable after Medusa (unlike original Famicom) and Medusa has 2,000 HP (vs. 3,000 HP in 3D Remake).',
     checkId: 'step-06-tower-of-owen',
   },
   {
@@ -466,11 +479,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Stock Magic Keys & early Shuriken in Gysahl, clear Subterranean Lake (revisitable in PR) and Molten Cave to unlock the Fire Crystal jobs, and claim the 16-chest Dwarven Treasury.',
     directions: [
-      'Sail east to Gysahl: buy 10+ Magic Keys (100 Gil each—only shop in PR!), grab any missing Toad/Mini or Lv.4 spells (Libra, Blizzaga), open the secret-passage Shuriken chest (1 chest), and sweep all 5 hidden town items.',
-      'Sail to Dwarven Hollows: buy Ice Armor, Ice Helm, and Ice Shield for front-liners to halve fire damage in Molten Cave, and grab the 1 hidden Gysahl Greens.',
-      'Cast Toad to enter Subterranean Lake, revert immediately, sweep all 7 chests, and defeat #201 Gutsco for the Dwarf\'s Horn.',
-      'Visit Chocobo Wood #2 between Dwarven Hollows and Molten Cave, then descend Molten Cave (7 chests, grab Freezing Blade on B2) and defeat #202 Salamander to awaken the Fire Crystal (Ranger, Knight, Thief, Scholar).',
-      'Return to Dwarven Hollows after Salamander to loot all 16 chests in the newly opened Dwarven Treasury (Heroic Shield, Knight Armor, Scholar Hat/Robe, elemental Books, Killer Bow, Elixir)!',
+      'Outer-Sea Bestiary (#071–#074) & Gysahl (1 chest, 5 hidden): While sailing the newly opened outer sea, log #071 Anet, #072 Mermaid, #073 Seahorse, and #074 Sea Serpent (all Lightning-weak, missable after Saronia!). Dock east at Gysahl: buy 10+ Magic Keys (100 Gil — only vendor in PR!), Blizzaga, and Libra. Search the SE grass beyond the bridge for 3 hidden items (Magic Key x2, Gysahl Greens) and the central Chocobo stable jars for 2 hidden Gysahl Greens (5/5). Inside the Key/Item shop, step 1 tile down from the door and walk LEFT through the hidden wall behind the counter for the early Shuriken chest (1/1 — DO NOT sell or waste before Final Boss!).',
+      'Dwarven Hollows 1st Visit & Subterranean Lake Entry: Sail NW to Dwarven Hollows, descend to B2, and buy Ice Armor / Ice Helm / Ice Shield (halves Salamander\'s Flame!) plus Ice Staff/Kenpo Gi if needed. Speak to the central altar dwarf, take the SW stairs west to the lake pool, cast Toad on all four allies to plunge in, and revert immediately.',
+      'Subterranean Lake B1–B3 (7 chests — revisitable in PR, #055–#060): B1: cross the bridge for Gold Needle (1/7), then slip through the required hidden dark-wall passage slightly NE of that chest to B2. B2: open the entrance Zeus\'s Wrath (2/7), continue for Zeus\'s Wrath + Gold Needle (4/7), go north for Gold Needle (5/7), and climb down to B3. B3: grab entrance 300 Gil (6/7) and the platform 300 Gil (7/7) beside #201 Gutsco (kill B2/B3 Stalagmites first — Petrify Stare!). Defeat Gutsco for Horn of Ice, backtrack to Dwarven Hollows B2, and place it on the altar (Gutsco steals both horns and flees north!).',
+      'Chocobo Wood #2 & Molten Cave B1–B3 (7 chests, #061–#065): Step inside Chocobo Wood #2 between Dwarven Hollows and Molten Cave, equip Ice Armor/Helm/Shield (remove Flame Mail!), and enter Molten Cave (lava drains HP). B1: upper-left Antarctic Wind (1/7), south fork right branch Antarctic Wind (2/7), left branch down to B2. B2: hug the RIGHT side of the lavafall south for Freezing Blade (3/7 — equip on Warrior!), cross under the lavafall west → SW path Hi-Potion (4/7), north path Hi-Potion (5/7) before B3 stairs.',
+      'Molten Cave B3 Rock Switch & Fire Crystal: On B3, immediately cross lava left for Potion (6/7), then head straight north to a rock and Hi-Potion chest (7/7). INSPECT THE ROCK SWITCH beside the chest to slide open the left secret passage to #202 Salamander! Defeat him with Freezing Blade + Blizzaga/Ice Staff to awaken the Fire Crystal (Ranger, Knight, Thief, Scholar) and teleport out.',
+      'Dwarven Hollows 2nd Visit — 16-Chest Treasury & Hidden Magic Key: Return to Dwarven Hollows (a dying Tokkul messenger warns of Hein\'s Barrier Shift). Speak to the dwarf walking near the SE stairs for the 1 hidden Magic Key (1/1), then speak to the SE treasury guide dwarf to open the vault and loot ALL 16 CHESTS — Top row (L→R): Ottershroom, Gauntlets, Echo Herbs, Scholar Robe, Scholar Hat, Knight Armor, Phoenix Down, Heroic Shield; Bottom row (L→R): Elixir, Killer Bow, Gold Needle, Book of Fire, Book of Ice, Book of Light, Phoenix Down, Gysahl Greens.',
     ],
     inlineShops: [
       {
@@ -543,6 +557,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote: 'PR Fire Crystal unlocks Ranger, Knight, Thief, and Scholar (3D Remake puts Thief at Wind and Geomancer at Fire); PR Subterranean Lake is revisitable with 300 Gil chests (3D: 3,000 Gil), PR Shuriken is 140 ATK Throw-only (3D: 200 ATK), and 3D Gysahl Inn\'s hidden Bestiary sage is replaced by PR\'s built-in Extras Bestiary.',
     checkId: 'step-07-gysahl-dwarven-subterranean-molten',
   },
   {
@@ -564,12 +579,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'HARD ONE-TIME PERMANENT LOCKOUT: Enter Tokkul to be captured into Castle Hein. Grab the missable Mini hidden item in the starting cell, open all 11 missable chests (incl. unique Royal Sword), and log all 5 Hein-only enemies (#066–#070) BEFORE defeating Hein!',
     directions: [
-      'BEFORE entering Tokkul, confirm you already manually walked into Living Woods in Step 5 and swap one party member to Scholar (equipping free Dwarven Treasury Books & Scholar gear) + one to Knight.',
-      'Walk into Tokkul to trigger the ambush and wake up inside Castle Hein\'s 1F prison cell.',
-      'IMMEDIATELY talk to the soldier standing along the upper-left wall of your starting cell to receive the PERMANENTLY MISSABLE Mini spell scroll (1/1 hidden item here)!',
-      'Cast Mini to slip through the right-wall mousehole, revert immediately, and sweep EVERY floor and side room for all 11 missable chests—including the unique, permanently missable Royal Sword (3F)!',
-      'Do NOT challenge #203 Hein until your Bestiary shows all 5 Castle Hein-exclusive entries: #066 Pharaoh, #067 Lemur, #068 Lamia (3F–5F), #069 Demon (2F–3F), and #070 Dullahan (3F side room!).',
-      'Defeat Hein using Scholar Study after each Barrier Shift, then receive the Fang of Wind in Living Woods (both Castle Hein and Living Woods seal permanently afterward).',
+      'Pre-Capture Prep & Save: Confirm you manually stepped into Living Woods in Step 5! Swap one ally to Scholar (equip Dwarven Treasury Scholar Hat/Robe + Book of Fire/Ice/Light) and one to Knight, SAVE outside Tokkul (no exit once captured!), then walk into Tokkul to wake inside Castle Hein\'s 1F cell.',
+      '1F Starting Cell (1 MISSABLE Hidden Item): BEFORE casting Mini, speak to the dying soldier standing against the LEFT wall for the permanently missable Mini scroll (1/1 hidden item!). You can also speak to the cursed soldier while full-size for a guaranteed #069 Demon encounter (cannot flee!). Note the bottom-right pot is a ONE-USE full HP/MP/revive restore. Cast Mini on everyone and slip through the TOP-LEFT wall mousehole.',
+      '2F Tree-Root Secret Passage (2 chests): Dispel Mini immediately! Follow the south/SE path for Holy Arrow (1/11 — bonus Holy damage vs Pharaoh, Lemur, Demon), then walk west into the curving tree roots to pass through a hidden west wall holding Phoenix Down (2/11) and the 3F stairs.',
+      '3F Hallway Rooms, Royal Sword & #070 Dullahan (7 chests → 9/11): Open all three hallway doors left-to-right — Left room: 30 Gil & 100 Gil (4/11); Middle room: 3,300 Gil & 3,000 Gil (6/11); Right room: Phoenix Down & Zeus\'s Wrath (8/11). Exit the rightmost room, loop up and around to the NORTH door for the unique permanently missable Royal Sword (9/11, ATK 50 — equip on Knight!). Farm rare #070 Dullahan in this 3F area before slipping through the room\'s WEST hidden passage to the 4F stairs.',
+      '4F–5F Final Chests & Pre-Boss Audit (2 chests → 11/11): On 4F, head north/east for Phoenix Down (10/11) and take the SE stairs to 5F. On 5F, DO NOT enter Hein\'s door yet — hug the east wall north for the final Elixir chest (11/11). Confirm 11/11 chests, the cell Mini scroll, and ALL 5 Hein-only enemies (#066 Pharaoh, #067 Lemur, #068 Lamia [3F–5F], #069 Demon, #070 Dullahan) BEFORE entering Hein\'s chamber!',
+      'Boss #203 Hein: Starts with no weakness, then uses Barrier Shift every 3rd turn (deals 0 damage on shift turn — heal then!). Use Scholar Study after every Barrier Shift to reveal Fire/Ice/Lightning weakness, then blast with matching Black Magic or Scholar Alchemy elemental items (Bomb Fragment / Antarctic Wind / Zeus\'s Wrath / Bomb Arms); Knight Royal Sword physicals and Aero ignore Barrier Shift. Victory grants Fang of Wind and permanently seals Castle Hein & Living Woods.',
     ],
     bossCards: [
       {
@@ -631,7 +646,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         'bestiary-070',
       ],
     },
-    editionNote: 'In Pixel Remaster, Hein has 3,500 HP (vs. 4,500 HP in the 3D Remake) and Scholar\'s Study + Alchemy makes his Barrier Shift effortless without any Job Adjustment penalty.',
+    editionNote: 'PR Castle Hein has 5 floors and 11 chests (5F holds Elixir; Rune Bow is NOT here in PR — PR moves Rune Bow to Castle Saronia\'s post-Garuda vault, whereas NES 5F and 3D Remake 6F placed Rune Bow in Castle Hein). PR Hein has 3,500 HP (3D: 4,500 HP, 2 actions/turn) and PR has zero Job Adjustment penalty when slotting Scholar (3D Scholar also casts Lv.1–3 White/Black Magic, dispels buffs with Study, and traverses a different multi-cell 1F layout).',
     checkId: 'step-08-castle-hein',
   },
   {
@@ -652,9 +667,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Safely sweep Tokkul\'s 2 chests & 5 hidden items, raid all 21 chests + Wheel of Time inside Castle Argus, and have Cid convert the Enterprise into an airship.',
     directions: [
-      'Return to Tokkul now that Hein\'s ambush is gone. Search the elder\'s house, pots, and bushes for all 5 hidden items plus 2 chests (Ice Staff, Sansetsukon, Kenpo Gi).',
-      'Sail to Castle Argus with Magic Keys (or a Thief in slot 1). Activate the hidden candle switch in the Round Table room, talk to the White Mage for 2 free Elixirs, claim all 21 chests + 1 hidden item, and receive the Wheel of Time from King Argus.',
-      'Bring the Wheel of Time to Cid in Canaan to transform the Enterprise into an airship, then fly beyond the outer clouds to cross the horizon.',
+      'Tokkul Revisit (2 chests, 5 hidden): Walk back into Tokkul (ambush cleared!). East side: inspect the east grass patch facing south for Ice Staff (1/5). West side: search the SW dead-end corner for Bacchus\'s Cider (2/5), grass west of the house for Hi-Potion (3/5), and the tree-ringed grass north of that house for Lamia Scale (4/5). Enter the northernmost house and walk STRAIGHT THROUGH THE FIREPLACE into a secret room: check the bottom-right pot for Sansetsukon (5/5) and open both chests for Kenpo Gi & Phoenix Down (2/2).',
+      'Castle Argus — 2F Torch Switch & 3F Vault (9 chests): Sail NW to Castle Argus with Magic Keys (or swap any ally to Thief — PR Lockpick works from any slot!). In the 2F torch-lined stairwell, inspect the FAR-RIGHT TORCH to open an east hidden wall → follow it south through a second gap for three 1,000 Gil chests (3/21). Climb the stairs inside to the 3F 6-chest vault: 3,000 Gil x3, 1,500 Gil, and 100 Gil x2 (10,700 Gil total; 9/21).',
+      'Castle Argus — 4F Rooftop Locked Towers (9 chests + 1 hidden): Climb to the 4F roof. Unlock the WESTERN TOWER door (Thief/Magic Key), speak to the White Mage inside for 2 Elixirs (counts as the 1/1 hidden item!), then press the RIGHT-WALL BUTTON to open the dividing wall for Light Arrow, Phoenix Down, and Ice Helm (12/21). Exit and unlock the EASTERN TOWER door for 6 chests: Scholar Robe, Book of Fire, Book of Ice, Book of Light, Fire Arrow, and Ice Arrow (18/21).',
+      'Castle Argus — Round Table & Secret 4F Side Chamber (3 chests → 21/21): Return to 2F and ascend the central stairs to the Round Table throne room. Speak to King Argus for the Wheel of Time! Then take the hidden stairs on the right side of the throne room up to a secluded 4F chamber holding Bomb Fragment & Antarctic Wind (20/21), and press EAST THROUGH THE WALL BETWEEN THOSE TWO CHESTS down a long hidden corridor for Tranquilizer (21/21).',
+      'Enterprise Conversion & Rim Cleanup: Sail east to NW Canaan and give Cid the Wheel of Time so the Enterprise can fly (lands on water only). Finish any remaining Floating Continent outer-rim Bestiary entries (#036, #038–#039 southern rim; #044–#048 SE rim), confirm all 5 inner-sea monsters (#031–#035) and outer-sea monsters (#071–#074), then fly off the continent\'s outer cloud rim.',
     ],
     linkedChestLocationIds: ['loc-tokkul', 'loc-castle-argus'],
     pickupChecks: [
@@ -673,6 +690,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote: 'PR Castle Argus West Tower holds Light Arrow, Phoenix Down, and Ice Helm (NES had Killer Bow and Medusa Arrows), and PR Thief Lockpick works from any party slot without forcing Thief into slot 1.',
     checkId: 'step-09-tokkul-argus-enterprise-airship',
   },
   {
@@ -695,10 +713,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'HARD ONE-TIME PERMANENT LOCKOUT: Board the Wrecked Ship FIRST and open BOTH missable chests (Zeus\'s Wrath & Blood Sword) before defeating Kraken in Cave of Tides to awaken the Water Crystal\'s 7 jobs.',
     directions: [
-      'Fly over the vast outer ocean and land next to the Wrecked Ship. Go below deck, give Aria a Potion, and IMMEDIATELY open BOTH treasure chests: Zeus\'s Wrath and Blood Sword (2/2 chests)!',
-      'WARNING: The Wrecked Ship disappears permanently the moment you defeat Kraken in Cave of Tides. Confirm 2/2 chests on your map before leaving the ship!',
-      'Visit Temple of Water (0 chests) with Aria to claim the crystal shard, then enter Cave of Tides (0 chests).',
-      'Equip Flame Mail to soften Kraken\'s ice magic and blast #204 Kraken with Thundara and Zeus\'s Wrath to unlock all 7 Water Crystal jobs: Geomancer, Dragoon, Viking, Black Belt, Dark Knight, Evoker, and Bard.',
+      'Pre-Entry Prep: Before leaving the Floating Continent or boarding the ship, equip Flame Mail on front-liners (halves Kraken\'s Ice magic!), pack Antidotes / Hi-Potions, Gold Needles (for Cave of Tides Cockatrices), and Thundara.',
+      'Wrecked Ship (2 PERMANENTLY MISSABLE Chests): Fly to the small NE island, land on water, and board the ship. Walk south, climb down the ladder by the mast, go right through the hold, and descend the second ladder. IMMEDIATELY open BOTH chests — Zeus\'s Wrath and Blood Sword (ATK 55 HP-drain — equip on Knight!) — BEFORE speaking to Aria. Give bedridden Aria an Antidote or Hi-Potion (EN PR guides report plain Potion fails; Antidote works reliably!) so she joins as escort. Verify 2/2 chests on your map before leaving (ship vanishes permanently once Kraken falls!).',
+      'Temple of Water (0 chests): Fly SE to the large island\'s southern shore and enter Temple of Water. Two right-side springs/pots provide one-use full HP/MP restore and Revive (save until needed); walk straight north to the 3F altar so Aria claims the Water Crystal Shard.',
+      'Cave of Tides B1–B4 (0 chests in PR, #075–#079): Enter the cave directly north of the Temple. Aria prays open the B1 sealed door; follow B1 straight to the west bridge and stairs down to B2. On B2, head west to the fork and take the NORTH branch looping south to B3. On B3, skip the upward stairs, cross the EAST bridge, and follow the linear southern path to B4. Follow B4 straight to the Water Crystal door (log all 5 entries — #079 Agaliarept spawns in B3–B4 water; #078 Ropers drop/steal Heavenly Wrath!).',
+      'Boss #204 Kraken: 90% of Kraken\'s turns are party-wide Blizzara/Blizzaga! Wear Flame Mail, keep Knight attacking with Blood Sword to self-sustain, and nuke its Lightning weakness with Thundara, Zeus\'s Wrath, or Scholar Alchemy Heavenly Wrath. Victory unlocks all 7 Water Crystal jobs (Geomancer, Dragoon, Viking, Black Belt, Dark Knight, Evoker, Bard) and transitions straight to Amur.',
     ],
     bossCards: [
       {
@@ -710,7 +729,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         elementalResistances: 'Earth, Water',
         statusImmunities: 'All major status ailments',
         recommendedJobs: 'Knight (Flame Mail + Blood Sword), Monk, White Mage, Black Mage',
-        killMoveWarning: 'Blizzara and physical multi-hits can spike unprepared casters.',
+        killMoveWarning: '90% of turns are party-wide Blizzara (60%) or Blizzaga (30%), plus occasional double physicals.',
         tactics: 'Equip Flame Mail to halve Ice damage, cast Thundara and toss Zeus\'s Wrath every turn, and sustain with group Cura.',
         recovery: 'revisitable',
       },
@@ -738,6 +757,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       isPermanentPonr: true,
       requiredCheckIds: ['loc-wrecked-ship', 'pickup-wrecked-ship-blood-sword'],
     },
+    editionNote: 'PR Cave of Tides has 0 chests and Kraken has 5,000 HP (3D Remake adds a B3 Blizzaga chest, raises Kraken to 8,000 HP, and gives Aria occasional battle Cura/Protect assists). In PR, defeating Kraken permanently removes Wrecked Ship and its 2 chests.',
     checkId: 'step-10-wrecked-ship-water-crystal',
   },
   {
@@ -758,10 +778,10 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Collect Amur\'s 7 hidden items (free Thief/Ninja gear), descend Amur Sewers for the Levigrass Shoes, and clear Goldor Manor with physical attackers to free the Enterprise.',
     directions: [
-      'In Amur, search the northeastern garden and hidden waterway east of the village for all 7 hidden items (Black Garb, Black Cowl, Thief Gloves, Gysahl Greens).',
-      'Speak with Jill to open Amur Sewers, loot all 5 chests in the hidden B2 alcove (Cat Claws, Main Gauche, Orichalcum, Thorian Hammer, Power Bracers), and receive the Levigrass Shoes from Delilah on B4.',
-      'Cross the southern marsh into Goldor Manor. Bring Magic Keys or a Thief for the right-wing room to open all 12 chests (11 Golden Swords worth 27,500 Gil + Wyvern Claws).',
-      'Switch to physical jobs (Knight, Black Belt, Dragoon, Thief) before facing #205 Goldor—he has massive Magic Defense! Defeating him automatically frees the Enterprise (no Chain Key exists in PR).',
+      'Amur Hidden Waterway & Northern Island (0 chests, 7 hidden): Enter the eastern blue-roof house and speak with Jill to unlock the aqueduct and sewer gate. Before buying Thief gear, wade north along the waterway to the turnip patch and search 4 turnips for Gysahl Greens x4 (4/7). Wade back west to the single waterfall with NO concrete barrier and walk STRAIGHT UP THROUGH THE WATERFALL onto the northern grass island for Black Garb, Thief Gloves, and Black Cowl (7/7 hidden!). Then descend the SE waterway into Amur Sewers.',
+      'Amur Sewers B1–B4 (5 chests, #080–#083): B1: walk east to stairs. B2: follow path west and take the SOUTH fork for visible Cat Claws (1/5), then descend to B3. B3: clear the forced 8-Goblin battle and continue east to B4. On B4\'s central intersection, push FAR EAST through the hidden wall into a secret room for Main Gauche & Thorian Hammer (3/5; item-casts Thundara!), then return and push FAR WEST through the opposite hidden wall for Orichalcum (HP-drain dagger) & Power Bracers (5/5). Log #083 Stroper on B4 (Confuse Stare!), then go N → W → S → E through the door to Delilah for Levigrass Shoes (auto-warps back to Amur).',
+      'Overworld (#084–#088) & Goldor Manor 2F Loot Sweep (12 chests): Rest in Amur, walk south/east across the bottomless marsh (log #084–#088; #086 Vulcan spawns best in desert), and enter Goldor Manor (log 1F-only #090 Gold Eagle!). Walk STRAIGHT NORTH up the 1F stairs to 2F and follow the long loop (W → S → E) to the single corridor holding ALL 12 CHESTS: eleven Golden Swords (sell for 2,500 Gil each = 27,500 Gil!) and Wyvern Claws (ATK 46, item-casts Aero — beats Amur\'s 15,000-Gil Kaiser Knuckles!).',
+      'Goldor Manor Locked Right Wing, Shortcut & #205 Goldor: Return to 1F and use a Thief or Magic Key on the NORTHEAST locked door (the other three locked doors are dead ends!). Inside, slip WEST through the hidden wall left of the statue and climb to the upper maze, then cut LEFT through the cracked-wall shortcut to skip the maze and climb to 3F. Swap to physical jobs (Knight Blood Sword, Black Belt Wyvern Claws, Dragoon/Viking — Goldor has 99 M.DEF!) and defeat #205 Goldor to unchain the Enterprise.',
     ],
     inlineShops: [
       {
@@ -809,6 +829,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote: 'PR Amur Sewers places Cat Claws on B2 and the other 4 chests in two opposite B4 hidden rooms (3D Remake expands the sewers to 7 chests including Diamond Bell and Poison Dagger), and PR Goldor frees the Enterprise without adding a 3D-only Chain Key to your Key Items.',
     checkId: 'step-11-amur-sewers-goldor-manor',
   },
   {
@@ -829,11 +850,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'CRITICAL ENTERPRISE CUTOFF: Visit Duster & Replito (buy all 5 shop summons!), land at Enterprise-only Chocobo Wood #8 east of Falgabard, and register ALL 10 sea Bestiary entries (#031–#035 & #071–#074, #112 Sea Dragon) BEFORE flying over Saronia!',
     directions: [
-      'Fly to Duster (southwest island) for its 2 hidden items (Earthen Drums, Gysahl Greens) and optional Bard harps.',
-      'Fly north to Replito: open the 1 hidden-house Elixir chest, collect all 4 hidden town items, and buy ALL FIVE Lv.1–5 Summon scrolls (Escape, Icen, Spark, Heatra, Hyper) for Summon Master!',
-      'IMPORTANT WAYFARER DETOUR: Use the Enterprise right now to land at Chocobo Wood #8 (east of Falgabard) and step inside—later airships cannot land on that narrow strip!',
-      'Land the Enterprise in the ocean to sail and register EVERY remaining sea monster BEFORE approaching Saronia: Floating Continent (#031–#035) plus Surface World (#071 Anet, #072 Mermaid, #073 Seahorse, #074 Sea Serpent, and the rare #112 Sea Dragon outside Amur!).',
-      'Also land at nearby eastern Chocobo Woods (#9 North of Temple of Water, #10 South of Goldor, #11 SE of Amur) while exploring.',
+      'DO NOT FLY OVER SARONIA YET! Approaching Saronia triggers anti-air cannons that permanently destroy the Enterprise and lock out open-ocean ship access.',
+      'Duster (0 chests, 2 hidden): Fly SW to the solitary central island (sell your 11 Golden Swords here for 27,500 Gil!). Search the NORTHEAST corner grass for Earthen Drums (1/2) and the NORTHWEST corner grass for a second Earthen Drums (2/2). Optionally buy Rune Bracers (blocks Petrify/Mini/Toad) and Bard/Geomancer gear.',
+      'Replito (1 chest, 4 hidden) & Chocobo Wood #7: Fly north to the northern tip of the NW continent (stay well north of Saronia!). Step into Chocobo Wood #7 just west of Replito, then enter town: (1) inspect the pine tree left of town entrance for Turtle Shell; (2) push through the NW tree-ring clearing for Turtle Shell & Elixir just below it; (3) push through the SE grass path directly above the Gulgan for Phoenix Down (4/4 hidden).',
+      'Replito Hidden Chimney House Chest (1/1): Push through the trees beside the northeastern house to enter the house\'s back/chimney entrance, then inspect the rightmost candle to open an east secret passage to the Elixir chest (1/1). Buy ALL FIVE Lv.1–5 Summon scrolls (Escape, Icen, Spark, Heatra, Hyper) here for Summon Master!',
+      'Enterprise-Only Chocobo Wood #8 & Eastern Woods: Land the Enterprise at Chocobo Wood #8 (east of Falgabard, beside the enclosed lake) and walk inside now — later airships have tighter landing constraints here! While flying east, also step inside Chocobo Woods #9 (N of Temple of Water), #10 (S of Goldor Manor), and #11 (SE of Amur).',
+      'Pre-Saronia Ocean Bestiary Lock-In: Land the Enterprise on the open sea EAST and SOUTH of Amur and sail until rare #112 Sea Dragon (860 HP, Lightning-weak) registers! Confirm ALL 10 sea Bestiary entries (#031–#035 Floating Continent; #071–#074 north of Tower of Owen; #112 Sea Dragon) and Chocobo Wood #8 are checked BEFORE flying over Saronia.',
     ],
     inlineShops: [
       {
@@ -907,6 +929,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         'bestiary-112',
       ],
     },
+    editionNote: 'PR tracks all 10 sea monsters (Field Research - Professional) and all 13 Chocobo Woods (Adventurous Wayfarer); 3D Remake lacks those trophies and instead routes optional Mognet letters across Saronia/Falgabard.',
     checkId: 'step-12-duster-replito-surface-sea',
   },
   {
@@ -927,11 +950,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'HARD HIDDEN-ITEM CUTOFF: Rescue Prince Alus in SW Saronia and speak to BOTH elders WHILE ALUS IS STILL A GUEST for the final two permanently missable hidden items (Dragon Mail & Wind Spear), raid Dragon Spire, crush Garuda with 4 Dragoons, and claim Nautilus.',
     directions: [
-      'Enter Southwestern Saronia, rescue Prince Alus in the tavern so he joins as your guest, and collect all 11 SW Saronia chests.',
-      'IMMEDIATELY—WHILE PRINCE ALUS IS STILL FOLLOWING YOU—speak to the two old men in SW Saronia (including the island elder) to receive the PERMANENTLY MISSABLE Dragon Mail and Wind Spear! (These are the final 2 missable hidden items for Item Detector!)',
-      'Enter Dragon Spire in SE Saronia and open all 12 chests on 6F for a complete four-Dragoon loadout (4 Dragon Helms, 3 Dragon Mails, 3 Thunder Spears, 2 Phoenix Downs).',
-      'Buy extra Wind/Thunder Spears in NE Saronia if desired, switch all four characters to Dragoon (equipping Wind & Thunder Spears + Dragon armor), and defeat #206 Garuda by spamming Jump!',
-      'After Garuda falls, sweep NE Saronia\'s 1 hidden item, loot all 20 chests in Castle Saronia (hidden wall passage in the right wing!), buy Lv.5 magic (Curaga, Raise, Protect, Thundaga, Erase) in the newly opened NE Saronia shops, and board the Nautilus.',
+      'Southwestern Saronia — Rescue Alus & 11-Chest Secret Room: After being shot down, exit Castle Saronia south and enter SW Saronia. Walk NE to the tavern, speak to the green-robed man blocking the door, and defeat 4 Gold Knights so Prince Alus joins as guest. Go south across the bridge, east, and north into the SE Chocobo Researcher\'s house (free Fat Chocobo!) and walk WEST THROUGH THE HIDDEN WALL for all 11 Gysahl Greens chests.',
+      'PERMANENT MISSABLE CUTOFF — Both SW Saronia Elders (BEFORE Castle Entry!): Exit the SE house while Prince Alus is still following you and wade SOUTH INTO THE WATERWAY. Follow the water west then north onto the center island to talk to the first elder for Dragon Mail (1/2 missable hidden!). Then climb the west stairs and walk to the FAR SOUTHWEST CORNER to talk to the second elder for Wind Spear (2/2 missable hidden — final missable items for Item Detector!).',
+      'Southeastern Saronia — Dragon Spire (12 chests, #095–#099): Enter the central triple-tower Dragon Spire and climb straight up 1F–5F via alternating east/west stairs (no hidden walls in PR! Log #095–#099; #099 Sand Worm is great Dragoon JL EXP). On 6F cross both side bridges to loot two 6-chest rooms — Left room: Dragon Mail x2, Dragon Helm x2, Thunder Spear, Phoenix Down; Right room: Dragon Mail, Dragon Helm x2, Thunder Spear x2, Phoenix Down (3 Dragon Mail, 4 Dragon Helm, 3 Thunder Spear, 2 Phoenix Down total).',
+      'Northeastern & Northwestern Saronia (1 hidden): In NE Saronia, inspect the TOP-RIGHT PINE TREE in the center plaza for a hidden Elixir (1/1) and optionally buy extra Wind Spears (8,000 Gil) at the open NW weapon shop. Step into NW Saronia to register the district for Adventurous Wayfarer.',
+      'Castle Saronia & #206 Garuda: Confirm BOTH Alus gifts are checked! Swap all four allies to Dragoon (equipping Wind/Thunder Spears + Dragon Mail/Helm) and enter Castle Saronia. Against #206 Garuda (casts party-wide Lightning 80–100% of turns!), spam Jump with all four Dragoons to dodge Lightning mid-air and end the fight in 2–3 rounds.',
+      'Castle Saronia — Bedroom East-Wall Vaults (18 chests): In the bedroom where you wake after Garuda, walk EAST THROUGH THE HIDDEN WALL BETWEEN THE TWO RED STOOLS and follow it south to 12 chests (Rune Bow, Ice Staff, Thorian Hammer, Main Gauche, Golem Staff, Scholar Hat, Hi-Potion x2, Rusty Mail x4). Descend the nearby stairs to B1 and walk EAST THROUGH A SECOND HIDDEN PASSAGE for 6 more chests (Earthen Bell, Gaia Vest, Viking Helm, Dragon Helm, Viking Mail, Rusty Mail; 18/20).',
+      'Castle Saronia — Western Mage Quarters (2 chests → 20/20) & Nautilus: Exit the bedroom south into the courtyard, enter the WESTERN BUILDING (Mage Quarters), press the SWITCH ON THE TOP-RIGHT WALL, and follow the winding hidden passages/stairs down to B3 (overlooking the Catacombs) for Phoenix Down x2 (20/20!). Then enter the EASTERN BUILDING (Engineer Corps) to claim the Nautilus airship, and shop the reopened NE Saronia magic store (Curaga, Raise, Protect, Thundaga, Erase, Ottershroom) before departing.',
     ],
     inlineShops: [
       {
@@ -1006,7 +1031,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         'loc-sw-saronia',
       ],
     },
-    editionNote: 'PR Garuda has 7,500 HP (vs. 10,000 HP in 3D) and PR\'s zero-penalty job swap lets all four characters switch to Dragoon instantaneously.',
+    editionNote: 'PR Garuda has 7,500 HP (3D: 10,000 HP) and zero Job Adjustment makes an instant 4-Dragoon swap effortless. PR places Rune Bow in Castle Saronia\'s 1F vault (NES had Medusa Arrows here and placed Rune Bow in Castle Hein), and PR simplifies Dragon Spire 1F–5F into direct alternating stairs (NES routed through hidden walls between side tower chambers).',
     checkId: 'step-13-saronia-dragon-spire-garuda',
   },
   {
@@ -1027,10 +1052,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Fly Nautilus across the southern gales to Doga\'s Manor, grab its 1 hidden item & Lv.6 magic, shrink to clear Cave of the Circle for the submarine upgrade, and stock Lv.7 spells in Doga\'s Village.',
     directions: [
-      'Fly the Nautilus southwest through the windstorm to Doga\'s Manor. Collect the 1 hidden item inside and buy Lv.6 magic (Aeroga, Haste, Stona, Firaga, Bio) from the Moogle vendor.',
-      'Cast Mini on your entire party (swap to magic casters!) to traverse Cave of the Circle (0 chests). Log all local Bestiary foes (#113–#114).',
-      'Receive Doga\'s submarine upgrade for the Nautilus, then dive underwater into the southern cleft to visit Doga\'s Village.',
-      'In Doga\'s Village, stock Lv.7 White & Black spells—especially Curaja, Esuna, Reflect, and Quake—and pick up any missed Lv.1–5 summons.',
+      'Dalg Continent Approach (#100–#104): Fly Nautilus south to the mountainous Dalg Continent and enter its southern narrow pass (airship encounters occur in the canyon — log #100–#104, including uncommon #104 Chimera!). Take the north split into Doga\'s Manor.',
+      'Doga\'s Manor (0 chests, 1 hidden): After Doga joins, shop the Moogle vendor for Lv.6 magic (Aeroga, Haste, Stona, Firaga, Bio). Walk north into the 2F chamber: two jars on the left are ONE-USE full HP/MP and Revive restores (save if healthy), inspect the RIGHT BOOKSHELF for the hidden Hi-Potion (1/1), then examine the CENTRAL CANDLE to open an east hidden passage leading to a Mini mousehole.',
+      'Cave of the Circle B1–B3 (0 chests, #105–#109): Swap all four allies into back-row magic casters (Black/White Mage, Geomancer, Evoker — physical attacks deal 1 DMG while shrunk!), cast Mini, and enter the hole. Log exclusive #106 Rock Gargoyle (Breakga! Wind-weak), #108 Dread Knight, and #109 Flyer Mage (Wind-weak — Aeroga clears both!). Route: B1 south → take NORTHWEST split to B2; B2 go RIGHT/EAST and loop around to B3; B3 go NORTHWEST then all the way SOUTH to the wooden door. Doga upgrades Nautilus to dive underwater and warps you outside — dispel Mini and restore your party!',
+      'Nautilus Underwater Route & Doga\'s Village (#110–#111, #113–#114): Fly Nautilus to the EASTERN edge of Dalg Continent (NE of the mountain-ringed village), land on water, and DIVE underwater. Swim in the depths until all 4 underwater enemies (#110 Noggle, #111 Abtu, #113 Kagura, #114 Charybdis — all Lightning-weak!) register, then steer west through the discolored underwater mountain trench and RESURFACE inside the central lake.',
+      'Enter Doga\'s Village (0 chests, 0 hidden): buy Lv.7 magic from the bottom-right mage — prioritize Curaja (20,000 Gil), Esuna, Reflect, and Quake — and fill any missing Lv.3–6 spells or Lv.1–5 Summons.',
     ],
     inlineShops: [
       {
@@ -1082,6 +1108,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote: 'PR Doga\'s Manor stocks 9 Moogle items + Lv.5–6 magic with no 3D Mognet letter chain, and PR lets you swap to 4 casters for Cave of the Circle and swap straight back with zero Job Adjustment penalty.',
     checkId: 'step-14-doga-manor-circle-village',
   },
   {
@@ -1102,10 +1129,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Dive to Temple of Time for Noah\'s Lute and 10 chests, awaken Unei for the Fang of Fire, and plunder all 19 chests in Sunken Cave—logging #155 Peryton early from the Blood Lance trap chest.',
     directions: [
-      'Dive to the southern underwater cape to enter Temple of Time with Magic Keys or a Thief. Sweep all 10 chests (Defender, Protect Ring, Lamia Harp, Diamond set), log #127 Pterodactyl on B3, and claim Noah\'s Lute.',
-      'Fly to Unei\'s Shrine (west of Amur), play Noah\'s Lute to wake Unei (Waking from Dreamland), and receive the Fang of Fire.',
-      'Dive into Sunken Cave (southeast triangle island) for a massive 19-chest haul: Defender, Ancient Sword, Air Knife, Loki Harp, Diamond pieces, plus 4 far-west B3 monster-in-box chests!',
-      'Quick-save before opening the 4 B3 trap chests: Blood Lance (#155 Peryton—safely removes Peryton from Doga\'s Grotto missable risk!), Triton Hammer (#138 Eater x3—bring AoE magic or Dark blades), Aegis Shield (#148 Zombie Dragon), and Reflective Mail (#149 Death Claw x2).',
+      'Temple of Time B1–B2 (6 chests — bring Thief or 5+ Magic Keys!): Fly Nautilus to Cape Twin Horn (southern tip of Saronia continent) and dive underwater. B1: go south then west, unlock the 1st door (Diamond Helm, 1/10) and 2nd door (Diamond Bracers, 2/10), then descend into the water and wade N → E to B2. B2: open immediate Defender (3/10; item-casts Protect!), go south through door, far east & unlock door (Diamond Mail, 4/10), descend north into watery hall → LEFT door (Orichalcum, Diamond Gloves; 6/10), then RIGHT door & stairs down to B3.',
+      'Temple of Time B3 Secret Waterfall Route (4 chests → 10/10 + Noah\'s Lute): Descend between the waterfalls, climb UP THE RIGHTMOST WATERFALL (minor HP drain), and press EAST INTO THE HIDDEN RIGHT WALL for 3 chests: Lamia Harp and two Protect Rings (9/10). Backtrack south to the fork: unlock the LEFT door (Diamond Shield, 10/10), then unlock the RIGHT door for Noah\'s Lute. Farm rare #129 Pterodactyl inside this final room (plus #126–#133 across B1–B3 — beware Behemoth & Dragon Flame!) before casting Teleport.',
+      'Unei\'s Shrine: Surface and fly to the eastern mountain cove on Saronia\'s continent (west of Amur). Approach Unei\'s bedside from the left, play Noah\'s Lute to wake her (Waking from Dreamland), and receive the Fang of Fire as she joins.',
+      'Sunken Cave B1–B3 Main Haul (10 chests — SE Triangle Island dive, #115–#120): Descend linear B1 to B2: grab immediate left Diamond Shield (1/19), take NE branch for Defender (2/19), take curling SW branch for Dual Tomahawk (3/19), then NE stairs to B3. On B3, cross two bridges S → W for Diamond Mail, Air Knife (item-casts Aero!), Loki Harp, and Diamond Bracers (7/19), then cross the south bridge for Power Bracers, Diamond Gloves, and Elixir (10/19).',
+      'Sunken Cave B3 Secret West Wall — 4 Trap Chests (QUICK-SAVE FIRST!): From those 3 chests, push WEST THROUGH THE HIDDEN WALL to the far-west island: Top-left = #155 Peryton (Wind-weak — Aeroga!) → Blood Lance (11/19; safely removes #155 from Doga\'s Grotto missable risk!); Top-right = #148 Zombie Dragon (Undead) → Aegis Shield (12/19; blocks Petrify/Toad!); Bottom-left = #149 Death Claw x2 → Reflective Mail (13/19); Bottom-right = #138 Eater x3 (SPLITS on non-fatal hits — burst ONE down per round!) → Triton Hammer (14/19).',
+      'Sunken Cave B3 South Wing (5 chests → 19/19): Backtrack near the B3 entrance and take the south bridge — open Ancient Sword on the left (15/19; Paralyze proc!), then continue south for Diamond Shield, Bacchus\'s Cider, Diamond Helm, and Black Hole (19/19). Cast Teleport to exit.',
     ],
     linkedBestiaryNos: ['115', '116', '117', '118', '119', '120', '121', '122', '123', '124', '125', '126', '127', '138', '148', '149', '155'],
     linkedChestLocationIds: ['loc-temple-of-time', 'loc-sunken-cave'],
@@ -1126,6 +1155,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote: 'PR preserves the exact 2D Sunken Cave trap-chest rewards (Blood Lance, Aegis Shield, Reflective Mail, Triton Hammer) and guarantees #155 Peryton here so Doga\'s Grotto only has 4 exclusive Bestiary entries; 3D Remake rebalances trap-chest HP and adds splitting behavior to additional foes.',
     checkId: 'step-15-temple-of-time-unei-sunken-cave',
   },
   {
@@ -1146,10 +1176,10 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Clear Ancient Ruins with Unei to claim the Invincible airship, then jump the western mountains into Falgabard to collect Dark Knight katanas (Ashura, Kotetsu, Kiku-Ichimonji) and 5 hidden items.',
     directions: [
-      'Bring Unei to Ancient Ruins: sweep all 5 chests (Reflective Mail, Black Belt Gi, Chakra Band, Faerie Claws, Rune Bell) and use lethal magic or Dark weapons on splitting enemies (#136 Azrael, #138 Eater) before claiming The Invincible!',
-      'Explore onboard Invincible shops (free rest beds, Fat Chocobo, Lv.7 magic, Black/White Robes, Dual Haken, Tome of Fire/Ice/Light).',
-      'Use Invincible to hop the low mountain ridges around Falgabard. Search the hidden waterfall path and defeat the old Shinobi for Kiku-Ichimonji plus all 5 Falgabard hidden items (Demon Mail, Demon Shield).',
-      'Sweep Falgabard Cave (4 chests: Ashura, Kotetsu, Demon Mail, Thorian Hammer) so two Dark Knights can dual-wield Dark katanas for Cave of Shadows.',
+      'Ancient Ruins Entry & Anti-Split Strategy (#134–#138): Fly Nautilus west up the Saronia river (W → N → E → N → W → N) into Ancient Ruins; Unei clears the boulders. Prevent enemy division (#135 Silenus, #136 Gaap, #137 Azrael, #138 Eater split on non-fatal non-Dark hits!): one-shot targets using Black Belt Boost (1×–2×) + Kick/Attack, high-tier magic (Quake / -aga), or Ancient Sword Paralyze until you loot Dark katanas in Falgabard.',
+      'Ancient Ruins B1–B7 Room Order (5 chests): B1: past boulders head west → 1st door Reflective Mail (1/5) → 2nd door north for Inn + 3 shops → south stairs to B2. B2: 1st fork south → 2nd fork west & north door Black Belt Gi (2/5) → east room Chakra Band (3/5) → continue north to E/W fork: west room Rune Bell (4/5), east room Faerie Claws (5/5) → north stairs to B3. Descend linear B3 → B4 (west) → B5 (south) → B6 (south) to B7 and cross the bridge onto The Invincible (free beds, Fat Chocobo, Lv.7 magic & armor shops — skip Ashura/Demon Mail here, both are free in Falgabard!). Interact with the wheel twice to take off.',
+      'Falgabard Hidden Waterfall & Shinobi Duel (0 chests, 5 hidden): Use the Invincible to hop the narrow mountain ridges into Falgabard (south-center of western continent). Walk to the NORTHERN TREE LINE and push through the hidden tree gap to reach the river and waterfall. First wade SOUTH down the river to the pillar island and search the entire island for 4 hidden items: Hi-Potion x2, Demon Shield, and Demon Mail (4/5). Then wade back north and walk STRAIGHT BEHIND THE WATERFALL to challenge the master (#181 Shinobi) and win Kiku-Ichimonji (5/5 hidden)!',
+      'Falgabard Cave Secret-Path Web (4 chests, #152 Valefor, #153 Haniel): Enter the cave at north Falgabard and grab the visible south chest for Thorian Hammer (1/4). Return north and push EAST INTO THE RIGHT WALL to reveal a secret-passage web: (1) go north to the second-to-last split and head east for Ashura & Kotetsu (3/4); (2) backtrack to the web start, take the FIRST FORK RIGHT, then go S → E → S → W for Demon Mail (4/4). Equip two Dark Knights with Kiku-Ichimonji, Kotetsu, Ashura & Demon gear before Cave of Shadows.',
     ],
     inlineShops: [
       {
@@ -1182,6 +1212,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote: 'PR Dark Knights use 0-HP Bladeblitz (never HP-draining 3D Souleater) and Dark blades stop enemy division outright. 3D Remake Only (absent in PR): the Legendary Smith appears east of Falgabard\'s weapon shop after opening Eureka to forge Ultima Weapon.',
     checkId: 'step-16-ancient-ruins-invincible-falgabard',
   },
   {
@@ -1202,11 +1233,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Defeat Odin, Leviathan, and Bahamut to sweep 45 chests, unlock Summon Master (and open Eureka\'s hidden summon shop!), and finish stepping into all 13 Chocobo Woods for Adventurous Wayfarer.',
     directions: [
-      'Dive into Saronia Catacombs (SE underwater trench with Nautilus): sweep 13 chests (Aegis Shield, Reflective Mail, Golem Staff) and beat #207 Odin for Catastro. (Note: PR Odin has NO Gungnir steal!)',
-      'Fly to Lake Dohr (Floating Continent—revisitable in PR!): sweep all 19 chests (Aegis Shield, Reflective Mail, White Musk, Black Musk) and defeat #208 Leviathan with Thundaga + Erase for Leviath.',
-      'Jump the ridges to Bahamut\'s Lair with Invincible: sweep all 13 chests, log uncommon #147 Queen Lamia on B3, and defeat #209 Bahamut with Aeroga while healing Megaflare for Bahamur.',
-      'Swap one character to Evoker (or Summoner later) and EQUIP ALL 8 SUMMONS AT ONCE to pop Summon Master! Clearing all three also unlocks Eureka\'s summon vendor.',
-      'Use Invincible to finish stepping inside all remaining Chocobo Woods (#1–#13; #8 east of Falgabard was visited via Enterprise in Step 12) so Adventurous Wayfarer is fully locked in before endgame.',
+      'Saronia Catacombs B7 → B3 (13 chests — Nautilus dive SE of Saronia, #121–#125, #139): Enter on B7, head north through B6 up to B5 (5 chests): east loop Golem Staff (1/13) → NE corner Aegis Shield & Gaia Vest (3/13) → backtrack to entrance, west loop Reflective Mail (4/13) → NW corner Diamond Bell (5/13) → stairs up to B4. On B4, BEFORE entering the western hall, push EAST THROUGH THE HIDDEN RIGHT WALL beside the hallway/blue rug for 8 monster-in-box chests — Top row: 4x #139 Ouroboros (Lightning-weak) → Elixir x4; Bottom row: 4x #124 Cenchos (Lightning-weak) → Phoenix Down x4 (13/13!). Climb west stairs to Castle Saronia B3, cast Protect, and beat #207 Odin for Catastro (PR Odin has ZERO steal/drop!).',
+      'Lake Dohr B1–B4 (19 chests — Floating Continent, revisitable in PR!, #140–#142): Hop the ridge south of Gulgan Gulch with Invincible, land on the grass strip, and canoe into the dark shadow. B1 (8): far SE corner Phoenix Down, Arctic Wind, Heavenly Wrath, Earthen Drums (4/19) → north/right near stairs Hi-Potion x3 & Elixir (8/19). B2 (5): NE fork path White Musk (9/19) → NE alcove Aegis Shield, Lamia Scale, Bacchus\'s Cider, Turtle Shell (13/19) → return to fork, SE stairs to B3. B3 (6): 1st split north Black Hole, Thorian Hammer, Reflective Mail (16/19) + just west Black Musk (17/19) → return to split, SW Raven\'s Yawn & Lilith\'s Kiss (19/19) → north stairs to B4 bridges → #208 Leviathan (Erase Haste/Protect + Thundaga → Leviath).',
+      'Bahamut\'s Lair B1–B3 (13 chests — Floating Continent SE mountains, #143–#147): Hop SE ridges with Invincible (bring Gold Needles for Greater Boros Petrify!). B1 (4): immediately south Heavenly Wrath & Earthen Drums (2/13) → going east, take north fork Phoenix Down & Arctic Wind (4/13) → east stairs to B2. B2 (5): west bridges Golem Staff (5/13) → central island Bacchus\'s Cider & Lamia Scale (7/13) → just south Turtle Shell & Chocobo\'s Wrath (9/13) → stairs to B3. B3 (4): north cluster Phoenix Down, Black Musk, Elixir, Kotetsu (13/13) → register B3-only #147 Queen Lamia before stepping outside to #209 Bahamut (Aeroga + Wind Jump + Curaja → Bahamur; Mega Flare bypasses Reflect in PR!).',
+      'Pop Summon Master: Swap one character to Evoker (or Summoner after Titan) and EQUIP ALL 8 SUMMONS AT ONCE (Escape, Icen, Spark, Heatra, Hyper, Catastro, Leviath, Bahamur). Defeating Odin, Leviathan, and Bahamut also unlocks Eureka\'s duplicate summon shop!',
+      'Complete Numbered PR 13-Chocobo-Wood Itinerary (step INSIDE every clearing for Adventurous Wayfarer — 73 map locations!): Floating Continent (3): [#1] N of Gulgan Gulch; [#2] between Dwarven Hollows & Molten Cave; [#3] E of Village of the Ancients. Western Surface Continent (5): [#4] peninsula S of Saronia gates; [#5] river mouth SW of Saronia; [#6] Saronia west coast (midway #5→#7); [#7] N coast W of Replito; [#8] E of Falgabard (Enterprise-only water clearing visited in Step 12 before Saronia!). Eastern Surface Continent (5): [#9] N of Temple of Water; [#10] S of Goldor Manor; [#11] SE of Amur; [#12] NW of Xande\'s four Ancient Statues; [#13] W of Cave of Shadows.',
     ],
     bossCards: [
       {
@@ -1219,7 +1250,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         statusImmunities: 'All major status ailments',
         recommendedJobs: 'Knight, Black Belt, Dragoon, White Mage',
         killMoveWarning: 'Zantetsuken deals heavy party-wide physical slash damage.',
-        tactics: 'Cast Protect/Curaja to absorb Zantetsuken and unload physicals + Bahamut/Thundaga. Do not waste turns trying to steal Gungnir—Odin has zero steals or drops in Pixel Remaster.',
+        tactics: 'Cast Protect/Curaja to absorb Zantetsuken and burn him quickly with Dragoon Jump, dual-katana Dark Knights, or Thundaga (Zantetsuken frequency rises as HP falls). Do not waste turns trying to steal Gungnir—Odin has zero steals or drops in Pixel Remaster.',
         recovery: 'revisitable',
       },
       {
@@ -1269,7 +1300,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
-    editionNote: 'In Pixel Remaster, Lake Dohr is revisitable after beating Leviathan (unlike Famicom), and Odin has NO Gungnir steal/drop (Gungnir is 3D-Remake Thief Lv.71+ only).',
+    editionNote: 'PR Lake Dohr is revisitable after Leviathan (unlike Famicom), PR Bahamut\'s Mega Flare ignores Reflect (unlike Famicom), and PR Odin (#207) has NO steal or drop — Gungnir (Thief JL 71+ steal) and Mognet sidequests are strictly 3D Remake exclusive and absent in PR.',
     checkId: 'step-17-optional-summons-and-woods',
   },
   {
@@ -1292,11 +1323,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'FINAL PERMANENT DUNGEON LOCKOUT: Clear Cave of Shadows for the Genji set & Fang of Earth, defeat Titan for the Earth Crystal jobs, then sweep ALL 6 missable chests & 4 missable enemies (#156–#159) in Doga\'s Grotto BEFORE clearing its twin trial bosses!',
     directions: [
-      'Bring two Dark Knights (Ashura/Kotetsu/Kiku-Ichimonji + Bladeblitz) into Cave of Shadows so dividing monsters never multiply. Talk to the wounded Dark Knight on B1 for the 1 hidden item (Kotetsu), collect all 9 chests (full Genji set + Kiku-Ichimonji), and defeat #191 Hecatoncheir for the Fang of Earth.',
-      'Fly through the four Ancient Statues into Ancients\' Maze\'s opening chamber, defeat #212 Titan, and awaken the Earth Crystal (Magus, Devout, Summoner).',
-      'Return to Doga\'s Manor to unlock Doga\'s Grotto (dive at the southern tip of the southern continent).',
-      'CRITICAL ONE-TIME SWEEP: Open ALL 6 missable chests (20,000 Gil x2, Shining Curtain x4) and log ALL 4 Grotto-exclusive Bestiary entries (#156 Ogre, #157 Cyclops, #158 Nemesis, #159 Humbaba—plus #155 Peryton if you skipped Sunken Cave\'s Blood Lance chest) BEFORE challenging the bottom chamber!',
-      'Heal to full before finishing the first trial boss (#210) because the second trial boss (#211) starts immediately. Victory awards the Eureka Key & Syrcus Key and PERMANENTLY seals Doga\'s Grotto.',
+      'Cave of Shadows Approach & B1–B3 (4 chests + 1 hidden): Hop the eastern mountain ring counterclockwise (E×2, S×3, counterclockwise) with Invincible; bring two Dark Knights wielding Kiku-Ichimonji/Kotetsu/Ashura (+ 0-HP Bladeblitz) so splitters (#150–#154, Death Claw, Gaap, Silenus, Haniel) never divide. B1: slip EAST through the entrance hidden wall (Lamia Scale, 1/9), go south & east through a second hidden wall (Bacchus\'s Cider, 2/9), and talk to the wounded Dark Knight near the stairs for the hidden Kotetsu (1/1!). B2: short east hidden passage to B3. B3: head north → west wall crack (Tranquilizer, 3/9) → north hidden fork upper-west branch (Lilith\'s Kiss, 4/9) → other fork to B4.',
+      'Cave of Shadows B4–B8 Genji Labyrinth (5 chests → 9/9 + Fang of Earth): B4: south → left hidden room, take the LONG SOUTHEAST HIDDEN CORRIDOR for Genji Gloves (5/9), backtrack south through the next room\'s 4-way fork (follow minimap!) to B5 → bottom-right exit to B6. B6: west to hallway end, duck south through the LAST CRACK for Kiku-Ichimonji (6/9), then follow snaking paths east/south and take the MIDDLE of 3 left-wall cracks to B7. B7: south to multiple right-wall cracks → LOWER hidden path south for Genji Shield (7/9), backtrack to split → UPPER hidden path to B8. B8: immediate RIGHT wall crack (Genji Helm, 8/9) → south to 3 bottom cracks, take LEFTMOST crack east → ignore 4-way split, go N → W to final screen → IMMEDIATELY SOUTH through hidden wall for Genji Armor (9/9, full Genji set!). Cross raised bridge west, drop into water hall, walk east to short south stub, and follow the EAST hidden branch to #191 Hecatoncheir (Protect + Curaja vs Quake) for Fang of Earth, then Teleport out.',
+      'Four Ancient Statues & Earth Crystal (#212 Titan): Fly Invincible NE to the four Ancient Statues, disembark and walk through every statue using your four Fangs, then hop the ridge to Ancients\' Maze. Enter ONLY the straight-north door to the Earth Crystal antechamber, defeat #212 Titan (halves all 9 elements — use non-elemental physicals + Protect + Curaja, watch 30% Flare below 16,000 HP!), and unlock Devout, Magus, and Summoner (full maze sweep comes in Step 19!).',
+      'Doga\'s Grotto B1–B3 (6 PERMANENTLY MISSABLE Chests + 4 MISSABLE Enemies): Retrieve the NAUTILUS (Invincible cannot cross Dalg Continent\'s gales!) and enter Doga\'s Manor — you auto-warp into Doga\'s Grotto (you may walk out before finishing the bosses, but clearing them seals it forever!). B1: take left bridge, left & south at fork through door → counterclockwise loop past stairs for TWO 20,000 Gil chests (2/6) → stairs to B2. B2: head north to spacious fork → long LEFT path door for THREE Shining Curtains (5/6) → backtrack, take RIGHT path door for ONE Shining Curtain (6/6) → stairs to B3.',
+      'Pre-Boss Permanent Cutoff Audit & Back-to-Back Trials (#210 → #211): On B3 before the waterfall door, CONFIRM 6/6 chests AND ALL 4 Grotto-exclusive Bestiary entries (#156 Ogre, #157 Cyclops, #158 Nemesis [Confuse Gaze!], #159 Humbaba — plus #155 Peryton if skipped in Sunken Cave!). Heal to FULL HP before finishing Trial Archmage I (#210) because Trial Archmage II (#211: Tornado/Holy/Snowstorm, low M.DEF) starts immediately with zero pause! Victory grants Eureka Key & Syrcus Key; confirm Bestiary before walking/Teleporting out, as exiting seals the grotto forever.',
     ],
     bossCards: [
       {
@@ -1397,6 +1428,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         'bestiary-159',
       ],
     },
+    editionNote: 'PR Earth Crystal unlocks ONLY Devout, Magus, and Summoner (3D Remake also unlocks Sage and Ninja here, whereas PR keeps Sage & Ninja in Eureka!). PR uses the item name Tranquilizer (older fan/3D guides: Paralyzer) and adds party-wide Quake to PR Hecatoncheir (unlike NES).',
     checkId: 'step-18-cave-of-shadows-earth-crystal-dogas-grotto',
   },
   {
@@ -1417,9 +1449,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Sweep all 15 chests in Ancients\' Maze (Omnirod, Break Blade, Holy Lance, Hellish Claws, Protect Ring, Crystal pieces) and register rare #169 King Behemoth (5%) and exterior #162 Aeon.',
     directions: [
-      'Return through Ancients\' Maze to open all 15 chests, collecting Crystal Mail/Helm/Shield/Gloves, Break Blade, Holy Lance, Dual Haken, Hellish Claws, Omnirod, and Protect Ring.',
-      'Loop the main Ancients\' Maze corridor until the rare 5% #169 King Behemoth appears—bring a Thief if you want extra stolen Protect Rings or Elixirs!',
-      'Once outside the maze on the overworld plain surrounding Crystal Tower, fight until #162 Aeon (25%) is registered before entering the tower.',
+      'Pre-Maze Audit & Exterior Bestiary (#160–#163): Reclaim the Invincible and verify 306/367 chests, 56/61 hidden items, all 13 Chocobo Woods, and Bestiary #001–#159. Outside Ancients\' Maze, log #160 Death Needle (forests), #161 Liger, #163 Minotaur, and #162 Aeon (if Aeon is stubborn here, farm the 3 grassy tiles between the Maze exit and Crystal Tower!).',
+      'Ancients\' Maze — Entrance & West Wing (6 chests): Loop north around the Earth Crystal chamber and detour east for Elixir (1/15), then enter the north door. At the 1st fork go north for Lilith\'s Kiss & Crystal Shield (3/15). Backtrack west; at the 2nd fork go north for Crystal Mail (4/15). Continue west, detour right for Black Musk (5/15), then hug the far west wall north and east for Crystal Gloves (6/15).',
+      'Ancients\' Maze — Central Wing (5 chests → 11/15): Backtrack down to the split and head east along the long corridor to a BREAK IN THE SOUTH WALL. Go straight south to a 3-chest cluster: Break Blade, Phoenix Down, and Omnirod (9/15). Walk back north to the 4-way fork: head WEST for Crystal Helm (10/15) and straight EAST for Dual Haken (11/15).',
+      'Ancients\' Maze — East Wing & Exit Chamber (4 chests → 15/15): Return up to the south-wall break, continue east to the next fork → go S → E → N and then E → N → E to collect both NE chests (Protect Ring and Phoenix Down; 13/15). Step slightly west, follow the east wall south, then take the long westward corridor into the final room: open left & right chests for Holy Lance and Hellish Claws (15/15).',
+      'STOP & Farm Rare #169 King Behemoth (5%) NOW: Before exiting to the Crystal Tower plain, loop the deeper Ancients\' Maze corridors until rare #169 King Behemoth (plus #164–#168; beware #166 Unei\'s Clone fleeing above Lv.50 and #168 Bone Dragon healing from Blood weapons!) registers. King Behemoth fires Meteor at low HP — bring a Thief if you want to steal extra Protect Rings/Elixirs! Exit north, log #162 Aeon on the grassy tiles if needed, and save outside Crystal Tower.',
     ],
     linkedBestiaryNos: ['162', '163', '164', '165', '166', '167', '168', '169'],
     linkedChestLocationIds: ['loc-ancients-maze'],
@@ -1440,6 +1474,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote: 'PR Ancients\' Maze has 15 chests and King Behemoth has 17,000 HP (3D Remake expands to 16 chests and raises King Behemoth to 45,000 HP).',
     checkId: 'step-19-ancients-maze',
   },
   {
@@ -1460,11 +1495,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Use the Eureka Key on Crystal Tower 1F\'s mirror to claim Ribbon #1, all 5 sealed weapons (completing 61/61 hidden items for Item Detector!), unlock Ninja & Sage, and shop the hidden B8 Sage vendor.',
     directions: [
-      'Walk straight north on Crystal Tower 1F and use the Eureka Key on the mirror to enter Eureka. Note: B8 has free full HP/MP/revive healing springs!',
-      'Sweep all 19 chests across B1–B8, including Ribbon #1 inside the B2 secret room guarded by #213 Ninja plus 4 free Shurikens and 4 Elixirs.',
-      'Defeat all five sealed-weapon guardians on B4–B7 (each pedestal weapon counts toward Item Detector—bringing you to 61/61 hidden items and popping Forbidden Weapons!): #214 Amon (Moonring Blade), #215 Kunoichi (Masamune), #216 General (Excalibur), #218 Scylla (Elder Staff + unlocks Ninja & Sage!), and #217 Guardian (Ragnarok).',
-      'On B8, buy Lv.8 White/Black magic (Arise FIRST, then Holy, Flare, Meteor) and find the hidden north-wall vendor for Crystal gear (50,000 Gil each) and Shurikens (65,500 Gil each — Ninja Throw-only!).',
-      'Optional B8 summon vendor sells duplicate Catastro / Leviath / Bahamur scrolls only if Odin, Leviathan, and Bahamut are all defeated.',
+      'Entry & Explicit Count Split (19 Chests vs. 5 Hidden Weapon Pedestals): Walk straight north on Crystal Tower 1F and use the Eureka Key on the mirror. Eureka contains 19 standard chests PLUS 5 boss-guarded weapon pedestals on B4–B7 — those 5 pedestals are the final 5 of 61 hidden items for Item Detector! (Log #170–#174; Acheron/Oceanus spawn on B4–B7; keep Maiden\'s Kiss vs Sleipnir Toad.)',
+      'B1 & B2 — Ribbon #1 (9 chests): B1: loop west (Bomb Arm, Heavenly Wrath) and east (Arctic Wind, Elixir; 4/19) → south stairs. B2: south to 4-way split → west room (Bomb Arm, 5/19), east room (Arctic Wind, Heavenly Wrath, Phoenix Down; 8/19). Back at the split, press the SOUTH WALL CRACK OF THE WEST ROOM into a hidden corridor to defeat #213 Ninja (163 ATK×2 pure physical — keep HP >700!) for Ribbon #1 of 5 (9/19 — equip on Devout immediately!).',
+      'B3 — Two Unconnected Stairwells (4 chests → 13/19): B2 has two stairs leading to separate halves of B3! Take the WEST stairs first for Shuriken (10/19 — save for Final Boss!), climb back to B2, cross east, and take the EAST stairs → immediately left (Elixir, 11/19), then south/SE path (Shuriken, Phoenix Down; 13/19) → stairs to B4.',
+      'B4 Pedestal #1 (#214 Amon — Moonring Blade): Walk straight south to the orb altar. Amon rotates Fire/Ice/Lightning Barrier Shift every 3rd turn and absorbs the other two! Scan with Scholar Study / White Magic Libra before casting elements — OR bypass Barrier Shift cleanly with non-elemental physicals + Bahamur Mega Flare! Victory awards Moonring Blade (hidden 57/61).',
+      'B5 & B6 — Pedestals #2 & #3 + Invisible Bridges (2 chests → 15/19): B5: west fork (Phoenix Down, 14/19) → east altar #215 Kunoichi (3-hit physicals + Aeroga) → Masamune (hidden 58/61) → south near stairs (Phoenix Down, 15/19) → B6. B6: follow east bridges to sword in stone #216 General (Ribbon #1 blocks Death!) → Excalibur (hidden 59/61; non-elemental 135 ATK!). Return to B6 entrance and walk WEST STRAIGHT ACROSS THE BROKEN-LOOKING BRIDGES — invisible walkways span every gap (W → S → E → S → E → N) to B7.',
+      'B7 Pedestals #4 & #5 (Take LEFT Altar First!): You can step through the north door into the final sanctum between fights to use the FREE HP/MP & Revive springs! Approach the LEFT staff altar first: #218 Scylla (Holy/Flare + self-Curaja below 20,000 HP — burst with elementless Excalibur/Moonring Blade + Bahamur!) drops Elder Staff (hidden 60/61) and unlocks SAGE & NINJA! Heal through the north door, then take the RIGHT sword altar: #217 Guardian (Quake + early Reflect — use physicals/Bahamur/Ninja) drops Ragnarok (hidden 61/61 — pops Forbidden Weapons & Item Detector!).',
+      'B8 / Final Sanctum (4 chests → 19/19 & Hidden North-Wall Vendor): Step north through the door for free HP/MP & Revive springs and 4 corner chests (Elixir x2, Shuriken x2 — 19/19!). Buy Lv.8 spells from the LEFT Sage (Arise FIRST, then Flare, Holy, Meteor); the RIGHT Sage sells duplicate Catastro / Leviath / Bahamur (PR boss-gated until Odin, Leviathan & Bahamut are defeated!). Press the HIDDEN BUTTON ON THE NORTH WALL BETWEEN THE TWO SAGES to open an east passage to the 3rd Sage selling Shurikens (65,500 Gil — stock 10–20+ for the Final Boss!) and Crystal armor (50,000 Gil each; note Crystal Tower holds a full free set!). Cast Teleport back to Crystal Tower 1F and save.',
     ],
     inlineShops: [
       {
@@ -1572,6 +1609,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         note: 'Grab all 5 & unlock Ninja/Sage before crossing the Crystal Tower 8F Mirror!',
       },
     ],
+    editionNote: 'PR unlocks Sage & Ninja inside Eureka (3D Remake unlocks them at the Earth Crystal), boss-gates the duplicate Summon Sage (always open in 3D), places the hidden Shuriken/Crystal vendor behind the north-wall button (3D puts it south of the wellspring), and contains zero 3D-only Fuma Garb (PR Shuriken is 140 ATK Throw-only vs. 3D 200 ATK).',
     checkId: 'step-20-eureka-forbidden-land',
   },
   {
@@ -1592,10 +1630,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Sweep all 23 Crystal Tower chests (363/367 cumulative!), register the three rare 10% Dragons (#185 Yellow 5F, #186 Green 6F, #187 Red 7F — Onion gear drops!), and pass the final 8F Mirror readiness audit before defeating Xande.',
     directions: [
-      'Climb Crystal Tower 1F–7F and collect ALL 23 chests (Elder Staff duplicate, Crystal set pieces, Shuriken, White Musk, Chocobo\'s Wrath, Elixirs).',
-      'Farm each dragon floor until all three rare 10% Dragons register (they also grant 10,000–14,000 Gil each for Moneybags and drop Onion gear!): #185 Yellow Dragon (5F — Onion Helm/Shield/Sword), #186 Green Dragon (6F — Onion Gauntlets/Shield/Sword), and #187 Red Dragon (7F — Onion Armor/Shield/Sword).',
-      'PRE-MIRROR 100% AUDIT: Before touching the 8F Mirror (irreversible final gauntlet lock—no exit until credits!), confirm 363/367 chests, 61/61 hidden items (Item Detector popped!), all 73 map locations (13 Chocobo Woods), all 5 Eureka weapons, Lv.50+ on all 4 characters (Seasoned Hero), and one Job Lv.99 (Management Laborer) if wrapping Platinum in one run.',
-      'Step through the 8F Mirror, defeat #219 Xande at the summit (non-elemental Excalibur/Moonring Blade + Bahamur + dual Curaja/Arise), and let the scripted opening encounter beyond him play out.',
+      '1F & 2F (11 chests — watch 1F–3F spawns #175–#178!): On 1F from the Eureka mirror, go west along the winding path (Shining Curtain, 1/23), then halfway back slip left through the WEST WALL CRACK (White Musk, 2/23). Mirror the east side: east path (Shining Curtain, White Musk; 4/23) → EAST WALL CRACK (Chocobo\'s Wrath, Earthen Drums; 6/23). Loop both sides of the north door (Chocobo\'s Wrath, Lilith\'s Kiss; 8/23), then unlock it with Syrcus Key to 2F. On 2F, wind far west (Elixir, 9/23), go south & east through a CRYSTAL WALL CRACK → far NE corner (Phoenix Down, 10/23) → south to Elixir west of stairs (11/23) → 3F.',
+      '3F → 4F → 3F Secret Loop (6 chests → 17/23; #179–#180 2F+, #184/#188 4F+): On 3F go north to the wall, east through TWO CONSECUTIVE CRACKS, then south (Elixir above stairs, 12/23) → climb to 4F. On 4F follow the linear path south for Phoenix Down & a second Elder Staff (14/23), then loop west/clockwise to stairs going BACK DOWN TO 3F. Back on 3F, go north (Phoenix Down, 15/23), then west & north through TWO WALL CRACKS to grab two Elixirs flanking the north stairs (17/23). Re-climb to 4F and head straight south to 5F.',
+      '5F, 6F & 7F — Rare 10% Dragons & Final 6 Chests (23/23 → 363/367!): All three Dragons are floor-exclusive 10% spawns (drop-only Onion gear — NEVER stolen; Steal is Elixir!): 5F (0 chests): farm #185 Yellow Dragon (30,000 HP, Silence; drops Onion Helm 4.5% / Shield 7% / Sword 1.5%), then go W → S → E → S → W to 6F. 6F (2 chests + #190 Thor): farm #186 Green Dragon (35,000 HP; drops Onion Gauntlets 4.5%) and loot left/right swirling paths for Phoenix Down & Crystal Mail (19/23) → south stairs to 7F. 7F (4 chests): treat #187 Red Dragon (40,000 HP, Poison + -aga; drops Onion Armor 4.5%) like a boss! Loot west fork (Crystal Shield, Crystal Gloves) and east fork (Crystal Helm, Phoenix Down; 23/23 → 363/367!) → north to 8F.',
+      'ACTIONABLE PRE-MIRROR EXIT & AUDIT (NO EXIT UNTIL CREDITS!): BEFORE touching the 8F Mirror, backtrack down to Eureka\'s sanctum (free healing springs + buy Shurikens) or out to The Invincible (restock 50+ Phoenix Downs, Elixirs, Hi-Potions, Arise, Curaja, 10–20+ Shurikens) and make a DEDICATED BACKUP SAVE outside! Confirm: 363/367 chests, 61/61 hidden items (Item Detector popped!), 211/225 Bestiary (#001–#181, #184–#188, #190–#191, #196–#218), all 8 summons equipped, all 13 Chocobo Woods (72/73 map locations), Lv.50+ (Seasoned Hero), and 1 Job Lv.99 (Management Laborer) if finishing Platinum in one run.',
+      '8F Mirror & 9F Boss (#219 Xande): Touch the 8F Mirror to lock into the finale. On 9F defeat #219 Xande (4-turn loop: -aga → Quake/Meteor → -aga → Meteor; halves all elements — use non-elemental Excalibur/Moonring Blade + Bahamur + dual Curaja/Arise, saving Shurikens for the final boss!), then let the scripted unwinnable battle beyond him play out.',
     ],
     bossCards: [
       {
@@ -1650,6 +1689,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         'loc-dogas-grotto',
       ],
     },
+    editionNote: 'PR Crystal Tower holds 23 chests (Elder Staff on 4F; NO Shuriken, Fuma Garb, or Elven Bow chests — those are 3D Remake changes!) and PR Dragons have 30,000 / 35,000 / 40,000 HP (vs. 79,999 / 89,999 / 99,999 HP in 3D Remake).',
     checkId: 'step-21-crystal-tower-mirror-gate',
   },
   {
@@ -1671,11 +1711,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Claim all 4 remaining Ribbon chests (367/367 chests — 5 total Ribbons in PR!), clear the four Dark Crystal guardians to weaken the final barrier, register the northern corridor monsters (#188–#195), and conquer the 120,000-HP ultimate guardian.',
     directions: [
-      'Explore all four corner Dark Crystal shrines FIRST. Inside each shrine, defeat #220 Mirror Guardian inside the treasure chest to claim Ribbons #2, #3, #4, and #5 (367/367 chests — Legendary Treasure Hunter!). Immediately equip a Ribbon on all four party members!',
-      'Defeat all four Dark Crystal guardians to liberate the Warriors of Darkness and receive a full HP/MP restore after each shrine: #221 Cerberus (NW), #222 Two-Headed Dragon (NE — swap Knight to a dual-shield Draw Attacks Viking to nullify its 255-ATK strikes!), #223 Echidna (SW — Ribbons block Death!), and #224 Ahriman (SE — double Curaja through Meteor/Quake).',
-      'Before walking up the northern steps to the final boss, fight in the northern corridor until EVERY final Bestiary monster (#188–#195, including #192 Hydra and #195 Twin Dragon) is registered (224/225 before the final boss!).',
-      'Finalize your 4-Ribbon party: Ninja (stockpiled Shurikens + Excalibur/Masamune), Knight (Excalibur/Moonring Blade + Crystal Shield), Sage (Curaja/Arise/Bahamur), and Devout (Curaja/Arise).',
-      'Keep every ally above 3,500 HP at all times—the final boss\'s Particle Beam hits the entire party for 2,500+ damage and fires every single round at low HP. Victory pops A Vision of Hope, Field Research - Professional (225/225), and Master of III!',
+      'Four Corner Shrines Overview (Save Shurikens for the Final Boss!): Each corner shrine holds a Ribbon chest guarded by #220 Mirror Guardian (23,400 HP; Quake/Meteor/-aga — defeat BEFORE each crystal guardian and equip Ribbons on all 4 allies immediately!) plus a Dark Crystal that fully restores HP/MP after its boss. Watch room-specific regulars for Bestiary: #182 Shadow Master & #183 Kage (NW), #193 Queen Scylla (SW), #194 Garm (SE), #189 Yormungand (NE).',
+      'NW Shrine — Dark Wind Crystal (#221 Cerberus): Walk north along the wall → take the LEFT HIDDEN PASSAGE west to #220 Mirror Guardian for Ribbon #2 (364/367). Head south from the chest and take the LOWER / SECOND HIDDEN PASSAGE (skip the upper passage right beside the chest!) up to the stairs → defeat #221 Cerberus (alternates Attack/-aga odd turns, party Lightning every even turn — Protect + dual Curaja) and touch the crystal to heal.',
+      'SW Shrine — Dark Water Crystal (#223 Echidna): Walk south/west into the cascading vertical lanes. Take the FAR-LEFT END LANE\'S HIDDEN PASSAGE south then east to #220 Mirror Guardian for Ribbon #3 (365/367). Backtrack up to the cascading lanes and take the SHORTEST MIDDLE LANE\'S HIDDEN PASSAGE to the stairs → defeat #223 Echidna (3-turn loop: Flare/Death → Drain/Death → Quake/Meteor; Ribbons block Death!) and touch the crystal to heal.',
+      'SE Shrine — Dark Earth Crystal (#224 Ahriman): Go S → E → N into the rectangular maze, wind to the NORTHEAST CORNER HIDDEN PATH for #220 Mirror Guardian and Ribbon #4 (366/367), then backtrack to maze center and head east to the stairs → defeat #224 Ahriman (4-turn loop: Meteor → -aga → Quake → -aga/Curaja; resists ALL 9 elements in PR — use physicals/Bahamur and optionally cast Reflect on Ahriman to bounce his Curaja!) and touch the crystal to heal.',
+      'NE Shrine — Dark Fire Crystal (#222 Two-Headed Dragon): Follow the spiral corridor CLOCKWISE to #220 Mirror Guardian for Ribbon #5 (367/367 — pops Legendary Treasure Hunter!). Continue clockwise and duck through the INNER-WALL HIDDEN SHORTCUT to the stairs (missing it loops the spiral!). Before the altar, swap your Knight to a back-row dual-shield Viking (Crystal + Aegis Shields + Protect + Draw Attacks) to neutralize Two-Headed Dragon\'s 255-ATK double physicals! Touch the crystal to heal and return to the central hub.',
+      'North Corridor Bestiary Loop & Hidden Walkways (#192 Hydra, #195 Twin Dragon): Enter the north door from the central hub and LOOP THIS CHAMBER until BOTH rare #192 Hydra (10%) and #195 Twin Dragon (20%) register — confirm 224/225 Bestiary before advancing! From the entrance step north to the second tile, then follow the dark hidden walkways E → N → E → N → W → N → E → N → W (visible on minimap) up the stairs to the green energy pillar.',
+      'Final 4-Ribbon Loadout & Ultimate Guardian (#225): Equip all four Ribbons — Ninja (throw stockpiled 140-ATK Shurikens, then Excalibur/Masamune), Knight (non-elemental Excalibur/Moonring Blade + Crystal Shield), Sage (Curaja/Arise/Bahamur), and Devout (Curaja EVERY turn!). Keep every ally above 3,500 HP (Particle Beam hits for 2,500+ at 80% early and 100% below 60,000 HP!). Victory pops A Vision of Hope, Field Research - Professional (225/225), and Master of III!',
     ],
     bossCards: [
       {
@@ -1726,8 +1768,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         elementalResistances: 'All elements resisted',
         statusImmunities: 'All major status ailments',
         recommendedJobs: 'Ninja, Knight, Sage, Devout',
-        killMoveWarning: 'Relentless Meteor and Quake AoE loop from turn one.',
-        tactics: 'Dedicate both Devout and Sage to Curaja/Arise whenever Meteor lands while Ninja & Knight deal consistent physical damage.',
+        killMoveWarning: 'Fixed 4-turn loop: Meteor (T1) → -aga (T2) → Quake (T3) → -aga or self-Curaja (T4).',
+        tactics: 'Ahriman resists all 9 elements in PR (Wind Jump gets no bonus). Dedicate Devout + Sage to Curaja/Arise on Meteor/Quake turns, optionally cast Reflect on Ahriman to bounce his self-Curaja (Bahamur bypasses Reflect!), and keep Ninja/Knight swinging non-elemental weapons.',
         recovery: 'revisitable',
       },
       {
@@ -1769,7 +1811,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
-    editionNote: 'Post-credits clear saves return the party outside Ancients\' Maze with the Invincible for optional cleanup of revisitable content, though permanently sealed Hein/Wrecked Ship/Alus/Doga\'s Grotto items cannot be recovered.',
+    editionNote: 'PR uses the 4-Ribbon party strategy against the 120,000-HP final boss; post-credits clear saves return you outside Ancients\' Maze with the Invincible for revisitable cleanup (sealed Hein/Wrecked Ship/Alus/Doga\'s Grotto items stay locked). 3D Remake Only (ABSENT in PR & unavailable postgame): the underwater "???" dungeon, #226 Iron Giant superboss (199,999 HP), Mognet unlocks, and 99,999-HP Dark Crystal guardians.',
     checkId: 'step-22-final-realm',
   },
 ] as const;

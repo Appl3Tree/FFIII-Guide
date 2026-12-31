@@ -14,14 +14,13 @@
     --bg-panel-muted: #e5f0f8;
     --bg-hover: #d7e8f6;
     --bg-input: #ffffff;
-    --border-outer: #0d4b7a;
-    --border-inner: #7ab3d8;
     --border-subtle: #a9c7de;
     --ink-primary: #0c1d2e;
     --ink-secondary: #223c54;
     --ink-muted: #455f78;
     --ink-on-cerulean: #eef7ff;
     --accent-crystal: #0369a1;
+    --accent-muted: #4b7696;
     --accent-amber: #8a5300;
     --crystal-starter: #334155;
     --crystal-starter-bg: #e2e8f0;
@@ -50,14 +49,13 @@
     --bg-panel-muted: #081724;
     --bg-hover: #14334e;
     --bg-input: #05101a;
-    --border-outer: #38bdf8;
-    --border-inner: #1d6494;
     --border-subtle: rgba(186, 230, 253, 0.22);
     --ink-primary: #eef7ff;
     --ink-secondary: #cbe2f5;
     --ink-muted: #93b8d6;
     --ink-on-cerulean: #eef7ff;
     --accent-crystal: #7dd3fc;
+    --accent-muted: #668faa;
     --accent-amber: #fcd34d;
     --crystal-starter: #cbd5e1;
     --crystal-starter-bg: rgba(148, 163, 184, 0.22);
@@ -95,7 +93,7 @@
   }
 
   .dark body {
-    background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.07), transparent 52%);
+    background-image: radial-gradient(circle at 50% 0%, rgba(102, 143, 170, 0.07), transparent 52%);
   }
 
   body.ff3-scroll-locked {
@@ -183,7 +181,7 @@
 
   .ff3-btn:hover:not(:disabled) {
     background-color: var(--bg-hover);
-    border-color: var(--border-outer);
+    border-color: var(--accent-muted);
   }
 
   .ff3-btn:disabled {
@@ -192,15 +190,13 @@
   }
 
   .ff3-btn-primary {
-    background: linear-gradient(180deg, #bae6fd 0%, #38bdf8 100%);
-    border: 1px solid #0369a1;
+    background-color: #b7d1e2;
+    border-color: var(--accent-muted);
     color: #041a2b;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
   }
 
   .ff3-btn-primary:hover:not(:disabled) {
-    background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 100%);
-    border-color: #075985;
+    background-color: #d0e4f0;
     color: #02121f;
   }
 
@@ -321,7 +317,7 @@
   }
 
   .ff3-input:focus {
-    border-color: var(--border-outer);
+    border-color: var(--focus-ring);
     outline: none;
     box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.4);
   }
@@ -368,7 +364,7 @@
 
   .dark .ff3-nav-item-active {
     background: linear-gradient(90deg, rgba(56, 189, 248, 0.24) 0%, rgba(13, 75, 122, 0.56) 100%);
-    border-color: #38bdf8;
+    border-color: var(--focus-ring);
     color: #eef7ff;
   }
 
@@ -395,6 +391,7 @@
 
   /* Native <progress> meters — no inline width attributes */
   .ff3-progress {
+    --progress-fill: var(--accent-muted);
     -webkit-appearance: none;
     appearance: none;
     display: block;
@@ -416,46 +413,34 @@
   }
 
   .ff3-progress::-webkit-progress-value {
-    background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+    background-color: var(--progress-fill);
     border-radius: 9999px;
     transition: width 220ms ease;
   }
 
   .ff3-progress::-moz-progress-bar {
-    background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+    background-color: var(--progress-fill);
     border-radius: 9999px;
   }
 
-  .ff3-progress-crystal::-webkit-progress-value {
-    background: linear-gradient(90deg, #0ea5e9 0%, #bae6fd 100%);
+  .ff3-progress-crystal {
+    --progress-fill: #588ca9;
   }
 
-  .ff3-progress-crystal::-moz-progress-bar {
-    background: linear-gradient(90deg, #0ea5e9 0%, #bae6fd 100%);
+  .dark .ff3-progress-crystal {
+    --progress-fill: #83a7be;
   }
 
-  .ff3-progress-emerald::-webkit-progress-value {
-    background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+  .ff3-progress-emerald {
+    --progress-fill: #3b866e;
   }
 
-  .ff3-progress-emerald::-moz-progress-bar {
-    background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+  .ff3-progress-amber {
+    --progress-fill: #b9711d;
   }
 
-  .ff3-progress-amber::-webkit-progress-value {
-    background: linear-gradient(90deg, #d97706 0%, #fcd34d 100%);
-  }
-
-  .ff3-progress-amber::-moz-progress-bar {
-    background: linear-gradient(90deg, #d97706 0%, #fcd34d 100%);
-  }
-
-  .ff3-progress-crimson::-webkit-progress-value {
-    background: linear-gradient(90deg, #b91c1c 0%, #f87171 100%);
-  }
-
-  .ff3-progress-crimson::-moz-progress-bar {
-    background: linear-gradient(90deg, #b91c1c 0%, #f87171 100%);
+  .ff3-progress-crimson {
+    --progress-fill: #b9545c;
   }
 
   .ff3-progress-header {
@@ -613,29 +598,25 @@
   }
 
   .ff3-prism-banner {
-    border: 1px solid rgba(3, 105, 161, 0.25);
-    border-left: 3px solid #0369a1;
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-muted);
     background-color: #e0f2fe;
     color: #082f49;
   }
 
   .dark .ff3-prism-banner {
-    border-color: rgba(56, 189, 248, 0.22);
-    border-left-color: #38bdf8;
     background-color: rgba(13, 75, 122, 0.22);
     color: #eef7ff;
   }
 
   /* Boss quick card accent */
   .ff3-boss-card {
-    border: 1px solid rgba(13, 75, 122, 0.32);
-    border-left: 3px solid #0d4b7a;
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-muted);
     background: linear-gradient(180deg, #f4faff 0%, #e8f3fc 100%);
   }
 
   .dark .ff3-boss-card {
-    border-color: rgba(56, 189, 248, 0.26);
-    border-left-color: #38bdf8;
     background: linear-gradient(180deg, rgba(13, 75, 122, 0.28) 0%, rgba(7, 24, 38, 0.72) 100%);
   }
 
@@ -708,7 +689,7 @@
 
   .ff3-target-highlight {
     animation: ff3TargetFlash 1.4s ease-out 2;
-    border-color: #38bdf8;
+    border-color: var(--focus-ring);
   }
 
   /* Bespoke Floating Continent Sky-Crystal SVG Theme-Adaptive Classes */
@@ -719,7 +700,7 @@
 
   .dark .svg-bg-plate {
     fill: #071624;
-    stroke: #38bdf8;
+    stroke: var(--border-subtle);
   }
 
   .svg-bg-inner {
@@ -787,7 +768,7 @@
   }
 
   .dark .svg-route-branch {
-    stroke: #38bdf8;
+    stroke: var(--accent-muted);
   }
 
   .svg-accent-stroke {
@@ -795,7 +776,7 @@
   }
 
   .dark .svg-accent-stroke {
-    stroke: #38bdf8;
+    stroke: var(--accent-muted);
   }
 
   .svg-node-box {
@@ -806,7 +787,7 @@
 
   .dark .svg-node-box {
     fill: #0f263b;
-    stroke: #38bdf8;
+    stroke: var(--accent-muted);
   }
 
   .svg-node-ponr {
@@ -916,7 +897,7 @@
 
   .dark .svg-job-card {
     fill: #102940;
-    stroke: #38bdf8;
+    stroke: var(--accent-muted);
   }
 
   .svg-job-selected {
