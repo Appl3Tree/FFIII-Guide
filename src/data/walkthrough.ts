@@ -1651,7 +1651,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
-    linkedBestiaryNos: ['175', '176', '177', '178', '179', '180', '181', '182', '183', '184', '185', '186', '187', '219'],
+    linkedBestiaryNos: ['175', '176', '177', '178', '179', '180', '181', '184', '185', '186', '187', '188', '190', '219'],
     linkedChestLocationIds: ['loc-crystal-tower'],
     linkedAchievementIds: ['ach-enter-the-darkness', 'ach-management-laborer', 'ach-seasoned-hero', 'ach-moneybags'],
     pickupChecks: [
@@ -1709,7 +1709,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     missableChestCount: 0,
     missableHiddenCount: 0,
     summary:
-      'Claim all 4 remaining Ribbon chests (367/367 chests — 5 total Ribbons in PR!), clear the four Dark Crystal guardians to weaken the final barrier, register the northern corridor monsters (#188–#195), and conquer the 120,000-HP ultimate guardian.',
+      'Claim all four remaining Ribbon chests (367/367), defeat the four Dark Crystal guardians, and register the shrine and north corridor enemies before the final battle.',
     directions: [
       'Four Corner Shrines Overview (Save Shurikens for the Final Boss!): Each corner shrine holds a Ribbon chest guarded by #220 Mirror Guardian (23,400 HP; Quake/Meteor/-aga — defeat BEFORE each crystal guardian and equip Ribbons on all 4 allies immediately!) plus a Dark Crystal that fully restores HP/MP after its boss. Watch room-specific regulars for Bestiary: #182 Shadow Master & #183 Kage (NW), #193 Queen Scylla (SW), #194 Garm (SE), #189 Yormungand (NE).',
       'NW Shrine — Dark Wind Crystal (#221 Cerberus): Walk north along the wall → take the LEFT HIDDEN PASSAGE west to #220 Mirror Guardian for Ribbon #2 (364/367). Head south from the chest and take the LOWER / SECOND HIDDEN PASSAGE (skip the upper passage right beside the chest!) up to the stairs → defeat #221 Cerberus (alternates Attack/-aga odd turns, party Lightning every even turn — Protect + dual Curaja) and touch the crystal to heal.',
@@ -1787,7 +1787,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
-    linkedBestiaryNos: ['188', '189', '190', '192', '193', '194', '195', '220', '221', '222', '223', '224', '225'],
+    linkedBestiaryNos: ['182', '183', '189', '192', '193', '194', '195', '220', '221', '222', '223', '224', '225'],
     linkedChestLocationIds: ['loc-world-of-darkness'],
     linkedAchievementIds: [
       'ach-vision-of-hope',
@@ -1805,8 +1805,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       },
       {
         id: 'pickup-north-corridor-bestiary',
-        label: 'Register all Final Realm corridor enemies (#188–#195, incl. Hydra & Twin Dragon) before final boss',
-        location: 'Final Realm North Corridor',
+        label: 'Register shrine enemies #182 Shadow Master, #183 Kage, #189 Yormungand, #193 Queen Scylla, and #194 Garm; then #192 Hydra and #195 Twin Dragon in the north corridor',
+        location: 'Final Realm · Corner Shrines & North Corridor',
         category: 'missable-bestiary',
         recovery: 'revisitable',
       },
