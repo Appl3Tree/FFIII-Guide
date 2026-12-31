@@ -179,7 +179,7 @@ export function SkyHubView({
       count: `${metrics.stepsDone} / ${orderedSteps.length} stops`,
       value: metrics.stepsDone,
       max: orderedSteps.length,
-      note: '22 verified stops with live PONR gates, boss quick-cards, and zero-redirect inline dossiers.',
+      note: '22 verified stops with live cutoff gates, boss quick-cards, and inline details.',
     },
     {
       view: 'chests' as const,
@@ -206,7 +206,7 @@ export function SkyHubView({
       count: `${metrics.jobsDone} / ${JOB_CLASSES.length} jobs`,
       value: metrics.jobsDone,
       max: JOB_CLASSES.length,
-      note: 'Interactive Four-Crystal 22-Job Unlock Matrix, job dossiers, and curated boss party setups.',
+      note: 'Interactive Four-Crystal 22-Job Unlock Matrix, job details, and curated boss party setups.',
     },
     {
       view: 'bestiary' as const,
@@ -307,7 +307,7 @@ export function SkyHubView({
                   />
                   {nextGate ? (
                     <span className="ml-2 font-mono text-yellow-200">
-                      · {nextGate.isPermanentPonr ? 'Next PONR Gate' : 'Next Gate'}:{' '}
+                      · {nextGate.isPermanentPonr ? 'Next One-Time Cutoff' : 'Next Gate'}:{' '}
                       {nextGate.remaining} remaining
                     </span>
                   ) : (
@@ -369,7 +369,7 @@ export function SkyHubView({
                   key={card.key}
                   type="button"
                   onClick={() => onNavigate(card.view)}
-                  className={`flex flex-col gap-2 rounded-lg border-2 p-3.5 text-left transition-colors ${
+                  className={`flex flex-col gap-2 rounded-lg p-3.5 text-left transition-colors ${
                     cleared
                       ? 'ff3-gate-safe'
                       : 'ff3-gate-ponr hover:border-sky-600 dark:hover:border-sky-300'
@@ -435,7 +435,7 @@ export function SkyHubView({
               Choose Your Completion Playstyle
             </h2>
             <p className="text-xs text-ink-muted">
-              Scopes live PONR cutoff gates and dashboard progress without hiding permanent missable warnings.
+              Scopes live cutoff gates and dashboard progress without hiding permanent missable warnings.
             </p>
           </div>
         </div>

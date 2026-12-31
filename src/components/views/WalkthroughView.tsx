@@ -311,7 +311,7 @@ export function WalkthroughView({
               Chronological 100% Walkthrough
             </h1>
             <p className="text-xs text-sky-100 sm:text-sm">
-              22 verified stops · 367 chests (19 missable) · 61 hidden items (3 missable) · live PONR gates, boss cards, and zero-redirect dossiers.
+              22 verified stops · 367 chests (19 missable) · 61 hidden items (3 missable) · live cutoff gates, boss cards, and inline notes.
             </p>
           </div>
 
@@ -412,7 +412,7 @@ export function WalkthroughView({
                     )}
                     <span className="min-w-0 break-words">
                       {nextOpenGate.gate.isPermanentPonr
-                        ? 'Next PONR Cutoff Gate'
+                        ? 'Next One-Time Cutoff Gate'
                         : 'Next Preparation Gate'}{' '}
                       · {nextOpenGate.remaining} Remaining
                     </span>
@@ -548,7 +548,7 @@ export function WalkthroughView({
                   className={`ff3-btn px-2.5 py-1 text-xs ${ponrOnly ? 'ff3-btn-danger' : ''}`}
                 >
                   <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>PONR / Missables</span>
+                  <span>Cutoffs / Missables</span>
                 </button>
               </div>
             </div>
@@ -632,24 +632,24 @@ export function WalkthroughView({
                     </div>
 
                     <div className="flex flex-col items-start gap-1.5 sm:items-end sm:text-right">
-                      <div className="flex flex-wrap items-center gap-1.5 rounded bg-black/30 px-2.5 py-1 font-mono text-xs text-sky-200">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs tabular-nums text-sky-100/85">
                         <span>
-                          <strong className="text-white">{step.cumulativeChests}/367</strong> ch
+                          {step.cumulativeChests}/367 chests
                           {step.chestDelta > 0 && ` (+${step.chestDelta})`}
                         </span>
-                        <span>·</span>
+                        <span aria-hidden="true">·</span>
                         <span>
-                          <strong className="text-white">{step.cumulativeHiddenItems}/61</strong> hid
+                          {step.cumulativeHiddenItems}/61 hidden
                           {step.hiddenItemDelta > 0 && ` (+${step.hiddenItemDelta})`}
                         </span>
-                        {step.missableChestCount > 0 && (
-                          <span className="rounded bg-red-600/85 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                            {step.missableChestCount}m ch
-                          </span>
-                        )}
-                        {step.missableHiddenCount > 0 && (
-                          <span className="rounded bg-amber-300 px-1.5 py-0.5 text-[10px] font-bold text-slate-950">
-                            {step.missableHiddenCount}m hid
+                        {(step.missableChestCount > 0 || step.missableHiddenCount > 0) && (
+                          <span className="inline-flex items-center rounded-full bg-rose-500/25 px-2 py-0.5 text-[11px] font-semibold text-rose-100">
+                            {[
+                              step.missableChestCount > 0 ? `${step.missableChestCount} missable ch` : null,
+                              step.missableHiddenCount > 0 ? `${step.missableHiddenCount} missable hid` : null,
+                            ]
+                              .filter(Boolean)
+                              .join(' · ')}
                           </span>
                         )}
                       </div>

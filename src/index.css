@@ -52,7 +52,7 @@
     --bg-input: #05101a;
     --border-outer: #38bdf8;
     --border-inner: #1d6494;
-    --border-subtle: rgba(186, 230, 253, 0.24);
+    --border-subtle: rgba(186, 230, 253, 0.22);
     --ink-primary: #eef7ff;
     --ink-secondary: #cbe2f5;
     --ink-muted: #93b8d6;
@@ -91,16 +91,11 @@
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(circle at 12% 0%, rgba(13, 75, 122, 0.1), transparent 45%),
-      radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.16), transparent 36%);
+    background-image: radial-gradient(circle at 50% 0%, rgba(13, 75, 122, 0.06), transparent 52%);
   }
 
   .dark body {
-    background-image:
-      radial-gradient(circle at 14% 0%, rgba(13, 75, 122, 0.42), transparent 46%),
-      radial-gradient(circle at 86% 10%, rgba(56, 189, 248, 0.14), transparent 34%),
-      radial-gradient(circle at 50% 100%, rgba(7, 41, 71, 0.46), transparent 54%);
+    background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.07), transparent 52%);
   }
 
   body.ff3-scroll-locked {
@@ -131,10 +126,8 @@
   /* Floating Continent Sky-Crystal Prism Command Window */
   .ff3-window {
     background: linear-gradient(180deg, var(--bg-window-top) 0%, var(--bg-window-bottom) 100%);
-    border: 2px solid var(--border-outer);
-    box-shadow:
-      inset 0 0 0 2px var(--border-inner),
-      var(--window-shadow);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--window-shadow);
     border-radius: 0.5rem;
     color: var(--ink-primary);
   }
@@ -142,9 +135,9 @@
   .ff3-window-header {
     background: linear-gradient(180deg, var(--bg-header-top) 0%, var(--bg-header-bottom) 100%);
     color: var(--ink-on-cerulean);
-    border-bottom: 2px solid var(--border-inner);
-    border-top-left-radius: 0.35rem;
-    border-top-right-radius: 0.35rem;
+    border-bottom: 1px solid var(--border-subtle);
+    border-top-left-radius: 0.45rem;
+    border-top-right-radius: 0.45rem;
   }
 
   .ff3-sky-bar {
@@ -484,7 +477,7 @@
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.3;
-    border: 1px solid currentColor;
+    border: 1px solid transparent;
   }
 
   .crystal-starter {
@@ -525,121 +518,125 @@
   .recovery-missable {
     color: #991b1b;
     background-color: #fee2e2;
-    border-color: #dc2626;
   }
 
   .dark .recovery-missable {
     color: #fca5a5;
-    background-color: rgba(220, 38, 38, 0.24);
-    border-color: rgba(248, 113, 113, 0.65);
+    background-color: rgba(220, 38, 38, 0.2);
   }
 
   .recovery-saronia {
     color: #92400e;
     background-color: #fef3c7;
-    border-color: #d97706;
   }
 
   .dark .recovery-saronia {
     color: #fcd34d;
-    background-color: rgba(245, 158, 11, 0.22);
-    border-color: rgba(251, 191, 36, 0.6);
+    background-color: rgba(245, 158, 11, 0.18);
   }
 
   .recovery-revisitable {
     color: #047857;
     background-color: #d1fae5;
-    border-color: #059669;
   }
 
   .dark .recovery-revisitable {
     color: #6ee7b7;
-    background-color: rgba(16, 185, 129, 0.2);
-    border-color: rgba(52, 211, 153, 0.55);
+    background-color: rgba(16, 185, 129, 0.18);
   }
 
   .recovery-3d {
     color: #6d28d9;
     background-color: #ede9fe;
-    border-color: #7c3aed;
   }
 
   .dark .recovery-3d {
     color: #d8b4fe;
-    background-color: rgba(168, 85, 247, 0.22);
-    border-color: rgba(216, 180, 254, 0.55);
+    background-color: rgba(168, 85, 247, 0.2);
   }
 
   /* Gate & Warning Shells */
   .ff3-gate-pending {
-    border: 2px solid #b45309;
+    border: 1px solid rgba(180, 83, 9, 0.24);
+    border-left: 3px solid #b45309;
     background-color: #fffbeb;
     color: #0c1d2e;
   }
 
   .dark .ff3-gate-pending {
-    border-color: #fcd34d;
-    background-color: rgba(120, 53, 15, 0.28);
+    border-color: rgba(252, 211, 77, 0.18);
+    border-left-color: #f59e0b;
+    background-color: rgba(120, 53, 15, 0.18);
     color: #eef7ff;
   }
 
   .ff3-gate-ponr {
-    border: 2px solid #b91c1c;
+    border: 1px solid rgba(185, 28, 28, 0.24);
+    border-left: 3px solid #b91c1c;
     background-color: #fef2f2;
     color: #0c1d2e;
   }
 
   .dark .ff3-gate-ponr {
-    border-color: #f87171;
-    background-color: rgba(127, 29, 29, 0.34);
+    border-color: rgba(248, 113, 113, 0.2);
+    border-left-color: #ef4444;
+    background-color: rgba(127, 29, 29, 0.22);
     color: #eef7ff;
   }
 
   .ff3-gate-safe {
-    border: 2px solid #059669;
+    border: 1px solid rgba(5, 150, 105, 0.24);
+    border-left: 3px solid #059669;
     background-color: #ecfdf5;
     color: #0c1d2e;
   }
 
   .dark .ff3-gate-safe {
-    border-color: #34d399;
-    background-color: rgba(6, 78, 59, 0.34);
+    border-color: rgba(52, 211, 153, 0.2);
+    border-left-color: #10b981;
+    background-color: rgba(6, 78, 59, 0.22);
     color: #eef7ff;
   }
 
   .ff3-ponr-banner {
-    border: 2px solid #b91c1c;
-    background: linear-gradient(90deg, #fee2e2 0%, #fff1f2 100%);
+    border: 1px solid rgba(185, 28, 28, 0.24);
+    border-left: 3px solid #b91c1c;
+    background-color: #fef2f2;
     color: #450a0a;
   }
 
   .dark .ff3-ponr-banner {
-    border-color: #fb7185;
-    background: linear-gradient(90deg, rgba(136, 19, 55, 0.45) 0%, rgba(127, 29, 29, 0.32) 100%);
+    border-color: rgba(251, 113, 133, 0.22);
+    border-left-color: #f43f5e;
+    background-color: rgba(127, 29, 29, 0.24);
     color: #ffe4e6;
   }
 
   .ff3-prism-banner {
-    border: 1.5px solid #0369a1;
+    border: 1px solid rgba(3, 105, 161, 0.25);
+    border-left: 3px solid #0369a1;
     background-color: #e0f2fe;
     color: #082f49;
   }
 
   .dark .ff3-prism-banner {
-    border-color: rgba(56, 189, 248, 0.65);
-    background-color: rgba(13, 75, 122, 0.32);
+    border-color: rgba(56, 189, 248, 0.22);
+    border-left-color: #38bdf8;
+    background-color: rgba(13, 75, 122, 0.22);
     color: #eef7ff;
   }
 
   /* Boss quick card accent */
   .ff3-boss-card {
-    border: 1.5px solid #0d4b7a;
-    background: linear-gradient(180deg, #f4faff 0%, #e4f1fc 100%);
+    border: 1px solid rgba(13, 75, 122, 0.32);
+    border-left: 3px solid #0d4b7a;
+    background: linear-gradient(180deg, #f4faff 0%, #e8f3fc 100%);
   }
 
   .dark .ff3-boss-card {
-    border-color: rgba(56, 189, 248, 0.52);
-    background: linear-gradient(180deg, rgba(13, 75, 122, 0.36) 0%, rgba(7, 24, 38, 0.78) 100%);
+    border-color: rgba(56, 189, 248, 0.26);
+    border-left-color: #38bdf8;
+    background: linear-gradient(180deg, rgba(13, 75, 122, 0.28) 0%, rgba(7, 24, 38, 0.72) 100%);
   }
 
   /* Collapsible <details> styling */

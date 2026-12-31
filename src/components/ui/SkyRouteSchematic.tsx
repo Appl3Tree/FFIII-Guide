@@ -268,7 +268,7 @@ export function SkyRouteSchematic({
               }}
             >
               <title>
-                {`Step ${step.order}: ${displayTitle} (${step.location}) — ${step.cumulativeChests}/367 chests, ${step.cumulativeHiddenItems}/61 hidden${ponr ? ' · PERMANENT PONR' : ''}`}
+                {`Step ${step.order}: ${displayTitle} (${step.location}) — ${step.cumulativeChests}/367 chests, ${step.cumulativeHiddenItems}/61 hidden${ponr ? ' · Point of No Return' : ''}`}
               </title>
 
               <rect
@@ -290,21 +290,21 @@ export function SkyRouteSchematic({
               {ponr && (
                 <g aria-hidden="true">
                   <rect
-                    x={x + NODE_W - 46}
+                    x={x + NODE_W - 52}
                     y={y + 7}
-                    width="38"
+                    width="44"
                     height="15"
                     rx="4"
                     className="svg-ponr-badge"
                   />
                   <text
-                    x={x + NODE_W - 27}
+                    x={x + NODE_W - 30}
                     y={y + 17.5}
                     fontSize="8.5"
                     textAnchor="middle"
                     className="svg-ponr-text"
                   >
-                    PONR
+                    CUTOFF
                   </text>
                 </g>
               )}
@@ -366,12 +366,12 @@ export function SkyRouteSchematic({
           opacity="0.55"
         />
 
-        <rect x="28" y="608" width="38" height="16" rx="4" className="svg-ponr-badge" />
-        <text x="47" y="619" fontSize="8.5" textAnchor="middle" className="svg-ponr-text">
-          PONR
+        <rect x="28" y="608" width="44" height="16" rx="4" className="svg-ponr-badge" />
+        <text x="50" y="619" fontSize="8.5" textAnchor="middle" className="svg-ponr-text">
+          CUTOFF
         </text>
-        <text x="72" y="620" fontSize="10.5" className="svg-subtitle">
-          One-Time / Cutoff
+        <text x="78" y="620" fontSize="10.5" className="svg-subtitle">
+          Point of No Return
         </text>
 
         <rect x="192" y="609" width="14" height="14" rx="3" strokeWidth="1.4" className="svg-node-done" />

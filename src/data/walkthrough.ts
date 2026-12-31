@@ -310,7 +310,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-nepto-inner-sea',
-      title: 'PERMANENT PONR · Nepto Dragon One-Shot & Inner Sea Sweep',
+      title: 'One-Time Cutoff · Nepto Dragon One-Shot & Inner Sea Sweep',
       warning:
         'Restoring the Nepto Eye permanently removes #198 Nepto Dragon from the ocean. Engage and FLEE #198 first, and knock out all 5 Floating Continent sea foes (#031–#035) while sailing here!',
       recovery: 'permanent-missable',
@@ -614,7 +614,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-castle-hein-ponr',
-      title: 'PERMANENT PONR · Castle Hein & Living Woods Permanent Seal',
+      title: 'One-Time Cutoff · Castle Hein & Living Woods Permanent Seal',
       warning:
         'Defeating #203 Hein permanently destroys Castle Hein and seals Living Woods for 1,000 years! Confirm Living Woods visit, the cell soldier\'s Mini scroll, all 11 chests, and all 5 enemies (#066–#070) BEFORE dealing the killing blow!',
       recovery: 'permanent-missable',
@@ -731,7 +731,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-wrecked-ship-ponr',
-      title: 'PERMANENT PONR · Wrecked Ship Vanishes After Kraken',
+      title: 'One-Time Cutoff · Wrecked Ship Vanishes After Kraken',
       warning:
         'Defeating #204 Kraken in Cave of Tides permanently removes the Wrecked Ship and its 2 chests (Zeus\'s Wrath & Blood Sword). Verify 2/2 chests before finishing Cave of Tides!',
       recovery: 'permanent-missable',
@@ -887,7 +887,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-pre-saronia-enterprise',
-      title: 'PERMANENT PONR · Enterprise Shot Down Over Saronia (Sea Bestiary Cutoff)',
+      title: 'One-Time Cutoff · Enterprise Shot Down Over Saronia (Sea Bestiary Cutoff)',
       warning:
         'Approaching Saronia destroys the Enterprise and removes open-ocean boat access! Verify ALL 10 sea Bestiary entries (#031–#035, #071–#074, #112 Sea Dragon) and Enterprise-only Chocobo Wood #8 BEFORE flying into Saronia!',
       recovery: 'pre-saronia-sea',
@@ -995,7 +995,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-saronia-alus-gifts',
-      title: 'PERMANENT PONR · Prince Alus Leaves After Castle Saronia Entry',
+      title: 'One-Time Cutoff · Prince Alus Leaves After Castle Saronia Entry',
       warning:
         'Prince Alus leaves your party during the Castle Saronia / Garuda climax, permanently locking out the two SW Saronia elder gifts (Dragon Mail & Wind Spear) needed for Item Detector! Claim BOTH before entering Castle Saronia!',
       recovery: 'permanent-missable',
@@ -1383,7 +1383,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-dogas-grotto-ponr',
-      title: "PERMANENT PONR · Doga's Grotto Seals Forever After Twin Trial",
+      title: "One-Time Cutoff · Doga's Grotto Seals Forever After Twin Trial",
       warning:
         'Defeating the twin trial bosses in Doga\'s Grotto permanently seals the dungeon! Confirm ALL 6 chests (loc-dogas-grotto) and ALL 4 Grotto-exclusive Bestiary entries (#156 Ogre, #157 Cyclops, #158 Nemesis, #159 Humbaba) BEFORE starting the boss encounter!',
       recovery: 'permanent-missable',
@@ -1635,7 +1635,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-crystal-tower-mirror-ponr',
-      title: 'PERMANENT PONR · Crystal Tower 8F Mirror (No Return Until Credits)',
+      title: 'One-Time Cutoff · Crystal Tower 8F Mirror (No Return Until Credits)',
       warning:
         'Examining the 8F Mirror irreversibly locks you into the final gauntlet until credits! Confirm your backup save, all 4 permanent-missable dungeons cleared, Ribbon #1, and all 5 Eureka sealed weapons before proceeding (Platinum/100% runs should also finish 363/367 chests, 13 Chocobo Woods, #169 King Behemoth, and rare Dragons #185–#187 first!).',
       recovery: 'permanent-missable',
