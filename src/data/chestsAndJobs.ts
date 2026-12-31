@@ -738,7 +738,7 @@ export const JOB_CLASSES: readonly JobClassEntry[] = [
       card: 'White Mage Card',
       item: 'Angel Robe',
       slot: 'Body',
-      stats: '45 DEF, 45 MDEF, MND +20 (3D Remake only; some older guides report 48 MDEF, MND +28)',
+      stats: '45 DEF, 45 MDEF, MND +20 (3D Remake only)',
     },
   },
   {
@@ -1494,7 +1494,7 @@ export const BARD_SONGS_PR: readonly BardSongEntry[] = [
     target: 'All Allies',
     duration: 'Instant',
     effect:
-      'Restores 10% to 19% of each ally’s max HP. One report uses 10% + floor(Job Level / 11)% (19% at Job Level 99); another adds 1 point every 10 Job Levels (19% at 90). The exact levels for each increase are not confirmed in Pixel Remaster.',
+      'Restores 10% of each ally’s max HP at Job Level 1, scaling up to 19% of max HP at Job Level 99 (rounded down).',
   },
   {
     id: 'bard-pr-minuet',
@@ -1824,7 +1824,7 @@ export const MASTERY_3D_ITEMS: readonly Mastery3DEntry[] = [
     card: 'White Mage Card',
     item: 'Angel Robe',
     slot: 'Body',
-    stats: '45 DEF, 45 MDEF, MND +20 (3D Remake only; some older guides report 48 MDEF, MND +28)',
+    stats: '45 DEF, 45 MDEF, MND +20 (3D Remake only)',
   },
   {
     id: 'mastery3d-black-mage',

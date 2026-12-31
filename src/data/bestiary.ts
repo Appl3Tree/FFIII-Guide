@@ -1935,7 +1935,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     elementalResistances: "Ice, Water",
     statusImmunities: "Mini, Toad",
     drops: [{ item: "Hi-Potion", kind: "drop" }, { item: "Phoenix Down", kind: "drop" }, { item: "Hi-Potion", kind: "steal" }],
-    notes: "Look for this rare encounter in the Surface World sea outside Amur. Use Thundara. If you already lost the Enterprise, try the Canoe in the rivers around Saronia (reported on PS4; not confirmed on every platform).",
+    notes: "Look for this rare encounter in the Surface World sea outside Amur before Saronia, and use Thundara. If you already lost the Enterprise, you can still encounter it in Pixel Remaster by paddling the Canoe in the Saronia/northeast river south of the waterfall.",
     isMissable: true,
     missableCutoff: "Safest before flying over Saronia, when you lose the Enterprise and open-sea sailing",
     isRare: true,
