@@ -126,3 +126,20 @@ This document records the complete 6-pass independent audit of `FFIII-Guide` plu
 
 5. **`[Low]` `"Jump to town shop"` `aria-pressed` pills could not be deselected inside their group (`src/components/views/MagicAndShopsView.tsx`) — RESOLVED**
    - **Fix:** Prepended an `"All Towns"` pill (`aria-pressed={selectedTownId === 'all'}`) to the `"Jump to town shop"` group and updated town pills to toggle back to `'all'` on second click (`setSelectedTownId((prev) => (prev === shop.id ? 'all' : shop.id))`).
+
+---
+
+## T3-03 Multi-Pass Review & Remediation Log (Fenced 3D Remake Bonus Guide + PR Refinements)
+
+Independent reviews conducted by `reviewer` (`Passes 1–3, 5–6`) and `security-reviewer` (`Pass 4`) after implementing `T3-03`. All Critical, High, Medium, and Low findings were resolved and re-verified.
+
+| Severity | Pass | Location | Finding & Remediation | Status |
+|---|---|---|---|---|
+| **Medium** | Pass 2 (Factual Accuracy) | `src/data/remake3DBonus.ts:178` | `r3d-quest-sara-pendant.prerequisite` mistakenly included Takka's Act 4 5th letter (`"Orichalcum"`), contradicting Takka's entry and blocking Act 3 Saronia players. Removed the 5th letter from Sara's Pendant prerequisites (retaining it solely on `r3d-quest-cid-aeon-ultima`). | **RESOLVED** |
+| **Medium** | Pass 1 & 6 (Deep-Link Scroll) | `src/components/views/Remake3DBonusView.tsx:160` | Tall `#r3d-boss-iron-giant` section scrolled with `block: 'center'`, clipping its top beneath the sticky header. Added `highlightId === IRON_GIANT_BOSS.id` to `isSectionContainer` so it scrolls with `block: 'start'` and lands at exact `top: 96px` (`scroll-mt-24`). | **RESOLVED** |
+| **Medium** | Pass 6 (Accessibility) | `src/components/views/Remake3DBonusView.tsx:296` | Three mutually exclusive sub-tabs used `role="group"` + `aria-pressed` instead of the codebase WAI-ARIA `tablist`/`tab`/`tabpanel` contract. Upgraded to `role="tablist"`, `role="tab"`, `aria-selected`, `aria-controls`, roving `tabIndex`, `ArrowLeft`/`ArrowRight`/`Home`/`End` focus management, and `role="tabpanel"` + `aria-labelledby` panels. | **RESOLVED** |
+| **Low** | Pass 1 (Search Precision) | `src/lib/search.ts:620` | All 4 `MOGNET_QUESTS` search entries appended `'ultima weapon onion knight orichalcum'`, polluting `"Ultima Weapon"` queries with unrelated quests. Removed the cross-polluting suffix; wrapped all Section 7 `keywords` in `redactSpoilerTerms(..., spoilerSafe)`. | **RESOLVED** |
+| **Low** | Pass 1 (Display Expansion Search) | `src/lib/search.ts:710` | Searching literal expanded labels (`"Pixel Remaster"`, `"Job Level"`, `"Job EXP"`) could miss items whose raw strings used abbreviations. Appended expanded lowercase display `title`/`subtitle` to `haystack` when expansion changes them. | **RESOLVED** |
+| **Low** | Pass 4 (Security / A11y) | `src/components/ui/SpoilerText.tsx:43` | Inline spoiler reveal button toggled both `aria-pressed` and visible text (`"Spoiler"`/`"Hide"`) without a stable accessible name. Added `aria-label={`Reveal story spoiler for ${safeText}`}`. | **RESOLVED** |
+| **Low** | Pass 4 (Spoiler Audit Coverage) | `scripts/audit-search.mjs:109` | Safe-prose spoiler audit omitted `step.editionNote`, `pickup.note`, `boss.killMoveWarning`, `boss.recommendedJobs`, `inlineShops`, and death-spoiler terms (`doga dies`/`unei dies`/`aria dies`). Expanded the audit to cover all rendered fields and death-spoiler terms. | **RESOLVED** |
+| **Low** | Pass 2 & 6 (Polish) | `src/data/magicAndShops.ts:540`, `src/components/views/Remake3DBonusView.tsx:212` | Restored official Evoker summon label `Chocobo Kick?` matching `SUMMON_EFFECT_TABLE`; removed unused `.ff3-window-hero` class and replaced aria-label word `"dossier"` with `"guide"`. | **RESOLVED** |

@@ -29,6 +29,8 @@ const [
   chestsJobsMod,
   achMod,
   progressMod,
+  remake3dMod,
+  remake3dStorageMod,
 ] = await Promise.all([
   loadTsModule('src/data/walkthrough.ts'),
   loadTsModule('src/data/bestiary.ts'),
@@ -38,6 +40,8 @@ const [
   loadTsModule('src/data/chestsAndJobs.ts'),
   loadTsModule('src/data/achievementsAndEditions.ts'),
   loadTsModule('src/data/progressIds.ts'),
+  loadTsModule('src/data/remake3DBonus.ts'),
+  loadTsModule('src/lib/remake3DStorage.ts'),
 ]);
 
 const { WALKTHROUGH_STEPS, WALKTHROUGH_BY_ID } = walkthroughMod;
@@ -689,7 +693,12 @@ for (const ach of ACHIEVEMENTS) {
 }
 assert.ok(EDITION_DELTAS.length >= 6, `Expected >= 6 edition deltas, got ${EDITION_DELTAS.length}`);
 
-// 8. Progress IDs: 1:1 Hub Parity (TRUE_100_IDS === ALL_PROGRESS_IDS), zero duplicates, full labels
+// 8. Progress IDs: exact 448 Pixel Remaster 1:1 Hub Parity (TRUE_100_IDS === ALL_PROGRESS_IDS), zero duplicates, full labels
+assert.equal(
+  ALL_PROGRESS_IDS.length,
+  448,
+  `Pixel Remaster ALL_PROGRESS_IDS must stay at 448, got ${ALL_PROGRESS_IDS.length}`,
+);
 const uniqueProgressIds = new Set(ALL_PROGRESS_IDS);
 assert.equal(
   uniqueProgressIds.size,
@@ -709,6 +718,41 @@ for (const id of ALL_PROGRESS_IDS) {
   );
 }
 
+// 9. Fenced 3D Remake Bonus Guide (strictly isolated from 448 Pixel Remaster IDs)
+const {
+  REMAKE_EDITION_MATRIX,
+  MOGNET_CORRESPONDENTS,
+  MOGNET_QUESTS,
+  AEON_MINI_BOSS_CARD,
+  LEGENDARY_SMITH_LOCATIONS,
+  IRON_GIANT_CAVE_ENEMIES,
+  IRON_GIANT_BOSS,
+  ALL_REMAKE3D_CHECK_IDS,
+} = remake3dMod;
+assert.equal(REMAKE_EDITION_MATRIX.length, 4, `Expected 4 edition matrix rows, got ${REMAKE_EDITION_MATRIX.length}`);
+assert.equal(MOGNET_CORRESPONDENTS.length, 6, `Expected 6 Mognet NPC correspondents, got ${MOGNET_CORRESPONDENTS.length}`);
+const totalMognetLetters = MOGNET_CORRESPONDENTS.reduce((s, c) => s + c.letterTitles.length, 0);
+assert.equal(totalMognetLetters, 25, `Expected 25 Mognet NPC letters, got ${totalMognetLetters}`);
+assert.equal(MOGNET_QUESTS.length, 4, `Expected 4 Mognet sidequests, got ${MOGNET_QUESTS.length}`);
+assert.equal(LEGENDARY_SMITH_LOCATIONS.length, 10, `Expected 10 Legendary Smith locations, got ${LEGENDARY_SMITH_LOCATIONS.length}`);
+assert.equal(IRON_GIANT_CAVE_ENEMIES.length, 3, `Expected 3 ??? Cave Dragons, got ${IRON_GIANT_CAVE_ENEMIES.length}`);
+assert.equal(IRON_GIANT_BOSS.bestiaryNo, '226');
+assert.equal(AEON_MINI_BOSS_CARD.bestiaryNo, '162');
+assert.equal(ALL_REMAKE3D_CHECK_IDS.length, 6, `Expected 6 local 3D milestone IDs, got ${ALL_REMAKE3D_CHECK_IDS.length}`);
+assert.deepEqual(
+  [...remake3dStorageMod.ALLOWED_REMAKE3D_IDS].sort(),
+  [...ALL_REMAKE3D_CHECK_IDS].sort(),
+  'ALLOWED_REMAKE3D_IDS in remake3DStorage.ts must match ALL_REMAKE3D_CHECK_IDS 1:1',
+);
+for (const r3dId of [
+  ...MOGNET_CORRESPONDENTS.map((c) => c.id),
+  ...ALL_REMAKE3D_CHECK_IDS,
+  ...LEGENDARY_SMITH_LOCATIONS.map((l) => l.id),
+  ...IRON_GIANT_CAVE_ENEMIES.map((e) => e.id),
+]) {
+  assert.ok(!uniqueProgressIds.has(r3dId), `3D Remake ID '${r3dId}' collided with Pixel Remaster ALL_PROGRESS_IDS`);
+}
+
 console.log(
-  `[audit-data] PASS — 225 Bestiary (20 missable, ${totalBestiaryDrops} drop/steal links), 196 Items (84w/64a/36c/12k, 100% bidirectional), 56 Spells, 20 Shops, 46 Locations = 367 chests (19 missable) + 61 hidden (3 missable) across 22 Walkthrough stops, 22 PR Jobs (+ 8 Terrain, 5 Groups, 4 PR/5 3D Bard Songs, 8 Summons, 23 3D Mastery), 31 Achievements (30 Xbox), ${ALL_PROGRESS_IDS.length} Progress IDs (1:1 Hub parity).`,
+  `[audit-data] PASS — 225 Bestiary (20 missable, ${totalBestiaryDrops} drop/steal links), 196 Items (84w/64a/36c/12k, 100% bidirectional), 56 Spells, 20 Shops, 46 Locations = 367 chests (19 missable) + 61 hidden (3 missable) across 22 Walkthrough stops, 22 PR Jobs (+ 8 Terrain, 5 Groups, 4 PR/5 3D Bard Songs, 8 Summons, 23 3D Mastery), 31 Achievements (30 Xbox), ${ALL_PROGRESS_IDS.length} Progress IDs (1:1 Hub parity), plus fenced 3D Remake Bonus (6 Mognet NPCs / 25 letters, 4 quests, 10 Smith spots, ??? Cave & #226 Iron Giant).`,
 );

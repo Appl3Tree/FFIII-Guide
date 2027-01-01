@@ -37,12 +37,13 @@ const fullIndex = buildSearchIndex(false);
 
 assert.equal(safeIndex.length, fullIndex.length, 'Safe and full search indices must have equal cardinality');
 
-// 1. All 6 categories populated & zero duplicate search IDs
+// 1. All 7 categories populated (6 core PR + fenced 3D Remake Bonus) & zero duplicate search IDs
 const categories = new Set(safeIndex.map((item) => item.category));
 assert.deepEqual(
   [...categories].sort(),
   [
     '22 Jobs',
+    '3D Remake Bonus',
     'Achievements',
     'Bestiary',
     'Chests & Items',
@@ -53,7 +54,11 @@ assert.deepEqual(
 const seenIds = new Set();
 for (const item of safeIndex) {
   assert.ok(!seenIds.has(item.id), `Duplicate search item id: ${item.id}`);
+  assert.ok(!item.title.includes('##'), `Duplicate # prefix in safe search title '${item.title}'`);
   seenIds.add(item.id);
+}
+for (const item of fullIndex) {
+  assert.ok(!item.title.includes('##'), `Duplicate # prefix in full search title '${item.title}'`);
 }
 
 // 2. Zero spoiler leaks in spoilerSafe=true index
@@ -106,9 +111,17 @@ for (const step of WALKTHROUGH_STEPS) {
     step.title,
     step.location,
     step.summary,
+    step.editionNote ?? '',
     ...step.directions,
-    ...step.pickupChecks.map((p) => `${p.label} ${p.location}`),
-    ...(step.bossCards ?? []).map((b) => `${b.name} ${b.tactics}`),
+    ...step.pickupChecks.map((p) => `${p.label} ${p.location} ${p.note ?? ''}`),
+    ...(step.bossCards ?? []).map(
+      (b) => `${b.name} ${b.tactics} ${b.killMoveWarning ?? ''} ${b.recommendedJobs ?? ''}`,
+    ),
+    ...(step.inlineShops ?? []).flatMap((s) => [
+      s.cutoffWarning ?? '',
+      s.tip ?? '',
+      ...s.recommendedBuys.map((rb) => rb.note),
+    ]),
     step.gate ? `${step.gate.title} ${step.gate.warning}` : '',
   ]
     .join(' ')
@@ -120,6 +133,9 @@ for (const step of WALKTHROUGH_STEPS) {
     "aria's sacrifice",
     "doga & unei's sacrifice",
     'flooded surface world',
+    'doga dies',
+    'unei dies',
+    'aria dies',
     'sacrifice',
   ]) {
     assert.ok(
@@ -235,6 +251,14 @@ assert.ok(searchGuide('Item Detector', true).some((r) => r.targetId === 'ach-ite
 assert.ok(searchGuide('Adventurous Wayfarer', true).some((r) => r.targetId === 'ach-adventurous-wayfarer'));
 assert.ok(searchGuide('Gungnir', true).some((r) => r.targetId === 'delta-gungnir-ultima-fuma'));
 
+// 5b. Fenced 3D Remake Bonus search probes
+assert.ok(searchGuide('Topapa', true).some((r) => r.targetId === 'mognet-topapa'));
+assert.ok(searchGuide('Ultima Weapon', true).some((r) => r.targetId === 'r3d-quest-cid-aeon-ultima'));
+assert.ok(searchGuide('Iron Giant', true).some((r) => r.targetId === 'r3d-boss-iron-giant'));
+assert.ok(searchGuide('Aeon', true).some((r) => r.targetId === 'r3d-boss-aeon'));
+assert.ok(searchGuide('Healing Copse', true).some((r) => r.view === 'remake-3d'));
+assert.ok(searchGuide('Metal Card', true).some((r) => r.targetId === 'r3d-boss-iron-giant'));
+
 // Search result labels use plain language without breaking existing shorthand queries.
 for (const item of [...safeIndex, ...fullIndex]) {
   assert.doesNotMatch(`${item.title} ${item.subtitle}`, /\b(?:PR|JL|JEXP)\b/, item.id);
@@ -244,5 +268,5 @@ assert.ok(searchGuide('JL/110', true).some((r) => r.id === 'search-3d-cmd-advanc
 assert.ok(searchGuide('JEXP curve', true).some((r) => r.targetId === 'ref-stats'));
 
 console.log(
-  `[audit-search] PASS — ${safeIndex.length} indexed items across 6 categories, zero spoiler leaks in spoilerSafe=true, all spoiler & player queries verified.`,
+  `[audit-search] PASS — ${safeIndex.length} indexed items across 7 categories (6 core PR + fenced 3D Remake Bonus), zero spoiler leaks in spoilerSafe=true, all spoiler & player queries verified.`,
 );

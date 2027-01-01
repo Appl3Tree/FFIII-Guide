@@ -494,6 +494,46 @@ export function SkyHubView({
           );
         })}
       </section>
+
+      {/* Clearly Fenced Optional 3D Remake Bonus Guide Entry */}
+      <section
+        className={`ff3-window p-5 ${
+          platform === '3d-remake' ? 'border-violet-600/60 dark:border-violet-400/60' : ''
+        }`}
+        aria-label="Optional 3D Remake bonus guide"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-crystal">
+              Optional 3D Remake Only · Not in Pixel Remaster
+            </p>
+            <h2 className="font-display text-base font-bold text-ink">
+              Playing Final Fantasy III (3D Remake) on DS, PSP, Mobile, or Steam 3D?
+            </h2>
+            <p className="max-w-2xl text-xs leading-relaxed text-ink-secondary">
+              Open the fenced 3D Remake guide for all <strong>6 Mognet correspondents (25 letters)</strong>, <strong>Onion Knight</strong>, <strong>Sara’s Pendant &amp; Ultima Weapon</strong>, all <strong>10 Legendary Smith spots &amp; 23 Mastery items</strong>, and the underwater <strong>??? Cave &amp; #226 Iron Giant</strong>. Kept completely separate from your 448 Pixel Remaster save.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => onNavigate('remake-3d', 'mognet')}
+              className="ff3-btn ff3-btn-cerulean px-3 py-2 text-xs"
+            >
+              <span>Mognet &amp; Quests</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('remake-3d', 'iron-giant')}
+              className="ff3-btn px-3 py-2 text-xs"
+            >
+              <span>??? &amp; Iron Giant</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

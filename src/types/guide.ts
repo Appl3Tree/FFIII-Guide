@@ -5,7 +5,8 @@ export type ActiveView =
   | 'magic'
   | 'jobs'
   | 'bestiary'
-  | 'achievements';
+  | 'achievements'
+  | 'remake-3d';
 
 export type PlaystyleMode = 'story' | 'platinum' | '100%';
 export type GuideTheme = 'dark' | 'light';
@@ -368,11 +369,83 @@ export interface EditionDeltaEntry {
   details: string;
 }
 
+export interface RemakeEditionRow {
+  edition: string;
+  hasBonusQuests: boolean;
+  mognetAccess: string;
+  note: string;
+}
+
+export interface RemakeRuleNote {
+  id: string;
+  title: string;
+  detail: string;
+}
+
+export interface MognetCorrespondent {
+  id: string;
+  name: string;
+  town: string;
+  leadCharacter: 'Luneth' | 'Arc' | 'Refia' | 'Ingus' | 'Anyone';
+  letterTitles: readonly string[];
+  firstLetterAfter: string;
+  finalLetterHint: string;
+}
+
+export interface RemakeQuest {
+  id: string;
+  title: string;
+  prerequisite: string;
+  steps: readonly string[];
+  reward: string;
+  tip?: string;
+}
+
+export interface LegendarySmithLocation {
+  id: string;
+  region: 'Floating Continent' | 'Surface World';
+  town: string;
+  exactSpot: string;
+}
+
+export interface RemakeCaveEnemy {
+  id: string;
+  bestiaryNo: string;
+  name: string;
+  level: number;
+  hp: string;
+  combatStats: string;
+  threat: string;
+  rewards: string;
+}
+
+export interface RemakeIronGiant {
+  id: string;
+  name: string;
+  bestiaryNo: string;
+  level: number;
+  hp: string;
+  combatStats: string;
+  affinities: string;
+  phaseOne: string;
+  phaseTwo: string;
+  strategy: readonly { readonly title: string; readonly detail: string }[];
+  rewards: string;
+  sourceCaveat: string;
+}
+
 export interface SearchResultItem {
   id: string;
   title: string;
   subtitle: string;
-  category: 'Walkthrough' | 'Bestiary' | 'Magic & Shops' | 'Chests & Items' | '22 Jobs' | 'Achievements';
+  category:
+    | 'Walkthrough'
+    | 'Bestiary'
+    | 'Magic & Shops'
+    | 'Chests & Items'
+    | '22 Jobs'
+    | 'Achievements'
+    | '3D Remake Bonus';
   view: ActiveView;
   targetId: string;
   keywords: string;

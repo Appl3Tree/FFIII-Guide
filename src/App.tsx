@@ -12,6 +12,7 @@ import {
   EyeOff,
   Home,
   Layers,
+  Mail,
   Menu,
   Moon,
   Package,
@@ -74,6 +75,9 @@ const BestiaryView = lazy(() =>
 );
 const AchievementsView = lazy(() =>
   import('./components/views/AchievementsView').then((m) => ({ default: m.AchievementsView })),
+);
+const Remake3DBonusView = lazy(() =>
+  import('./components/views/Remake3DBonusView').then((m) => ({ default: m.Remake3DBonusView })),
 );
 
 const ALL_GUIDES_URL = 'https://appl3tree.github.io/FF-Guides/';
@@ -257,6 +261,7 @@ export default function App() {
         label: 'Achievements',
         badge: `${trophiesDone}/${ACHIEVEMENTS.length}`,
       },
+      { id: 'remake-3d', label: '3D Remake Bonus', badge: '3D Only' },
     ];
   }, [orderedSteps, state.checked, playstyleSummary.percent]);
 
@@ -294,6 +299,8 @@ export default function App() {
         return <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />;
       case 'achievements':
         return <Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      case 'remake-3d':
+        return <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />;
     }
   }
 
@@ -422,6 +429,7 @@ export default function App() {
     jobs: 'Jobs & Party Setup',
     bestiary: 'Bestiary',
     achievements: 'Achievements',
+    'remake-3d': '3D Remake Bonus Guide',
   };
 
   return (
@@ -700,6 +708,14 @@ export default function App() {
                     updatePreferences({ platform: nextPlatform })
                   }
                   onJumpToStep={(stepId) => navigateTo('walkthrough', stepId)}
+                  onOpenRemake3D={(targetId) => navigateTo('remake-3d', targetId)}
+                />
+              )}
+
+              {activeView === 'remake-3d' && (
+                <Remake3DBonusView
+                  highlightId={highlightTarget?.id ?? null}
+                  highlightNonce={highlightTarget?.nonce ?? 0}
                 />
               )}
             </Suspense>

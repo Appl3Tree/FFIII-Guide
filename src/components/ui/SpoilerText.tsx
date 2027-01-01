@@ -15,12 +15,16 @@ export function SpoilerText({
   spoilerSafe,
   className,
 }: SpoilerTextProps) {
-  const [revealed, setRevealed] = useState(false);
+  const spoilerKey = `${safeText}\0${spoilerText ?? ''}`;
+  const [revealedKey, setRevealedKey] = useState<string | null>(null);
 
   useEffect(() => {
-    setRevealed(false);
+    if (!spoilerSafe) {
+      setRevealedKey(null);
+    }
   }, [spoilerSafe]);
 
+  const revealed = spoilerSafe && revealedKey === spoilerKey;
   const redacted = hasRedactedSpoiler(safeText, spoilerText, spoilerSafe);
   const display = resolveSpoilerText(safeText, spoilerText, spoilerSafe, revealed);
 
@@ -33,9 +37,10 @@ export function SpoilerText({
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
-            setRevealed((prev) => !prev);
+            setRevealedKey((prev) => (prev === spoilerKey ? null : spoilerKey));
           }}
           className="ff3-spoiler-btn ml-2 inline-flex min-h-6 items-center gap-1 rounded px-2 py-0.5 align-middle font-sans text-[11px] font-semibold"
+          aria-label={`Reveal story spoiler for ${safeText}`}
           aria-pressed={revealed}
           title={revealed ? 'Hide story spoiler' : 'Reveal story spoiler for this entry'}
         >

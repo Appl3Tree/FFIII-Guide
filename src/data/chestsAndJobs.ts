@@ -1145,7 +1145,7 @@ export const JOB_CLASSES: readonly JobClassEntry[] = [
       card: 'Bard Card',
       item: 'Ballad Crown',
       slot: 'Head',
-      stats: '35 DEF, 35 MDEF, VIT +10, MND +10',
+      stats: '35 DEF, 34 MDEF, VIT +10, MND +10',
     },
   },
   {
@@ -1945,7 +1945,8 @@ export const MASTERY_3D_ITEMS: readonly Mastery3DEntry[] = [
     card: 'Bard Card',
     item: 'Ballad Crown',
     slot: 'Head',
-    stats: '35 DEF, 35 MDEF, VIT +10, MND +10',
+    stats: '35 DEF, 34 MDEF, VIT +10, MND +10',
+    note: 'Some older DS guides list 35 Magic Defense; Final Fantasy Wiki and armor tables verify 34 Magic Defense.',
   },
   {
     id: 'mastery3d-black-belt',

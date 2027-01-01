@@ -15,6 +15,14 @@ import {
 } from '../data/chestsAndJobs';
 import { ITEMS_ENCYCLOPEDIA } from '../data/itemsEncyclopedia';
 import { MAGIC_SPELLS, TOWN_SHOPS } from '../data/magicAndShops';
+import {
+  AEON_MINI_BOSS_CARD,
+  IRON_GIANT_BOSS,
+  IRON_GIANT_CAVE_ENEMIES,
+  LEGENDARY_SMITH_LOCATIONS,
+  MOGNET_CORRESPONDENTS,
+  MOGNET_QUESTS,
+} from '../data/remake3DBonus';
 import { WALKTHROUGH_STEPS } from '../data/walkthrough';
 
 interface IndexedSearchEntry {
@@ -584,6 +592,93 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
     });
   }
 
+  // 7. Fenced 3D Remake Bonus Guide (Mognet, Sidequests, Legendary Smith, ??? Cave & #226 Iron Giant)
+  for (const npc of MOGNET_CORRESPONDENTS) {
+    items.push({
+      id: `search-r3d-${npc.id}`,
+      title: `Mognet: ${npc.name} (${npc.town})`,
+      subtitle: `3D Remake Exclusive · Lead: ${npc.leadCharacter} · ${npc.letterTitles.length} letters`,
+      category: '3D Remake Bonus',
+      view: 'remake-3d',
+      targetId: npc.id,
+      keywords: redactSpoilerTerms(
+        `${npc.name} ${npc.town} ${npc.leadCharacter} ${npc.letterTitles.join(' ')} ${npc.firstLetterAfter} ${npc.finalLetterHint} mognet mail letter 3d remake ds psp steam`,
+        spoilerSafe,
+      ),
+    });
+  }
+
+  for (const quest of MOGNET_QUESTS) {
+    items.push({
+      id: `search-r3d-${quest.id}`,
+      title: `${quest.title} (3D Remake)`,
+      subtitle: `3D Remake Exclusive Sidequest · ${quest.reward}`,
+      category: '3D Remake Bonus',
+      view: 'remake-3d',
+      targetId: quest.id,
+      keywords: redactSpoilerTerms(
+        `${quest.title} ${quest.prerequisite} ${quest.steps.join(' ')} ${quest.reward} ${quest.tip ?? ''} mognet sidequest 3d remake ds psp steam`,
+        spoilerSafe,
+      ),
+    });
+  }
+
+  items.push({
+    id: `search-r3d-${AEON_MINI_BOSS_CARD.id}`,
+    title: `#${AEON_MINI_BOSS_CARD.bestiaryNo} ${AEON_MINI_BOSS_CARD.name} (Cid's Basement · 3D Remake)`,
+    subtitle: `3D Remake Quest Boss · Level ${AEON_MINI_BOSS_CARD.level} · ${AEON_MINI_BOSS_CARD.hp} HP`,
+    category: '3D Remake Bonus',
+    view: 'remake-3d',
+    targetId: AEON_MINI_BOSS_CARD.id,
+    keywords: redactSpoilerTerms(
+      `${AEON_MINI_BOSS_CARD.name} ${AEON_MINI_BOSS_CARD.bestiaryNo} ${AEON_MINI_BOSS_CARD.combatStats} ${AEON_MINI_BOSS_CARD.threat} ${AEON_MINI_BOSS_CARD.rewards} cid basement unknown metal orichalcum 3d remake`,
+      spoilerSafe,
+    ),
+  });
+
+  for (const enemy of IRON_GIANT_CAVE_ENEMIES) {
+    items.push({
+      id: `search-r3d-${enemy.id}`,
+      title: `#${enemy.bestiaryNo} ${enemy.name} (??? Cave · 3D Remake)`,
+      subtitle: `3D Remake Exclusive Farm · Level ${enemy.level} · ${enemy.hp} HP`,
+      category: '3D Remake Bonus',
+      view: 'remake-3d',
+      targetId: enemy.id,
+      keywords: redactSpoilerTerms(
+        `${enemy.name} ${enemy.bestiaryNo} ${enemy.combatStats} ${enemy.threat} ${enemy.rewards} ??? cave iron giant onion gear dragon 3d remake`,
+        spoilerSafe,
+      ),
+    });
+  }
+
+  items.push({
+    id: `search-r3d-${IRON_GIANT_BOSS.id}`,
+    title: `#${IRON_GIANT_BOSS.bestiaryNo} ${IRON_GIANT_BOSS.name} (??? Cave Superboss · 3D Remake)`,
+    subtitle: `3D Remake Exclusive Superboss · Level ${IRON_GIANT_BOSS.level} · ${IRON_GIANT_BOSS.hp} HP`,
+    category: '3D Remake Bonus',
+    view: 'remake-3d',
+    targetId: IRON_GIANT_BOSS.id,
+    keywords: redactSpoilerTerms(
+      `${IRON_GIANT_BOSS.name} ${IRON_GIANT_BOSS.bestiaryNo} ${IRON_GIANT_BOSS.combatStats} ${IRON_GIANT_BOSS.phaseOne} ${IRON_GIANT_BOSS.phaseTwo} ${IRON_GIANT_BOSS.rewards} ${IRON_GIANT_BOSS.strategy.map((s) => `${s.title} ${s.detail}`).join(' ')} ??? cave metal card steely resolve 3d remake superboss`,
+      spoilerSafe,
+    ),
+  });
+
+  for (const spot of LEGENDARY_SMITH_LOCATIONS) {
+    items.push({
+      id: `search-r3d-${spot.id}`,
+      title: `Legendary Smith Spot: ${spot.town} (${spot.region})`,
+      subtitle: `3D Remake Exclusive · ${spot.exactSpot}`,
+      category: '3D Remake Bonus',
+      view: 'remake-3d',
+      targetId: spot.id,
+      keywords: redactSpoilerTerms(
+        `legendary smith master smith ${spot.town} ${spot.region} ${spot.exactSpot} job level 99 mastery item 3d remake`,
+        spoilerSafe,
+      ),
+    });
+  }
+
   return items;
 }
 
@@ -612,12 +707,16 @@ function getCachedIndex(spoilerSafe: boolean): readonly IndexedSearchEntry[] {
       DISPLAY_TERM_PATTERN,
       (term) => DISPLAY_TERMS[term as keyof typeof DISPLAY_TERMS],
     );
+    const expanded =
+      title !== item.title || subtitle !== item.subtitle
+        ? ` ${title.toLowerCase()} ${subtitle.toLowerCase()}`
+        : '';
     return {
       item: title === item.title && subtitle === item.subtitle ? item : { ...item, title, subtitle },
       sortTitle: item.title,
       titleLower,
       subtitleLower,
-      haystack: `${titleLower} ${subtitleLower} ${item.keywords.toLowerCase()}`,
+      haystack: `${titleLower} ${subtitleLower}${expanded} ${item.keywords.toLowerCase()}`,
     };
   });
   cachedIndices[key] = built;

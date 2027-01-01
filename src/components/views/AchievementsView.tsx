@@ -13,6 +13,7 @@ interface AchievementsViewProps {
   onToggleChecked: (id: string, value?: boolean) => void;
   onChangePlatform: (platform: GuidePlatform) => void;
   onJumpToStep: (stepId: string) => void;
+  onOpenRemake3D?: (targetId?: string) => void;
 }
 
 type StorefrontMode = 'ps-steam' | 'xbox';
@@ -40,6 +41,7 @@ export function AchievementsView({
   onToggleChecked,
   onChangePlatform,
   onJumpToStep,
+  onOpenRemake3D,
 }: AchievementsViewProps) {
   const [storefront, setStorefront] = useState<StorefrontMode>('ps-steam');
   const [category, setCategory] = useState<'all' | AchievementEntry['category']>('all');
@@ -320,6 +322,28 @@ export function AchievementsView({
                 {delta.editions} · {delta.pixelRemasterStatus}
               </p>
               <p className="text-xs leading-relaxed text-ink-secondary">{delta.details}</p>
+              {onOpenRemake3D &&
+                (delta.id === 'delta-iron-giant-mognet' ||
+                  delta.id === 'delta-gungnir-ultima-fuma') && (
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenRemake3D(
+                          delta.id === 'delta-iron-giant-mognet' ? 'mognet' : 'mastery-gear',
+                        )
+                      }
+                      className="ff3-btn ff3-btn-cerulean px-3 py-1.5 text-xs"
+                    >
+                      <span>
+                        {delta.id === 'delta-iron-giant-mognet'
+                          ? 'Open 3D Mognet & #226 Iron Giant Guide'
+                          : 'Open Legendary Smith & 23 Mastery Items Guide'}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
             </article>
           ))}
         </div>

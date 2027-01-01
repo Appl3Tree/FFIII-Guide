@@ -63,3 +63,33 @@ Verified directly against `dist/index.html` and Vite build output:
 - Mobile navigation drawer auto-closes on `window.matchMedia('(min-width: 1024px)')` transitions, and `useModalDialog` walks ancestor elements for `display: none` before including focus targets.
 - `WalkthroughView` pins `focusedStepId` on hydrated Focus Mode, enforces `evaluateGate` on both `"Mark Stop Complete"` and `"Complete Step & Advance"`, and renders WCAG AA contrast (`bg-amber-300 text-slate-950`) on missable hidden-item badges alongside AA `Act`/category pills across `AchievementsView`, `BestiaryView`, and `ChestsAndItemsView`.
 - `MagicAndShopsView` includes an `"All Towns"` pill and toggles active town pills back to `'all'` on second click.
+
+---
+
+## T3-03 Verification & 4-Viewport Headless Chromium QA (Post-Final-Edit)
+
+### Automated Gates
+| Command | Result | Details |
+|---|---|---|
+| `npm run typecheck` (`tsc -b`) | **PASS** | `0` errors |
+| `npm run lint` (`eslint .`) | **PASS** | `0` errors, `0` warnings |
+| `npm test` (`vitest run`) | **PASS** | `5/5` files, `50/50` tests (includes `tests/remake3DBonus.test.ts` 13 tests + `tests/walkthroughVoice.test.ts`) |
+| `npm run audit:data` | **PASS** | `448` PR progress IDs untouched (1:1 Hub parity), `ALLOWED_REMAKE3D_IDS === ALL_REMAKE3D_CHECK_IDS` (`6`), `6` Mognet NPCs / `25` letters, `4` quests, `10` Smith spots, `???` Cave & `#226` Iron Giant, `0` ID collisions |
+| `npm run audit:missables` | **PASS** | All `7` Permanent PONR Gates verified across Story/Platinum/100% |
+| `npm run audit:search` | **PASS** | `745` indexed items across `7` categories (6 core PR + fenced `3D Remake Bonus`), `0` spoiler leaks under expanded safe-prose audit |
+| `npm run build` + `postbuild` | **PASS** | `dist/index.html` + `dist/404.html` generated; lazy chunks `remake-3d-bonus` (`19.44 kB` / `7.31 kB` gz) and `Remake3DBonusView` (`25.64 kB` / `6.48 kB` gz) isolated (`0 B` cold load) |
+| `node ff-guides-orchestration/scripts/audit-player-voice.mjs FFIII-Guide --check` | **PASS** | `0` copy candidates |
+
+### Real Headless Chromium QA (`app: "chromium"`, `vite preview` on `127.0.0.1:4194/FFIII-Guide/`)
+- **Viewports Verified (`16/16` zero-overflow checks, `vw === scrollWidth === clientWidth`):**
+  - Desktop `1440×900` (Dark + Light modes across Hub, Mognet, `???` Cave & `#226` Iron Giant, Legendary Smith & 23 Mastery Items)
+  - Laptop `1024×768` (Walkthrough + all 3 3D Remake sub-tabs)
+  - Tablet `768×1024` (Walkthrough + all 3 3D Remake sub-tabs)
+  - Mobile `390×844` (Walkthrough + all 3 3D Remake sub-tabs)
+- **Functional & Isolation Checks Verified Live:**
+  - Cold-load JS resource check confirmed `coldHasRemake3D: false` (`0 B` on cold initial load) and `lazyLoadedRemake3D: true` on navigating to `3D Remake Bonus`.
+  - Toggling a fenced 3D Remake milestone persisted across `page.reload()` (`persistedCheckedCount: 1`) while leaving `ff3-guide-progress-v1` completely untouched (`null`, `0/448` PR IDs).
+  - WAI-ARIA `role="tablist"` keyboard navigation moved focus & active panel via `ArrowRight` (`ff3-r3d-tab-mognet` → `ff3-r3d-tab-iron-giant` → `ff3-r3d-tab-mastery-gear`).
+  - Command Palette (`Ctrl+K`) search for `"Iron Giant"` deep-linked to `#r3d-boss-iron-giant` at `rect.top === 96px` (`scroll-mt-24` below sticky header); `"Ultima Weapon"` returned `Cid's Basement (#162 Aeon), Orichalcum & Ultima Weapon` without cross-polluting unrelated quests.
+  - **Runtime Errors:** `0` console errors, `0` uncaught page errors, `0` failed local asset requests.
+  - **Visual Inspection:** Reviewed screenshots across Desktop Dark/Light (`1440×900`), Laptop (`1024×768`), Tablet (`768×1024`), and Mobile (`390×844`) — calm Sky Crystal palette, crisp badge/table contrast, clean table scroll containment, zero clipping or overlap.
